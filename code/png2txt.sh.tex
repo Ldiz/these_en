@@ -1,0 +1,23 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{\#!/bin/bash}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{\#}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{\#\ File\ :\ png2txt.sh}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\hlslc{\#\ Deps\ :\ awk,\ imagemagick.}\\
+\hllin{\ \ \ \ 5\ }\hlstd{}\\
+\hllin{\ \ \ \ 6\ }\hlkwa{if\ }\hlstd{}\hlopt{{[}\ }\hlstd{}\hlkwd{\$\#\ }\hlstd{}\hlopt{{-}}\hlstd{eq\ }\hlnum{0\ }\hlstd{}\hlopt{{]}\ }\hlstd{}\hlkwa{then}\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{echo\ }\hlstd{}\hlstr{"Usage:\ \$0}\hlstd{\ \ }\hlstr{(input.png\ \textbar \textbar \ directory/input{*}.png)"}\hlstd{\ \\
+\hllin{\ \ \ \ 8\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{exit\ }\hlstd{}\hlnum{1}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\hlkwa{fi}\\
+\hllin{\ \ \ 10\ }\hlstd{}\\
+\hllin{\ \ \ 11\ }\hlkwb{echo}\hlstd{\ \ }\hlkwb{}\hlstd{\$}\hlopt{(}\hlstd{identify\ }\hlkwd{\$1\ }\hlstd{\textbar \ }\hlkwc{awk\ }\hlstd{}\hlstr{'\{print\ \$3\}'}\hlstd{\ \textbar \ }\hlkwc{uniq\ }\hlstd{\textbar \ }\hlkwc{tr\ }\hlstd{}\hlstr{"x"}\hlstd{\ }\hlstr{"\ "}\hlstd{}\hlopt{)\ }\hlstd{}\hlstr{"\$\#"}\hlstd{}\\
+\hllin{\ \ \ 12\ }\\
+\hllin{\ \ \ 13\ }\hlkwa{for\ }\hlstd{i\ }\hlkwa{in\ }\hlstd{\$}\hlopt{{*}}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlkwa{do}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{convert\ }\hlopt{{-}}\hlstd{flip\ }\hlkwd{\$i\ }\hlstd{txt}\hlopt{:{-}\ }\hlstd{\textbar \ }\hlkwc{awk\ }\hlstd{}\hlopt{{-}}\hlstd{F\ }\hlstr{"{[},:\ )({]}"}\hlstd{\ }\hlstr{'\$1\ !=\ "\#"\ \{print\ and(\$7,255)/255\}'}\hlstd{}\\
+\hllin{\ \ \ 16\ }\hlkwa{done}\\
+\hllin{\ \ \ 17\ }\hlstd{}\\
+\hllin{\ \ \ 18\ }\hlkwb{exit\ }\hlstd{}\hlnum{0}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

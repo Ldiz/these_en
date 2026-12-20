@@ -1,0 +1,1071 @@
+\appendix
+\appendixpage
+%\addappheadtotoc
+
+\chapter{Hermite Polynomials and Gauss-Hermite Quadrature}
+\label{chapter:polynomes-et-quadrature}
+
+Hermite polynomials and Gauss-Hermite quadrature are commonly defined for the
+weight function $w=e^{-x^2}$, with which the Hermite polynomials in their
+so-called physicists' form are associated. In statistical physics, however, we
+have to consider Gaussian (Maxwell-Boltzmann) distribution functions whose
+full width at half maximum (the temperature) is not set to unity. We therefore
+consider here the Hermite polynomials $\Hn^{[\sigma^2]}$ in their so-called
+generalized form. These polynomials are orthogonal with respect to the centered
+Maxwell-Boltzmann distribution
+$w^{[\sigma^2]}(\xi)=\frac{1}{\sqrt{2 \pi\sigma^2}} \, e^{-\xi^2/2\sigma^2}$,
+for which $\sigma = \sqrt{\frac{k_B T}{m}}$ is the speed of sound in the
+medium.
+
+\section{Hermite polynomials}
+\label{sec:polynomes_hermite}
+
+\subsection{Definition}
+
+The Hermite polynomials in their so-called generalized form can be defined as
+follows:
+
+\begin{equation}
+  \ch_n^{[\sigma^2]}(x) = \frac{(- 1)^n}{w^{[\sigma^2]}(x)}
+  \frac{d^n}{d x^n} w^{[\sigma^2]}(x)
+\end{equation}
+
+where $w^{[\sigma^2]}(x)$ is the weight function\footnote{Also called a
+  measure.} for these polynomials, given by:
+
+\begin{equation}
+  w^{[\sigma^2]}(x) =\frac{1}{\sqrt{2 \pi\sigma^2}} \, exp{\left(
+      - \frac{x^2}{2\sigma^2} \right)}
+\end{equation}
+
+\begin{rem}
+  There are two usual forms of the Hermite polynomials: the so-called
+  \emph{probabilists'} form, for $\sigma^2 = 1$, and the so-called
+  \emph{physicists'} form, for $\sigma^2 = 1/2$.
+\end{rem}
+
+\subsection{Properties}
+
+\subsubsection{Orthogonality}
+
+By construction, the Hermite polynomials are mutually orthogonal with respect to
+the measure $w^{[\sigma^2]}(x)$, in the sense that:
+
+\begin{equation}
+  \label{orth_relat-1D}
+  \left\langle \mathcal{H}_n^{[\sigma^2]} (x) \middle|
+    \mathcal{H}_m^{[\sigma^2]} (x) \right\rangle = \int_{- \infty}^{\infty}
+  \mathcal{H}_n^{[\sigma^2]}(x)\, \mathcal{H}_m^{[\sigma^2]}(x)\, w^{[\sigma^2]}(x)\, dx =
+  \frac{n!}{\sigma^{2 n}}\, \delta_{nm},
+\end{equation}
+
+where $\delta_{nm}$ is the Kronecker delta and the operator $\langle |
+\rangle$ denotes the scalar (or Hermitian) product with respect to
+$w^{[\sigma^2]}(x)$.
+
+\subsubsection{Generating function}
+
+The generating function of the polynomials $\mathcal{H}_n^{[\sigma^2]}$ is:
+
+\begin{equation}
+  \exp \left( \frac{x t}{\sigma^2} - \frac{t^2}{2 \sigma^2}
+  \right) = \sum_{n = 0}^{\infty} \mathcal{H}^{[\sigma^2]}_n (x) \frac{t^n}{n!}.
+\end{equation}
+
+The right-hand side of this expression is known as the Gram-Charlier expansion.
+This series converges if and only if $|t| < 1$.
+
+\subsubsection{Recurrence relations}
+
+The Hermite polynomials can be built recursively with the following formula:
+\begin{equation}
+  \mathcal{H}_{n + 1}^{[\sigma^2]} (x) = \frac{1}{\sigma^{2}} x\mathcal{H}_n^{[\sigma^2]} (x) -
+ \frac{1}{\sigma^{2}} n\mathcal{H}_{n - 1}^{[\sigma^2]} (x)
+\end{equation}
+
+with $\mathcal{H}_{-1}^{[\sigma^2]} = 0$ and $\mathcal{H}_{0}^{[\sigma^2]} = 1$.
+
+
+\subsection{List of the first generalized Hermite polynomials}
+
+Here is a list for $n=0, \ldots, 5$:
+\begin{align*}
+\ch_0^{[\sigma^2]}(x) & = 1\\
+\ch_1^{[\sigma^2]}(x) & = {{x}\over{\sigma^2}}\\
+\ch_2^{[\sigma^2]}(x) & = {{x^2}\over{\sigma^4}}-{{1}\over{\sigma^2}} \\
+\ch_3^{[\sigma^2]}(x) & = {{x^3}\over{\sigma^6}}-{{3\,x}\over{\sigma^4}} \\
+\ch_4^{[\sigma^2]}(x) & =
+{{x^4}\over{\sigma^8}}-{{6\,x^2}\over{\sigma^6}}+{{3}\over{\sigma^4}} \\
+\ch_5^{[\sigma^2]}(x) & =
+{{x^5}\over{\sigma^{10}}}-{{10\,x^3}\over{\sigma^8}}+{{15\,x}\over{\sigma^6}}
+\end{align*}
+
+\subsection{Roots of the generalized Hermite polynomials}
+
+Table~\ref{tab:racines} gives the roots of the first five generalized Hermite
+polynomials $\ch^{[\sigma^2]}_n$.
+
+\begin{table}[!h]
+  \centering
+  \begin{tabular}{|Sc|Sc|}
+    \hline
+    $n$ & Roots of $\ch^{[\sigma^2]}_n$  \\
+    \hline \hline
+    $0$ & $\varnothing$ \\
+    \hline
+    $1$ & $0$ \\
+    \hline
+    $2$ & $-\sigma \,,\, \sigma$ \\
+    \hline
+    $3$ & $ -\sigma \sqrt{3}\,,\, 0\,,\, \sigma \sqrt{3}$ \\
+    \hline
+    $4$ & $- \sigma \sqrt{\sqrt{6} + 3}\,,\,
+    -\sigma \sqrt{3 - \sqrt{6}}\,,\,\sigma \sqrt{3 - \sqrt{6}} \,,\, \sigma \sqrt{\sqrt{6} + 3}$ \\
+    \hline
+    $5$ & $-\sigma \sqrt{\sqrt{10}
+      + 5}\,,\, - \sigma \sqrt{5 - \sqrt{10}}\,,\, 0 \,,\, \sigma\sqrt{5
+      - \sqrt{10}} \,,\, \sigma \sqrt{\sqrt{10} + 5}$ \\
+    \hline
+  \end{tabular}
+  \caption{Roots of the first 5 polynomials $\ch^{[\sigma^2]}$.}
+  \label{tab:racines}
+\end{table}
+
+\begin{rem} If $x^{[\sigma^2]}_i$ and $x^{[1]}_i$ are the $i$-th roots of the
+  generalized Hermite polynomials $\mathcal{H}_n^{[\sigma^2]}$ and of the
+  probabilists' Hermite polynomials $\mathcal{H}_n^{[1]}$, respectively, then
+  the relation between these roots is simply:
+  \begin{equation}
+  x^{[\sigma^2]}_i = \sigma x^{[1]}_i
+\end{equation}
+
+The roots of the $\Hn^{[\sigma^2]}$ and those of the $\mathcal{H}_n^{[1]}$ are
+therefore related by a scaling of ratio $\sigma$.
+\end{rem}
+
+\section{Generalized Grad-Hermite tensors}
+\label{sec:tenseurs-grad-hermite}
+
+\subsection{Definition}
+
+In dimension $D > 1$, the variable $\vx$ is a vector, and the Hermite
+polynomials then take a tensorial form, which we call Grad-Hermite
+tensors~\cite{GradHermite1949}. They are obtained in the same way as in one
+dimension:
+
+\begin{equation}
+  \bm\ch_{n\alpha_{1}\ldots \alpha_{n} }^{[\sigma^2]}(\vx) =
+  \frac{(- 1)^n}{w^{[\sigma^2]}(\vx)} \frac{d}{d x_{\alpha_{1}}} \ldots
+  \frac{d}{d x_{\alpha_{n}}} w^{[\sigma^2]}(\vx)
+\end{equation}
+
+where now:
+\begin{equation}
+  w^{[\sigma^2]}(\vx) =\frac{1}{(2 \pi\sigma^2)^{D/2}} \,
+  exp{\left( - \frac{\vx^2}{2\sigma^2} \right)}
+\end{equation}
+
+\subsection{Properties}
+
+\subsubsection{Orthogonality}
+
+The orthogonality relation is then:
+\begin{eqnarray}
+  \label{orth_relat-multi}\nonumber
+  \left\langle \mathcal{H}_{n\alpha_{1}\ldots \alpha_{n}}^{[\sigma^2]} (\vx) \middle|
+    \mathcal{H}_{m\beta_{1}\ldots\beta_{m}}^{[\sigma^2]}(\vx) \right\rangle &=&
+  \int_{- \infty}^{\infty}
+  \mathcal{H}_{n\alpha_{1}\ldots \alpha_{n} }^{[\sigma^2]}(\vx)\,
+  \mathcal{H}_{m\beta_{1}\ldots\beta_{m}}^{[\sigma^2]}(\vx)\,
+  w^{[\sigma^2]}(\vx)\, dx \\
+  &=& \frac{1}{\sigma^{2 n}}\, \delta_{nm} \bm \delta_{n\V \alpha \V\beta},
+\end{eqnarray}
+
+where $\bm \delta_{n\V\alpha \V\beta} = 1$ if $\V \alpha = (\alpha_{1},\ldots,
+\alpha_{n})$ is a permutation of $\V\beta = (\beta_{1},\ldots,\beta_{m=n})$
+and zero otherwise. The number of permutations for which
+$\bm \delta_{n\V\alpha \V\beta} = 1$ is $n!$.
+
+\subsubsection{Generating function}
+
+The generating function of the Grad-Hermite tensors $\bm\ch_n^{[\sigma^2]}$ is:
+
+\begin{equation}
+  \exp \left( \frac{\vx \V t}{\sigma^2} - \frac{\V t^2}{2
+      \sigma^2} \right) = \sum_{n = 0}^{\infty} \frac{1}{n!}\bigotimes^{n} \V t
+  : \bm\ch_{n}^{[\sigma^2]} (\vx),
+\end{equation}
+
+where $\displaystyle \bigotimes^{n} \V t = \underbrace{\V t \otimes \V t \otimes
+  \ldots \V t \otimes \V t}_{n \text{ times}}$ and where ``$:$'' denotes the
+fully contracted tensor product.
+
+The right-hand side of this expression is known as the Gram-Charlier expansion.
+This series converges if and only if $|\V t| < 1$.
+
+\subsubsection{Recurrence relations}
+
+The Hermite tensors can be built recursively with the following formula:
+\begin{equation}
+  \bm\ch_{n+1\,\alpha_{0} \ldots \alpha_{n}}^{[\sigma^2]} (\vx) =
+  \frac{1}{\sigma^{2}} x_{\alpha_{0}}\bm\ch_{n\,\alpha_{1} \ldots
+    \alpha_{n}}^{[\sigma^2]} (\vx) - \frac{1}{\sigma^{2}}
+  \sum_{i=1}^{n}\delta_{\alpha_{0}\alpha_{i}}\bm\ch_{n-1\,\alpha_{0} \ldots
+    \alpha_{i-1}\alpha_{i+1} \ldots \alpha_{n}}^{[\sigma^2]} (\vx)
+\end{equation}
+
+with $\bm\ch_{-1}^{[\sigma^2]} = 0$ and $\bm\ch_{0}^{[\sigma^2]} = 1$.
+
+
+\subsection{List of the first generalized Hermite tensors}
+
+Here is a list for $n=0 \ldots 4$:
+\begin{eqnarray*}
+  \bm\ch_0^{[\sigma^2]}(\vx) & =& 1\\
+  \bm\ch_{1\alpha} ^{[\sigma^2]}(\vx) & =& {{x_\alpha}\over{\sigma^2}}\\
+  \bm\ch_{2\alpha\beta}^{[\sigma^2]}(x) & = &{{x_\alpha\,x_\beta}\over{\sigma^4}}-{{\delta_{\alpha\,\beta}}\over{\sigma^2}} \\
+  \bm\ch_{3\alpha\beta\gamma}^{[\sigma^2]}(\vx) & =&
+  {{x_\alpha\,x_\beta\,x_\gamma}\over{\sigma^6}}-{{x_\alpha\,
+      \delta_{\beta\gamma} + x_\beta\delta_{\alpha\gamma}+ x_\gamma\,
+      \delta_{\alpha\beta}}\over{\sigma^4}}\\
+  \bm\ch_{4\alpha\beta\gamma\varepsilon}^{[\sigma^2]}(\vx) & =&
+  {{x_\alpha\,x_\beta\,x_\gamma\,x_\epsilon}\over{\sigma^8}}\\
+  & & -{{x_\alpha \, x_\beta \,\delta_{\gamma\epsilon} + x_\alpha \,
+      x_\gamma \delta_{\beta\epsilon} + x_\alpha \, x_\epsilon \,
+      \delta_{\beta\gamma} + x_\beta \, x_\gamma \,
+      \delta_{\alpha\epsilon} + x_\beta \, x_\epsilon \,
+      \delta_{\alpha\gamma} + x_\gamma \, x_\epsilon \,
+      \delta_{\alpha\beta} }\over{\sigma^6}} \\
+  & & +{{ \delta_{\alpha\beta } \, \delta_{\gamma \epsilon} +
+      \delta_{\alpha\gamma} \, \delta_{\beta\epsilon } +\delta_{\alpha
+        \epsilon} \, \delta_{\beta\gamma}}\over{\sigma^4}}
+\end{eqnarray*}
+
+
+\section{Gauss-Hermite quadrature}
+\label{sec:quadrature-hermite}
+
+Gauss-Hermite quadrature is used for the numerical integration either of
+Gaussian functions or of functions $f$ over $\mathbb{R}$ (to do so, it is
+necessary\footnote{The polynomials $\mathcal{H}_{n}^{[\sigma^2]}$ form a basis
+  of the Hilbert space of functions $f$ such that $|f|^2 w^{[\sigma^2]}$ is
+  square integrable, \ie such that
+  \begin{equation}
+    f  \left(w^{[\sigma^2]}\right)^{-\frac{1}{2}}  \in \mathcal{L}^2
+    (\mathbb{R}) \Longleftrightarrow \int_{- \infty}^{\infty} \left| f (x)
+    \right|^2 e^{- \frac{x^2}{2\sigma^{2}}} d x < \infty.
+  \end{equation}
+  In this space, the (Hermitian) scalar product of two functions $f$ and $g$ is
+  defined by:
+  \begin{equation}
+    < f|g > = \int_{-\infty}^{\infty} f (x) \overline{g (x)} w
+    (x) d x.
+  \end{equation}
+} that $f \left( w^{[\sigma^2]} \right)^{- 1 / 2} \in \mathcal{L}^2
+(\mathbb{R})$, \ie that $f$ decay faster than $e^{-x^{2}/4\sigma^{2}}$ as
+$x \rightarrow \infty$).
+
+\subsection{Definition}
+
+
+Let $f$ be a function of the variable $x$ that decays faster than
+$e^{-x^{2}/4\sigma^{2}}$ as $x \rightarrow \infty$. Gauss-Hermite quadrature
+approximates the integral of this function over $\mathbb{R}$ as follows:
+
+\begin{equation}
+  \int_{\mathbb{R}} f (x) d x = \int_{\mathbb{R}} w^{[\sigma^2]} (x) \left(
+    \frac{f(x)}{w^{[\sigma^2]} (x)} \right) d x = \sum^N_{i = 1} \omega_i \left( \frac{f
+      (x_i)}{w^{[\sigma^2]} (x_i)} \right) + \co \left( x^{2 N} \right),
+\end{equation}
+
+with $\displaystyle w^{[\sigma^2]} (x) = \frac{1}{\sqrt{2 \pi\sigma^2}} \, e^{-
+  x^2/2\sigma^2}$.
+
+In this expression, the $\{x_{i}\}_{i=1,\ldots,N}$ are the roots of the Hermite
+polynomial $\mathcal{H}_N^{[\sigma^2]}$ of degree $N$, and the
+$\{\omega_{i}\}_{i=1,\ldots,N}$ are the associated weights.
+
+An important property is that if the function $f/w^{[\sigma^2]}$ is a polynomial
+of degree $2 N$, then this quadrature is exact with only $N$ integration
+points.
+
+\subsection{Weights of the Gauss-Hermite quadrature}
+
+For an $N$-point Hermite quadrature, the weight $\omega_i^{[\sigma^2]}$
+associated with the $i$-th root of the generalized polynomial
+$\ch_N^{[\sigma^2]}(x)$ is given by:
+
+\begin{equation} \omega_i^{[\sigma^2]} = N! \; \left[ N \ch_{N-1}^{[\sigma^2]}
+    \left( x^{[\sigma^2]}_i \right) \right]^{-2} \; , \; i=1,\ldots,n
+\end{equation}
+
+where $x^{[\sigma^2]}_i$ is the $i$-th root of the generalized Hermite
+polynomial $\ch_N^{[\sigma^2]}(x)$. These weights are independent of $\sigma$.
+
+The weights of the quadratures up to order 5 are given in table~\ref{Poids}.
+
+\begin{table}[!h]
+  \centering
+  \begin{tabular}{|Sc|Sc|}
+    \hline
+    $N$ & Weights $\omega_i$ \\
+    \hline \hline
+    $0$ & $\varnothing$ \\
+    \hline
+    $1$ & $ 1$ \\
+    \hline
+    $2$ & $1/2 \,,\,1/2$\\
+    \hline
+    $3$ &  $1/6 \,,\,2/3 \,,\, 1/6$\\
+    \hline
+    $4$ &
+    $ {{1}\over{4 \,\left(\sqrt{6}+3\right)}} \,,\,
+    {{1}\over{4 \,\left(3-\sqrt{6}\right)}} \,,\,
+    {{1}\over{4 \,\left(3-\sqrt{6}\right)}} \,,\,
+    {{1}\over{4 \,\left(\sqrt{6}+3\right)}} $\\
+    \hline
+    $5$ &
+    $ {{3}\over{10 \,\left(\sqrt{10}+2\right)^{2}}} \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}-2\right)^{2}}} \,,\,
+    8/15 \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}-2\right)^{2}}} \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}+2\right)^{2}}} $\\
+    \hline
+  \end{tabular}
+  \caption{Weights of the Gauss-Hermite quadratures of degrees $N=0\ldots
+    5$. The weights are given in the same order as the roots in
+    table~\ref{tab:racines}.}
+  \label{Poids}
+\end{table}
+
+\subsection{Gauss-Hermite quadrature in dimension D > 1}
+
+In dimension D > 1, Gauss-Hermite quadrature is not unique, in the sense that,
+to build a quadrature of a given order, several sets of pairs
+$\{\vx_{i}, \omega_{i}\}_{i=1,\ldots,N}$ are admissible (\cf Nie
+\andal~\cite{Nie2008}). Nevertheless, the most natural approach is to build the
+higher-dimensional quadratures from the one-dimensional quadrature. Consider a
+polynomial $p$ of degree N such that $p(\vx) =
+\prod_{\alpha = 1}^{D} x_{\alpha}^{n_{\alpha}}$, with $\sum_{\alpha = 1}^{D}
+n_{\alpha} = N$. We then have:
+
+\begin{align}
+  \int \omega (\vx) p(\vx) d\vx &= \int \omega (\vx) \prod_{\alpha =
+    1}^{D} x_{\alpha}^{n_{\alpha}} d\vx \\
+  &= \prod_{\alpha = 1}^{D} \int \omega
+  (\vx)x_{\alpha}^{n_{\alpha}} d\vx
+\end{align}
+
+Let us then compute $\int \omega (\vx)x_{\alpha}^{n_{\alpha}} d\vx$ with a
+$q_{\alpha}$-point quadrature such that $n_{\alpha} \le q_{\alpha}/2$, so that
+it is exact. We obtain:
+
+\begin{align}
+  \int \omega (\vx) p(\vx) d\vx &= \prod_{\alpha = 1}^{D} \sum_{i_{\alpha}}^{q_{\alpha}}
+  \omega_{i_{\alpha}}
+  x_{i_{\alpha}}^{n_{\alpha}}\\
+  &= \sum_{i_{1}}^{q_{1}} \ldots \sum_{i_{D}}^{q_{D}} \omega_{i_{1}}\ldots \omega_{i_{D}}\,
+  x_{i_{1}}^{n_{1}}\ldots x_{i_{D}}^{n_{D}}
+\end{align}
+
+We note that this is a new quadrature, whose weights are the products of the
+weights associated with the $x_{i_{\alpha}}$ of the different 1D quadratures.
+The integration points in dimension $D$ are:
+\begin{equation}
+  \{\vx_{i_{1}\ldots i_{D}}
+  =(x_{i_{1}},\ldots,x_{i_{D}}) \;|\; {{i_{1}=1,\ldots,q_{1}}\,;\ldots\,;{i_{D}=1,\ldots,q_{D}}}\},
+\end{equation}
+
+and their associated weights are:
+\begin{equation}
+  \{\omega_{i_{1}\ldots i_{D}} =
+  \omega_{i_{1}}\ldots \omega_{i_{D}} \;|\; {{i_{1}=1,\ldots,q_{1}}\,;\ldots\,;{i_{D}=1,\ldots,q_{D}}}\}.
+\end{equation}
+
+There are $\prod_{\alpha =1}^{D}q_{\alpha}$ of them and, if the number of points
+per direction is the same, there are simply $q^{D}$.
+
+\chapter{Dimensionless Numbers and Orders of Magnitude}
+\label{chap:nombres-sans-dimension}
+
+\section{\label{sec:Kn}Knudsen number}
+
+The Knudsen number, denoted $K_n$, is defined by:
+\begin{equation}
+  \label{eq:defKn}
+  K_n \equiv \frac{\text{Mean free path of the fluid
+      particles}}{\text{Characteristic length of the flow}}  = \frac{\lambda}{L}.
+\end{equation}
+
+The value of $K_n$ characterizes the ability of the fluid to depart from local
+thermodynamic equilibrium (LTE):\\
+
+\begin{itemize}
+\item[$\bullet$] If $K_n \ll 1$, \ie if $\lambda \ll L$, collisions dominate
+  the fluid, which cannot depart from LTE. The flow is said to be
+  hydrodynamic.
+\item[$\bullet$] If $K_n \gg 1$, \ie if $\lambda \gg L$, collisions are
+  negligible and the fluid can depart enormously from LTE. The flow is called
+  a free-molecular flow.
+\item[$\bullet$] If $K_n \sim 1$, \ie if $\lambda \sim L$, the regime is
+  called intermediate. The fluid can depart from LTE, but not too far, because
+  collisions tend to prevent it.\\
+\end{itemize}
+
+\subsection{Mean free path}
+
+For dilute ideal gases, the mean free path $\lambda$ can be computed from the
+relation:
+\begin{equation}
+  \label{eq:lpm1}
+  \lambda= \frac{1}{n\,\sigma},
+\end{equation}
+
+where $n$ is the number density of particles and $\sigma =\pi\,r^{2}$ their
+collision cross section, with $r$ the classical molecular
+radius\footnote{The classical radius of atoms is of the order of an
+  angstrom ($1\,\AA = 1\times10^{-10}\, m$).}.
+
+The ideal gas law also gives:
+\begin{equation}
+  \label{eq:n1}
+  n =  \frac{p}{k_{B}T},
+\end{equation}
+
+where $p$ is the pressure (Pa), $T$ the temperature of the fluid (K), and $k_B$
+the Boltzmann constant ($k_{B} = 1.38\times10^{-23}$ J/K). Finally, the mean
+free path can also be evaluated as:
+
+\begin{equation}
+  \label{eq:lpm2}
+  \lambda = \frac{k_{B}T}{\sigma p}.
+\end{equation}
+
+\subsection{Temporal expression of the Knudsen number}
+
+In general, the Knudsen number represents the degree of separation between the
+micro and macro scales. In the first definition~\eqref{eq:defKn} of the Knudsen
+number, we chose to compare two length scales, $\lambda$ and $L$. But we could
+just as well use two time scales, since a characteristic length $l_{c}$ is
+related to a characteristic time $t_{c}$ through a characteristic velocity
+$v_{c}$: $l_{c} = v_{c}\,t_{c}$. Therefore, if we find a scale-independent
+velocity $v_{c}$, we can express the Knudsen number in the form:
+
+\begin{equation}
+  \label{eq:defKntemps}
+  K_n = \frac{\lambda}{L} = \frac{v_{c}\,\tau_{m}}{v_{c}\,\tau_{M}} =  \frac{\tau_{m}}{\tau_{M}},
+\end{equation}
+
+where $\tau_{m}$ and $\tau_{M}$ are the characteristic times of microscopic and
+macroscopic evolution, respectively. The speed of sound $c_{s}$ (see the next
+section) is such a characteristic velocity. In this case:
+
+\begin{equation}
+\tau_{m} = \frac{\lambda}{c_{s}},
+\end{equation}
+is the mean time between two particle-particle collisions, and
+
+\begin{equation}
+\tau_{M} = \frac{L}{c_{s}},
+\end{equation}
+
+is the time needed for an acoustic wave to travel the characteristic length $L$
+of the macroscopic scale.
+
+Moreover, the inverse of $\tau_{m}$ is the collision frequency between the
+fluid particles, denoted $\omega_{coll} = c_{s}/ \lambda$, and $\tau_{m}$ itself
+is the relaxation time to equilibrium of the BGK collision operator. On the
+other hand, $\tau_{M}^{-1} = c_{s}/L$ corresponds to the frequency of the
+fundamental resonant mode of the ``cavity'' of size $L$.
+
+\subsection{Orders of magnitude}
+
+For air under standard conditions, $\lambda \approx 70\,
+\text{nm}$. For such a gas, a Knudsen number of $10$ gives $L \approx 7\,nm$,
+and a Knudsen number of 0.01, corresponding to the limit of the hydrodynamic
+regime, gives $L \approx 7\,\mu m $.
+
+\section{\label{sec:Ma}Mach number}
+
+The Mach number, denoted $M_a$, is defined by:
+\begin{equation}
+  \label{eq:defMa1}
+  M_a \equiv \frac{\text{Characteristic velocity of the flow}}{\text{Speed of
+      sound}} = \frac{u}{c_s},
+\end{equation}
+
+or alternatively:
+\begin{equation}
+  \label{eq:defMa2}
+    M_a  \equiv \frac{\text{Kinetic energy}}{\text{Internal energy}}
+    = \frac{1/2 \; \rho u^2}{D/2 \; \rho k_B T} =
+    \frac{u^2}{D\,k_B T},
+\end{equation}
+
+with $\rho$ the mass density of the fluid, $T$ its temperature, and $D$ the
+dimension of space.
+
+\subsection{Speed of sound}
+
+The speed of sound plays an important role in kinetic theory. It is the speed at
+which a pressure disturbance propagates.
+
+It is defined as follows:
+\begin{equation}
+  \label{eq:defCs1}
+  c_s = \sqrt{\frac{\gamma p}{\rho}},
+\end{equation}
+where $p = \rho\, \theta$ is the thermodynamic pressure, $\rho$ the mass density,
+$\theta = k_{B}T/m$ the ``temperature'', and $\gamma$ the \emph{adiabatic
+  index} of the fluid.
+
+The index $\gamma$ is such that, if an ideal gas undergoes an adiabatic
+transformation, then $\displaystyle p V^\gamma = \text{const}$. It can be
+computed as $\gamma = C_p/C_v$, where $C_v$ and $C_p$ are the heat capacities at
+constant volume and at constant pressure, respectively.
+
+In statistical physics, one shows (\cf \cite{landaumf,Diu}, for example) that,
+for ideal gases, $C_v = g/2$ and $C_p = (g+2)/2$, where $g$ is the number of
+degrees of freedom of a fluid particle. We therefore have $\gamma = (g+2)/g$. If
+the gas is monatomic, then $g = D$, the dimension of space. Hence, for a
+monatomic ideal gas:
+\begin{equation}
+  c_s = \sqrt{\frac{D+2}{D}\theta}.
+\end{equation}
+
+
+The speed of sound must not be confused with the root-mean-square velocity
+$c_{0}$ of the particles that make up the fluid, which is given by:
+\begin{equation}
+  \label{eq:defCs2}
+  c_0 = \sqrt{\langle(v-\langle v \rangle)^{2}\rangle} =  \sqrt{D\,\theta},
+\end{equation}
+
+where $v$ is the microscopic velocity and $\langle \bullet \rangle$ is the
+operator~(\ref{eq:moy-observable}) defined in
+section~\ref{sec:fonction-de-distribution-et-grandeurs-macroscopiques}.
+Nevertheless, these two velocities are equal for $D=2$.
+
+
+\subsubsection*{Orders of magnitude}
+
+For air under standard conditions, the speed of sound is $c_{s} \approx
+330\, ms^{-1}$. For the flows of interest to us, namely gas flows in channels of
+micrometric ($10^{-6}\,m$) to nanometric ($10^{-9}\,m$) size, the mean flow
+velocities are at most of the order of a centimeter per second
+($10^{-2}\,m\,s^{-1}$). For these flows, the Mach number is therefore at most of
+the order of $M_{a} \sim 10^{-4}$.
+
+
+\section{\label{sec:Re}Reynolds number}
+
+The Reynolds number, denoted $R_e$, is defined by:
+\begin{equation}
+  \label{eq:defRe1}
+  R_e \equiv \frac{\text{Characteristic velocity $\times$ Characteristic length
+      of the flow}}{\text{(Kinematic) viscosity of the fluid}} = \frac{u L}{\nu},
+\end{equation}
+
+or alternatively:
+
+\begin{equation}
+  \label{eq:defRe2}
+  R_e \equiv \frac{\text{Inertial forces}}{\text{Viscous forces}} = \frac{\rho u^2/L }{\mu u/L^2},
+\end{equation}
+
+where $\rho$ is the mass density, $\mu$ the dynamic viscosity, and
+$\nu = \mu/\rho$ the kinematic viscosity of the fluid.
+
+\subsubsection*{Orders of magnitude}
+
+For air under standard conditions, the kinematic viscosity is
+$\nu_{air} = 15.6\times10^{-6}\, m^{2}\,s^{-1} \sim 10^{-5}\,m^{2}\,s^{-1}$. As
+stated in the previous section, we are interested in gas flows in channels of
+micrometric ($10^{-6}-10^{-4}\,m$) to nanometric ($10^{-9}\,m$) size, whose mean
+flow velocity is at most of the order of a centimeter per second
+($10^{-2}\,m\,s^{-1}$). Under these conditions, the Reynolds number ranges from
+$R_{e} \sim 10^{-1}$ to $R_{e} \sim  10^{-6}$, depending on the case. In all
+cases, we have $R_{e} \lesssim 1$, which is characteristic of creeping flows.
+
+\section[Relation between $K_n$, $M_a$, and
+$R_e$]{\label{sec:relat-kn-re-ma}Relation between $\bm{K_n}$, $\bm{M_a}$, and $\bm{R_e}$}
+
+Using the expression for the kinematic viscosity obtained by the mean-free-path
+method (\cf \cite{Kogan}), namely:
+\begin{equation}
+  %\label{eq:}
+  \nu =  \frac{1}{3} \lambda \bar{v},
+\end{equation}
+where
+\begin{equation}
+  \label{eq:vbar}
+\bar{v} = \sqrt{\frac{8 k_B T}{\pi m}} = \sqrt{\frac{8}{\pi}
+}\, c_s
+\end{equation}
+is the thermal velocity, we obtain the following expression for the Reynolds
+number:
+
+\begin{equation}
+  %\label{eq:}
+  R_e = \frac{3 u L}{\lambda \bar{v}}= 3\, \left(
+    \frac{u}{\bar{v}}\right) \, \frac{L}{\lambda} = 3\, \left(
+    \frac{u}{\bar{v}}\right) \, \frac{1}{K_n}.
+\end{equation}
+
+Replacing $\bar{v}$ by its expression~\eqref{eq:vbar}, we obtain:
+
+\begin{equation}
+  %\label{eq:}
+  R_e = 3\, \frac{1}{K_n} \, \sqrt{\frac{\pi}{8}} \frac{u}{c_s}.
+\end{equation}
+
+Finally, we obtain the following relation between $K_n$, $M_a$, and $R_e$:
+
+\begin{equation}
+  \label{eq:relat-kn-re-ma}
+  K_n = \sqrt{\frac{9\pi}{8}} \, \frac{M_a}{R_e}.
+\end{equation}
+
+This result shows that nonequilibrium flows generally occur at large Mach
+numbers and small Reynolds numbers.
+
+\section{\label{sec:Pr}Prandtl number}
+The Prandtl number, denoted $P_r$, is defined by:
+\begin{equation}
+  \label{eq:defPr}
+  P_{r} \equiv \frac{\text{Momentum diffusivity}}{\text{Thermal diffusivity}} = \frac{\nu}{\alpha}.
+\end{equation}
+
+For gases, and air in particular, the Prandtl number is of the order of 0.6--0.7
+and varies very little with temperature. Moreover, the Chapman-Enskog expansion
+for monatomic gases with the Boltzmann collision operator gives
+$2/3 \approx 0.67$. The single-relaxation-time BGK model, for its part, gives
+$P_{r} = 1$.
+
+\chapter{Codes}
+\label{chap:Codes}
+
+\section{Implementation of the method in one dimension}
+\label{sec:Mise-en-oeuvre-1D}
+
+\subsection{Gauss-Hermite quadrature}
+\label{sec:code-QH}
+
+The following code, written in the Scilab language, builds the Gauss-Hermite
+quadratures. Interested readers can run the simulations discussed in the text
+by obtaining the \emph{Scilab} computing software, which is free and
+cross-platform, from: \url{http://www.scilab.org/}.\\
+
+\setstretch{.8} \scriptsize
+\input{code/GaussHermite.sci}
+
+\subsection{One-dimensional Knudsen gas}
+\label{sec:code-gKn}
+
+\setstretch{1}
+
+The code \emph{Gaz\textunderscore Kn.sci}, written in Scilab, simulates the
+relaxation of a (collisionless) Knudsen gas in one dimension. Streaming is
+performed here by a spectral method, so the system is periodic. The initial
+condition is a Gaussian density perturbation, a zero mean velocity, and a
+uniform temperature. This code performs the simulations presented in
+section~\ref{sec:gaz-kn-1D}, where the importance of the number of discrete
+velocities and the improvement brought by composite quadratures were shown.\\
+
+\setstretch{.8} \scriptsize
+\input{code/gazKn.sci}
+
+\subsection{One-dimensional Boltzmann-BGK}
+\label{sec:code-B-BGK}
+
+\setstretch{1} The code \emph{boltzmannBGK.sci}, written in Scilab, simulates
+heat and mass diffusion in one dimension. Streaming is performed by a spectral
+method, so the system is periodic. The initial condition is a Gaussian density
+perturbation, a zero mean velocity, and a temperature such that the pressure is
+constant. This code performs the simulations presented in
+section~\ref{sec:conductivit{\'e}-thermique}, where the validation of the thermal
+conductivity coefficient was shown.\\
+
+\setstretch{.8} \scriptsize
+\input{code/boltzmannBGK.sci}
+
+\section{Implementation of the method -- The maBLB code}
+\label{sec:maBLB}
+
+\setstretch{1}
+
+The numerical method presented in chapter~\ref{chap:boltzmann-sur-reseau} was
+implemented as a library during this thesis. This library, called \emph{maBLB}
+(\textbf{ma}ny \textbf{B}eams \textbf{L}attice \textbf{B}oltzmann), is written
+in C++. It can simulate gas flows in complex geometries, in 2 or 3 dimensions,
+over a wide range of Knudsen numbers.
+
+This library uses the C++ library Boost\footnote{\url{http://www.boost.org/}};
+the objects of this library begin with \verb+boost::+, which defines their
+namespace.
+
+\subsection{The maBLB header}
+\label{sec:maBLB-entete}
+
+The header file of the maBLB library (\emph{maBLB.hpp}) must be included in
+every simulation program. Its content is as follows:\\
+
+\setstretch{.8} \scriptsize
+\input{code/maBLB.hpp}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/main-incl.png}
+  \caption{Include graph of the header files (.hpp).}
+  \label{fig:main-incl}
+\end{figure}
+
+\setstretch{1}
+Figure~\ref{fig:main-incl} shows the include graph of the header files for a
+program \emph{main.cpp} that includes the maBLB library. It contains:
+
+\begin{itemize}
+\item \emph{\textbf{maBLB.hpp}}: the header file of the library.
+\item \emph{\textbf{geometry.hpp}}: contains the definition of the \emph{Geom
+    class}. This class contains a set of methods for preparing the geometry of a
+  problem, \ie detecting the boundaries, finding the normals to these
+  boundaries, etc. Its code is given in section~\ref{sec:maBLB-Geometrie},
+  together with a specific usage example in which a geometry is generated from
+  a PNG image.
+\item \emph{\textbf{lattice.hpp}}: contains the definition of the \emph{Lattice
+    class}. Its code is given in section~\ref{sec:maBLB-lattice}.
+\item \emph{\textbf{node.hpp}}: contains the definition of the \emph{abstract
+    class Node} as well as that of its derived classes
+  \emph{Fluid\textunderscore Node}, \emph{Bound\textunderscore Node}, and
+  \emph{Solid\textunderscore Node}. Its code is given in
+  section~\ref{sec:maBLB-nodes}.
+\item \emph{\textbf{vspace.hpp}}: contains the definition of the \emph{Vspace
+    class}. This class holds the velocity space. Its code is given in
+  section~\ref{sec:maBLB-vspace}.
+\item \emph{\textbf{globals.hpp}}: contains global definitions, in particular
+  the node types and the includes of the library headers installed on the
+  system. Its code is given in section~\ref{sec:maBLB-globals}.
+\end{itemize}
+
+
+\subsection{Poiseuille flow examples}
+\label{sec:maBLB-pois}
+
+Two examples of using maBLB are given here. They are the two plane Poiseuille
+flows presented in sections~\ref{sec:paradoxe-de-knudsen}
+and~\ref{sec:ecoulements-sous-pression}, one driven by an external force and
+the other by a density gradient. The main programs of these examples are given
+below.
+
+\subsection{Plane Poiseuille flow -- External force}
+\label{sec:maBLB-pois-fext}
+\setstretch{1} \normalsize
+
+This first example is thus a plane Poiseuille flow driven by an external force.
+The technique for applying the external force is described in
+section~\ref{sec:forces-exterieurs}. The function call graph for this example is
+given in figure~\ref{fig:poi-fext-call-g}.
+
+The main computation loop consists in iterating the method
+\verb+propagate_and_collide()+ of the object \verb+L+ declared on line 81. This
+method streams and then collides the distribution function.
+
+Most of the program consists in building and initializing the simulation, as
+can be seen in figure~\ref{fig:poi-fext-call-g}. The simulation is built by the
+function \verb+Create_geometry()+, which uses the class \verb+Geom+ described in
+section~\ref{sec:maBLB-Geometrie}. The geometry is then loaded into the lattice
+\verb+L+ by the method \verb+load_geometry()+ (line 87). It is important to note
+that the integration domain is periodic by default, as can be seen from the
+method \verb+propagate()+ (line 293) of the class \verb+Lattice+ (\cf
+section~\ref{sec:maBLB-lattice}). This periodicity can be broken by placing
+\verb+Solid+ nodes at the ends of the domain. In the example of the next
+section, the method \verb+box()+ of the class \verb+Geom+ places \verb+Solid+
+nodes all around the domain and thus breaks the periodicity in both spatial
+directions.
+
+As with configuration space, the velocity space is loaded (line 90) by the
+method \verb+load_velocity_space()+, which in the class
+\verb+Lattice<TD,TN>+ is an alias for the method \verb+load()+, a member of the
+class \verb+Vspace<TD,TN>+.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/poiseuille-fext-cgraph.png}
+  \caption{Function call graph for the example of plane Poiseuille flow driven
+    by an external force (file poiseuille\textunderscore fext.cpp).}
+  \label{fig:poi-fext-call-g}
+\end{figure}
+\clearpage
+
+Next comes the initialization of \verb+L+, performed in the function\\
+\verb+Init (Lattice<TD,TN> & Lattice, double Kn, double Ma)+ (line 30).\\ This
+function takes as arguments a reference to an object of type
+\verb+Lattice<TD,TN>+ (we pass it \verb+L+) and the Knudsen and Mach numbers.
+These two numbers are then used to compute the relaxation time and the external
+force to apply to the fluid. Indeed, for a Poiseuille flow with maximum velocity
+\verb+uMax+ and temperature \verb+theta0+, the Mach number is such that
+\verb+Ma+~=~\verb+uMax+~/~$\sqrt{\verb+theta0+}$, hence the definition on line
+33. Moreover, the relation~(\ref{eq:kn-tau}) between viscosity and Knudsen
+number, discussed in section~\ref{sec:temps-relaxation-knudsen}, allows us to
+write \verb+nu0+ on line 34, which is used on line 39 to define the collision
+frequency with the method \verb+set_omega()+. The external force (discussed in
+section~\ref{sec:profil-de-vitesse}) is then initialized with the method
+\verb+set_Fext()+ (line 40).
+
+Finally, before imposing equilibrium as the initial condition everywhere in the
+domain with the method \verb+set_f2feq()+ (line 51), the density, reference
+density, velocity, and temperature fields are initialized to $1.$, $1.$, $0.$,
+and \verb+theta0+, respectively.
+
+The function \verb+Save()+ (line 57) writes the results to files. This function
+calls the field accessor methods \verb+rho()+, etc. Note that, before calling
+any of these accessor methods, the fields must be computed by calling the method
+\verb+compute_macros()+, which is done on line 66.\\
+
+\setstretch{.8} \scriptsize
+\input{code/poiseuille_fext.cpp}
+
+\subsection{Plane Poiseuille flow -- Pressure -- Density gradient}
+\label{sec:maBLB-pois-pr}
+\setstretch{1} \normalsize
+
+This second and last example, whose function call graph is given in
+figure~\ref{fig:poi-pr-call-g}, is very similar to the previous one; however,
+the fluid is no longer driven by an external force but by a \emph{density
+  gradient}.
+
+The main difference from the previous example lies in the use of the boundary
+conditions presented in section~\ref{sec:conditions-bords-pression} at the inlet
+and outlet of the channel. These boundary conditions are implemented in the
+function \verb+PrBounds()+, line 66 of the program. The procedure consists in
+imposing the value of the density at the inlet and outlet of the channel with
+the method \verb+set_rho()+ (lines 75 and 89), then extrapolating the velocity
+and temperature fields from the fluid to the wall with a second-order Richardson
+extrapolation. This extrapolation imposes that the variation of these fields be
+zero near the wall. Finally, the nonequilibrium part of the distribution
+function is itself extrapolated from the fluid to the wall, using the two
+methods \verb+set_fInPrX()+ and \verb+set_fOutPrX()+ of the class
+\verb+Lattice+ (\cf lines 133 and 143 of the file \emph{lattice.hpp},
+section~\ref{sec:maBLB-lattice}). The function \verb+PrBounds()+ is then
+applied before each iteration of the method \verb+propagate_and_collide()+,
+line 206.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/poiseuille-pr-cgraph.png}
+  \caption{Function call graph for the example of plane Poiseuille flow driven
+    by a pressure gradient (file poiseuille\textunderscore pr.cpp).}
+  \label{fig:poi-pr-call-g}
+\end{figure}
+\clearpage
+
+\setstretch{.8} \scriptsize
+\input{code/poiseuille_pr.cpp}
+
+\subsection{Geometry}
+\label{sec:maBLB-Geometrie}
+\setstretch{1} \normalsize
+
+This section deals with the tools for creating the geometries given as input to
+the maBLB computational kernel. These tools are a class named \verb=Geom= and a
+shell script\footnote{This script has only been tested on a GNU/Linux system.
+  It requires a Bash (or compatible) shell, ImageMagick, and Awk to be
+  installed on the system.}. The script is optional and provides a quick way to
+generate geometries from images. Another approach is used in the two examples
+given above (\cf the \verb=Create_geometry()= functions of the example
+programs). It consists in instantiating the class \verb=Geom=, given below, with
+its constructor \verb=Geom(Lx,Ly,Lz)= (\cf line 45), where \verb=(Lx,Ly,Lz)=
+are the sizes of the integration domain along the different spatial directions.
+In the particular case where \verb+Lz=1+, the problem is 2D, and if
+\verb+Ly=Lz=1+, it is 1D. The \emph{template} parameter \verb+T_N+ of all the
+classes must be consistent with the definition of these sizes. This remark is
+important; it stems from the choice, made to keep the code almost independent of
+the dimension of the problem, to use three-dimensional arrays everywhere and,
+for lower-dimensional problems, to set the size of the arrays to 1 along the
+``nonexistent'' directions. Moreover, many methods and operators depend on the
+dimension, such as the computation of the equilibrium function; this information
+is passed to the compiler through the \emph{template} parameter \verb+T_N+.
+Class templates (\verb+Template+) are therefore not used here to make the code
+generic (in the sense of independent of data types), but rather as a
+\emph{preprocessor}, a \emph{metalanguage}.
+
+When instantiated, the class \verb=Geom(Lx,Ly,Lz)= contains only fluid nodes
+(\verb+Fluid+). Building a geometry consists in placing solid nodes
+(\verb+Solid+) inside the integration domain, an operation performed with the
+method \verb+set_node_type(x,y,z,Solid)+ of the class \verb=Geom= (line 55).
+Once the geometry has been described by placing a set of \verb+Solid+ nodes,
+the boundaries must be detected and their normals constructed, which is done by
+the method \verb+creat_boundary()+ of the class \verb=Geom= (line 59).
+
+
+\subsubsection{Class Geom}
+\label{sec:maBLB-class-geom}
+\setstretch{1} \normalsize
+
+\setstretch{.8} \scriptsize
+\input{code/geometry.hpp}
+
+\subsubsection{PNG to ASCII converter}
+\label{sec:maBLB-png2txt}
+
+\setstretch{1}
+The following script converts images in \emph{PNG} format encoded in
+\emph{24-bit RGB}, with white\footnote{(255,255,255) in RGB.} corresponding to
+fluid and black\footnote{( 0, 0, 0) in RGB.} to solid. It can process 2D and 3D
+images.\\
+
+\setstretch{.6} \scriptsize
+\input{code/png2txt.sh}
+
+Example of 2D usage, under UNIX:
+
+\setstretch{1} \scriptsize
+\begin{verbatim}
+$ png2txt.sh test.png >| test.txt
+$ geoforge test.txt in_test.txt coord_test.txt
+\end{verbatim}
+
+\normalsize
+where \emph{geoforge} is the program whose code is given below:\\
+
+\setstretch{.8} \scriptsize
+\input{code/geoforge.cpp}
+
+\subsection{The lattice -- Class Lattice}
+\label{sec:maBLB-lattice}
+\setstretch{1} \normalsize
+
+The Lattice class is the main object of the library. It consists of two
+\emph{buffers}, each holding a copy of the simulation. These two buffers are
+needed to perform the streaming step of the distribution function, which is
+carried out with the double-buffering technique (\cf lines 274-405).
+
+These buffers are defined on line 412 by:
+\begin{verbatim}
+boost::array<boost::multi_array<Node<T_D, T_N>*,3>,2> m_buffer;
+\end{verbatim}
+They are therefore two 3D arrays \verb+boost::multi_array+ of pointers to\\
+\verb+Node<T_D, T_N>+ (\cf section~\ref{sec:maBLB-nodes}) contained in a
+two-element array \verb+boost::array<T,2>+.
+
+
+A particular feature of the technique used here comes from the abstraction
+initially applied to the \verb=Node<T_D, T_N>*= elements contained in the two
+buffers. Indeed, it is not possible to instantiate objects of type
+\verb=Node<T_D, T_N>=, only pointers to such objects; this is what is called an
+abstract class. However, these pointers can be made to point to the concrete
+implementations of the abstract class \verb=Node<T_D, T_N>=, namely the classes
+\verb=Fluid_Node<T_D, T_N>=, \verb=Bound_Node<T_D, T_N>=, and
+\verb=Solid_Node<T_D, T_N>=, using the \verb=new= instruction, for example:
+\begin{verbatim}
+m_buffer[0][x][y][z] = new Fluid_Node<T_D,T_N>;
+\end{verbatim}
+This technique is used to build the simulation from the file describing its
+geometry, as is done in the method \verb=load_geometry()= of the Lattice class
+(\cf line 73). Thus, once the geometry has been built, each member function of
+\verb=Node<T_D, T_N>= that is called will be that of the derived class of
+\verb=Node<T_D, T_N>= instantiated in \verb=m_buffer[nbuf][x][y][z]=. In
+particular, the function \verb=collide()= will be that of the fluid, the
+boundary, or the solid (\cf section~\ref{sec:maBLB-nodes}).\\
+
+\setstretch{.8} \scriptsize
+\input{code/lattice.hpp}
+
+\subsection{Lattice nodes -- Class Node}
+\label{sec:maBLB-nodes}
+\setstretch{1} \normalsize
+
+As stated in the previous section, the elements (or nodes) of the lattice are
+derived classes of an abstract class \verb=Node<T_D,T_N>= parameterized by the
+dimension of the problem \verb=T_D= and the number of discrete velocities
+\verb=T_N=. This abstract class is the parent class of the different node types
+used to build simulations. Three node types are implemented here. The first two
+are very similar: the \verb=Fluid_Node<T_D,T_N>= nodes (line 87) and the
+\verb=Bound_Node<T_D,T_N>= nodes (line 286), which describe the fluid and the
+boundaries (fluid-solid interfaces), respectively. The main difference between
+these two node types is their \emph{collide()} method, which for the
+\verb=Fluid_Node<T_D,T_N>= node is the BGK collision operator and for the
+\verb=Bound_Node<T_D,T_N>= node is the Maxwell boundary collision operator with
+full accommodation. The \verb=Bound_Node<T_D,T_N>= node also carries the
+information about the normal to the boundary. The last node type,
+\verb=Solid_Node<T_D,T_N>= (line 476), describes the behavior of the solid. Its
+methods are empty; only the accessors to the macroscopic fields return
+constant, hard-coded values.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.4\linewidth]{code/nodes-herit-graph.png}
+  \caption{Inheritance graph of the nodes.}
+\end{figure}
+
+\setstretch{.8} \scriptsize
+\input{code/node.hpp}
+
+\subsection{Velocity space -- Class Vspace}
+\label{sec:maBLB-vspace}
+
+\setstretch{1}
+In the example programs, the dimension of space is 2 (TD=2) and the number of
+discrete velocities is 16 (TN=16); the scheme is therefore based on $\ch_{4}$.
+In these examples, the velocity system (discrete velocities and associated
+weights) is loaded by the method \emph{load\textunderscore
+  velocity\textunderscore space()}, which is merely a link, in the Lattice
+class, to the method \emph{load()} of the Vspace class. The command is as
+follows:
+
+\begin{verbatim}
+L.load_velocity_space("vspace.txt");
+\end{verbatim}
+
+\normalsize Reading this Vspace method (line 18) shows the layout (format) that
+the file \emph{vspace.txt} must have. This file must contain, as its first
+element, the magnitude of the maximum velocity, followed by the coordinates of
+each \textbf{normalized} discrete velocity and its weight.
+
+That is, in 2D:\\
+$v_{max}$ \\
+$v_{0\,x}/v_{max}$\quad $v_{0\,y}/v_{max}$\quad $\omega_{0}$\\
+$\ldots$\\
+$v_{q\,x}/v_{max}$\quad $v_{q\,y}/v_{max}$\quad $\omega_{q}$\\
+
+\normalsize
+Example for a scheme based on $\ch_{4}$ in dimension 2:
+
+%% \setstretch{.8}
+\scriptsize
+2.33441421833898 \\
+-1 -1 0.00210459405070091 \\
+-1 -0.317837245195782 0.0208333333333333 \\
+-1 0.317837245195782 0.0208333333333333 \\
+-1 1 0.00210459405070091 \\
+-0.317837245195782 -1 0.0208333333333333 \\
+-0.317837245195782 -0.317837245195782 0.206228739282632 \\
+-0.317837245195782 0.317837245195782 0.206228739282632 \\
+-0.317837245195782 1 0.0208333333333333 \\
+0.317837245195782 -1 0.0208333333333333 \\
+0.317837245195782 -0.317837245195782 0.206228739282632 \\
+0.317837245195782 0.317837245195782 0.206228739282632 \\
+0.317837245195782 1 0.0208333333333333 \\
+1 -1 0.00210459405070091 \\
+1 -0.317837245195782 0.0208333333333333 \\
+1 0.317837245195782 0.0208333333333333 \\
+1 1 0.00210459405070091 \\
+
+\setstretch{.8} \scriptsize
+\input{code/vspace.hpp}
+
+\subsection{Global variables}
+\label{sec:maBLB-globals}
+\setstretch{1} \normalsize
+
+The following file, \emph{globals.hpp}, contains the includes of the useful
+header files as well as an enumeration of the node types (line 21) implemented
+in the maBLB code.
+
+\setstretch{.8} \scriptsize
+\input{code/globals.hpp}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

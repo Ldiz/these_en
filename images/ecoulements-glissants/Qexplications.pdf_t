@@ -1,0 +1,33 @@
+\begin{picture}(0,0)%
+\includegraphics{Qexplications.pdf}%
+\end{picture}%
+\setlength{\unitlength}{4144sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+  \reset@font\fontsize{#1}{#2pt}%
+  \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+  \selectfont}%
+\fi\endgroup%
+\begin{picture}(5233,3554)(889,-3697)
+%  Begin plot #1 
+\put(5667,-434){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$Q_0$ (Eq.~\eqref{eq:QonQ0}) with $C_1 = 1$ and $C_2 = 0.13$}}}}
+%  Begin plot #2 
+\put(5667,-643){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$Q_{\infty}$ (Eq.~\eqref{eq:QinfonQ0})}}}}
+%  Begin plot #3 
+\put(5667,-852){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$1/6K_{n}$ (Navier-Stokes)}}}}
+%  Begin plot #4 
+\put(5667,-1061){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}Experimental values (\cf Tab.~\ref{tab:QvsKn})}}}}
+\put(1481,-3059){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1}}}}
+\put(1481,-2127){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 10}}}}
+\put(1481,-1195){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 100}}}}
+\put(1481,-263){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1000}}}}
+\put(1552,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.001}}}}
+\put(2407,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.01}}}}
+\put(3263,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.1}}}}
+\put(4118,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1}}}}
+\put(4974,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 10}}}}
+\put(5829,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 100}}}}
+\put(1024,-1743){\rotatebox{90.0}{\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$Q/(4\,U_0\,K_n)$}}}}}
+\put(3819,-3637){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$K_n$}}}}
+\end{picture}%

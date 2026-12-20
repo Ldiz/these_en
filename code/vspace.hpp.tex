@@ -1,0 +1,140 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{///\ $\backslash$file}\hlstd{\ \ \ }\hlslc{vspace.hpp}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{///\ $\backslash$author\ Léonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{///\ $\backslash$date}\hlstd{\ \ \ }\hlslc{Mon\ Jun\ 14\ 13:42:58\ 2010}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\\
+\hllin{\ \ \ \ 5\ }\hlppc{\#ifndef\ \textunderscore VSPACE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlppc{\#define\ \textunderscore VSPACE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\\
+\hllin{\ \ \ \ 8\ }\hlppc{\#include\ }\hlpps{"globals.hpp"}\hlppc{}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\\
+\hllin{\ \ \ 10\ }\hlslc{///\ $\backslash$class\ Vspace}\\
+\hllin{\ \ \ 11\ }\hlstd{}\hlslc{///\ $\backslash$bref\ Velocity\ Space\ template\ class.}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.\ }\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ the\ total\ number\ of\ discretes\ velocity.}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$\ }\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlkwc{class\ }\hlstd{Vspace\ }\hlopt{\{}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ \ 17\ }\hlstd{\\
+\hllin{\ \ \ 18\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Inititialisation:\ load\ velocity\ space\ from\ file.}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{load\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{inputFile}\hlopt{)\ \{}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileT\textunderscore Name}\hlopt{;\ }\hlstd{fileT\textunderscore Name\ }\hlopt{$<$$<$\ }\hlstd{inputFile}\hlopt{;}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ in}\hlopt{;}\\
+\hllin{\ \ \ 22\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileT\textunderscore Name}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{in}\hlopt{);}\\
+\hllin{\ \ \ 23\ }\hlstd{\\
+\hllin{\ \ \ 24\ }}\hlstd{\ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore c0}\hlopt{;}\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore c0\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{m\textunderscore c0}\hlopt{;}\\
+\hllin{\ \ \ 26\ }\hlstd{\\
+\hllin{\ \ \ 27\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ \ 31\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore w}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ \ 32\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}}\hlstd{\ \ }\hlopt{}\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 34\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{v2\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ \ 37\ }\hlstd{\\
+\hllin{\ \ \ 38\ }}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ ==\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)\ \{}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore vunit}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ if}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore vunit}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ /\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]});}\\
+\hllin{\ \ \ 43\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ else}\\
+\hllin{\ \ \ 44\ }\hlstd{\\
+\hllin{\ \ \ 45\ }}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{v2\ }\hlopt{+=\ }\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ {*}\ }\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore vabs}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]});}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore v2}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ =\ }\hlstd{v2}\hlopt{;\ }\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ \ 50\ }\hlstd{\\
+\hllin{\ \ \ 51\ }}\hlstd{\ \ \ \ }\hlstd{m\textunderscore c02}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore c0}\hlopt{{*}}\hlstd{m\textunderscore c0}\hlopt{;}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore k}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{m\textunderscore c02}\hlopt{;}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore kon2}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore k}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ \ 54\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore k2}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore k}\hlopt{{*}}\hlstd{m\textunderscore k}\hlopt{;}\\
+\hllin{\ \ \ 55\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore k2on2\ }\hlopt{=\ }\hlstd{m\textunderscore k2}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore k3}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore k}\hlopt{{*}}\hlstd{m\textunderscore k}\hlopt{{*}}\hlstd{m\textunderscore k}\hlopt{;}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore k3on6\ }\hlopt{=\ }\hlstd{m\textunderscore k3}\hlopt{/}\hlstd{}\hlnum{6}\hlstd{}\hlopt{.;\ }\\
+\hllin{\ \ \ 58\ }\hlstd{\\
+\hllin{\ \ \ 59\ }}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ load()}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 61\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Size\ accessor.}\\
+\hllin{\ \ \ 62\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{}\hlkwd{size}\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 63\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{T\textunderscore N}\hlopt{;}\\
+\hllin{\ \ \ 64\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 66\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Velocity\ accessor.}\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{v\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore v}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 70\ }\hlstd{\\
+\hllin{\ \ \ 71\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Squar\ velocity\ accessor.}\\
+\hllin{\ \ \ 72\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{v2\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 73\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore v2}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 75\ }\hlstd{\\
+\hllin{\ \ \ 76\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normalised\ velocity\ accessor\ {-}{-}\ The\ beam's\ direction.}\\
+\hllin{\ \ \ 77\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{vunit\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 78\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore vunit}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 79\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 80\ }\hlstd{\\
+\hllin{\ \ \ 81\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normalised\ velocity\ accessor\ {-}{-}\ The\ beam's\ direction.}\\
+\hllin{\ \ \ 82\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{vabs\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 83\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore vabs}\hlopt{{[}}\hlstd{index}\hlopt{{]}{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 84\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 85\ }\hlstd{\\
+\hllin{\ \ \ 86\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Weight\ accesor.}\\
+\hllin{\ \ \ 87\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{w\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore w}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ \ 89\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 90\ }\hlstd{\\
+\hllin{\ \ \ 91\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Maximal\ velocity\ accessor\ {-}{-}\ Physiclaly,\ the\ speed\ of\ the\ sound.}\\
+\hllin{\ \ \ 92\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{c0\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 93\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore c0}\hlopt{;}\\
+\hllin{\ \ \ 94\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 95\ }\hlstd{\\
+\hllin{\ \ \ 96\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Constants\ accessors.}\\
+\hllin{\ \ \ 97\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{c02\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 98\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore c02}\hlopt{;}\\
+\hllin{\ \ \ 99\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 100\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{k\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 101\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore k}\hlopt{;}\\
+\hllin{\ \ 102\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 103\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{kon2\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 104\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore kon2}\hlopt{;}\\
+\hllin{\ \ 105\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 106\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{k2\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 107\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore k2}\hlopt{;}\\
+\hllin{\ \ 108\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 109\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{k2on2\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 110\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore k2on2}\hlopt{;}\\
+\hllin{\ \ 111\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 112\ }\hlstd{\ \\
+\hllin{\ \ 113\ }}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{k3\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 114\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore k3}\hlopt{;}\\
+\hllin{\ \ 115\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\\
+\hllin{\ \ 116\ }\hlstd{\\
+\hllin{\ \ 117\ }}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{k3on6\ }\hlstd{}\hlopt{()\ }\hlstd{}\hlkwb{const\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 118\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore k3on6}\hlopt{;}\\
+\hllin{\ \ 119\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 120\ }\hlstd{}\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 121\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Data}\\
+\hllin{\ \ 122\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,}\hlstd{T\textunderscore D}\hlopt{$>$,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore v}\hlopt{;}\\
+\hllin{\ \ 123\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore w}\hlopt{;}\\
+\hllin{\ \ 124\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore c0}\hlopt{;\ }\\
+\hllin{\ \ 125\ }\hlstd{\\
+\hllin{\ \ 126\ }}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore v2}\hlopt{;}\\
+\hllin{\ \ 127\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,}\hlstd{T\textunderscore D}\hlopt{$>$,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore vunit}\hlopt{;}\\
+\hllin{\ \ 128\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,}\hlstd{T\textunderscore D}\hlopt{$>$,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore vabs}\hlopt{;}\\
+\hllin{\ \ 129\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t}\hlstd{}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore Iop}\hlopt{;}\\
+\hllin{\ \ 130\ }\hlstd{\\
+\hllin{\ \ 131\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Some\ constants.}\\
+\hllin{\ \ 132\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore c02}\hlopt{,\ }\hlstd{m\textunderscore k}\hlopt{,\ }\hlstd{m\textunderscore kon2}\hlopt{,\ }\hlstd{m\textunderscore k2}\hlopt{,\ }\hlstd{m\textunderscore k2on2}\hlopt{,\ }\hlstd{m\textunderscore k3}\hlopt{,\ }\hlstd{m\textunderscore k3on6}\hlopt{;}\\
+\hllin{\ \ 133\ }\hlstd{}\hlopt{\};}\\
+\hllin{\ \ 134\ }\hlstd{}\\
+\hllin{\ \ 135\ }\hlppc{\#endif\ }\hlcom{/{*}\ \textunderscore VSPACE\textunderscore H\textunderscore \ {*}/}\hlppc{}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

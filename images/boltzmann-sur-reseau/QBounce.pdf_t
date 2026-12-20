@@ -1,0 +1,34 @@
+\begin{picture}(0,0)%
+\includegraphics{QBounce.pdf}%
+\end{picture}%
+\setlength{\unitlength}{4144sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+  \reset@font\fontsize{#1}{#2pt}%
+  \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+  \selectfont}%
+\fi\endgroup%
+\begin{picture}(5231,3554)(889,-3697)
+%  Begin plot #1 
+\put(5523,-434){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}Analytical Boltzmann-BGK ($K_n\ll 1$)}}}}
+%  Begin plot #2 
+\put(5523,-643){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}Navier-Stokes, no slip}}}}
+%  Begin plot #3 
+\put(5523,-852){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}Experimental values}}}}
+%  Begin plot #4 
+\put(5523,-1061){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}LBM $D_2Q_9$, kinetic boundaries}}}}
+%  Begin plot #5 
+\put(5523,-1270){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}LBM $D_2Q_9$, Bounce-Back}}}}
+\put(1481,-3340){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.1}}}}
+\put(1481,-2571){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1}}}}
+\put(1481,-1802){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 10}}}}
+\put(1481,-1032){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 100}}}}
+\put(1481,-263){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1000}}}}
+\put(1552,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.001}}}}
+\put(2752,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.01}}}}
+\put(3953,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 0.1}}}}
+\put(5153,-3459){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault} 1}}}}
+\put(1024,-1743){\rotatebox{90.0}{\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$Q/(4\,U_0\,K_n)$}}}}}
+\put(3819,-3637){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$K_n$}}}}
+\end{picture}%

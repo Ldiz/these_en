@@ -1,0 +1,342 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlcom{/{*}{*}}\\
+\hllin{\ \ \ \ 2\ }\hlcom{\ {*}\ @file}\hlstd{\ \ \ }\hlcom{geometry.hpp}\\
+\hllin{\ \ \ \ 3\ }\hlcom{\ {*}\ @author\ Léonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 4\ }\hlcom{\ {*}\ @date}\hlstd{\ \ \ }\hlcom{Wed\ Jun}\hlstd{\ \ }\hlcom{2\ 20:57:13\ 2010}\\
+\hllin{\ \ \ \ 5\ }\hlcom{\ {*}\ }\\
+\hllin{\ \ \ \ 6\ }\hlcom{\ {*}/}\hlstd{}\\
+\hllin{\ \ \ \ 7\ }\\
+\hllin{\ \ \ \ 8\ }\hlppc{\#ifndef\ \textunderscore GEOMETRY\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\hlppc{\#define\ \textunderscore GEOMETRY\textunderscore H\textunderscore }\\
+\hllin{\ \ \ 10\ }\hlstd{}\\
+\hllin{\ \ \ 11\ }\hlppc{\#include\ }\hlpps{"globals.hpp"}\hlppc{}\\
+\hllin{\ \ \ 12\ }\hlstd{}\\
+\hllin{\ \ \ 13\ }\hlcom{/{*}{*}}\\
+\hllin{\ \ \ 14\ }\hlcom{\ {*}\ @class\ Geom}\\
+\hllin{\ \ \ 15\ }\hlcom{\ {*}\ }\\
+\hllin{\ \ \ 16\ }\hlcom{\ {*}/}\hlstd{}\\
+\hllin{\ \ \ 17\ }\hlkwc{class\ }\hlstd{Geom\ }\hlopt{\{}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Default\ Ctor.\ {-}{-}\ Creat\ an\ empty\ geometry.}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Geom\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 21\ }\hlstd{\\
+\hllin{\ \ \ 22\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor.\ {-}{-}\ Creat\ geometry\ from\ picture\ created\ with\ the\ png2txt\ script.}\\
+\hllin{\ \ \ 23\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Geom\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{inputFile}\hlopt{)\ \{}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileName}\hlopt{;\ }\hlstd{fileName\ }\hlopt{$<$$<$\ }\hlstd{inputFile}\hlopt{;}\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ in}\hlopt{;\ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileName}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{in}\hlopt{);}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 27\ }}\hlstd{\ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore lx}\hlstd{\ \ }\hlstd{}\hlopt{$>$$>$\ }\hlstd{m\textunderscore ly}\hlstd{\ \ }\hlstd{}\hlopt{$>$$>$\ }\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ \ 28\ }\hlstd{\\
+\hllin{\ \ \ 29\ }}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]});}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]}{[}}\hlstd{}\hlnum{3}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ \ 31\ }\hlstd{\\
+\hllin{\ \ \ 32\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{value}\hlopt{;}\\
+\hllin{\ \ \ 38\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{static\textunderscore cast}\hlstd{}\hlopt{$<$}\hlstd{node\textunderscore type}\hlopt{$>$(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 40\ }\hlstd{\\
+\hllin{\ \ \ 41\ }}\hlstd{\ \ \ \ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 43\ }\hlstd{\\
+\hllin{\ \ \ 44\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor.\ {-}{-}\ Creat\ an\ empty\ geometry\ of\ size\ (lx,ly,lz).}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Geom\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{lx}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{ly}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{lz}\hlopt{)\ }\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{:\ }\hlstd{}\hlkwd{m\textunderscore lx}\hlstd{}\hlopt{(}\hlstd{lx}\hlopt{),\ }\hlstd{}\hlkwd{m\textunderscore ly}\hlstd{}\hlopt{(}\hlstd{ly}\hlopt{),\ }\hlstd{}\hlkwd{m\textunderscore lz}\hlstd{}\hlopt{(}\hlstd{lz}\hlopt{)}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]});}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{fill}\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{data}\hlstd{}\hlopt{(),\ }\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{data}\hlstd{}\hlopt{()\ +\ }\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{num\textunderscore elements}\hlstd{}\hlopt{(),\ }\hlstd{Fluid}\hlopt{);\ }\\
+\hllin{\ \ \ 50\ }\hlstd{\\
+\hllin{\ \ \ 51\ }}\hlstd{\ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]}{[}}\hlstd{}\hlnum{3}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{fill}\hlstd{}\hlopt{(}\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{data}\hlstd{}\hlopt{(),\ }\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{data}\hlstd{}\hlopt{()\ +\ }\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{num\textunderscore elements}\hlstd{}\hlopt{(),\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.);}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 54\ }\hlstd{\\
+\hllin{\ \ \ 55\ }}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore node\textunderscore type\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{node\textunderscore type\ NodeType}\hlopt{)\ \{}\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{NodeType}\hlopt{;}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 58\ }\hlstd{\\
+\hllin{\ \ \ 59\ }}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{creat\textunderscore boundary\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom\textunderscore tmp}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]});}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 61\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom\textunderscore tmp\ }\hlopt{=\ }\hlstd{m\textunderscore geom}\hlopt{;}\\
+\hllin{\ \ \ 62\ }\hlstd{\\
+\hllin{\ \ \ 63\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(;;)\ \{}\\
+\hllin{\ \ \ 64\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlslc{///\ Make\ the\ geometry\ clean\ ...}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ \ 66\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{inext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{i\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lx}\hlopt{)\%}\hlstd{m\textunderscore lx}\hlopt{;}\\
+\hllin{\ \ \ 70\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{ipre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{i\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lx}\hlopt{)\%}\hlstd{m\textunderscore lx}\hlopt{;}\\
+\hllin{\ \ \ 71\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{jnext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{j\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore ly}\hlopt{)\%}\hlstd{m\textunderscore ly}\hlopt{;}\\
+\hllin{\ \ \ 72\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{jpre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{j\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore ly}\hlopt{)\%}\hlstd{m\textunderscore ly}\hlopt{;}\\
+\hllin{\ \ \ 73\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{knext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{k\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lz}\hlopt{)\%}\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{kpre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{k\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lz}\hlopt{)\%}\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ \ 75\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 76\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\&\&\ }\\
+\hllin{\ \ \ 77\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{ipre}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid\ }\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{inext}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)\ \textbar \textbar \ }\\
+\hllin{\ \ \ 78\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{jpre}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid\ }\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{jnext}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)\ \textbar \textbar }\\
+\hllin{\ \ \ 79\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{kpre}\hlopt{{]}\ ==\ }\hlstd{Fluid\ }\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{knext}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)\ ))}\\
+\hllin{\ \ \ 80\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 81\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom\textunderscore tmp}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Fluid}\hlopt{;}\hlstd{\ \ \ \ }\hlopt{}\\
+\hllin{\ \ \ 82\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 83\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 84\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom\ }\hlopt{==\ }\hlstd{m\textunderscore geom\textunderscore tmp}\hlopt{)\ }\\
+\hllin{\ \ \ 85\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{break}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 86\ }\hlstd{\\
+\hllin{\ \ \ 87\ }}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore geom\ }\hlopt{=\ }\hlstd{m\textunderscore geom\textunderscore tmp}\hlopt{;}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 89\ }\hlstd{\\
+\hllin{\ \ \ 90\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Now,\ creat\ boundaries\ and\ find\ normals\ ...}\\
+\hllin{\ \ \ 91\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ \ 92\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ \ 93\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ \ 94\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 95\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{inext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{i\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lx}\hlopt{)\%}\hlstd{m\textunderscore lx}\hlopt{;}\\
+\hllin{\ \ \ 96\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{ipre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{i\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lx}\hlopt{)\%}\hlstd{m\textunderscore lx}\hlopt{;}\\
+\hllin{\ \ \ 97\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 98\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{ipre}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ \ 99\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 100\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 101\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ {-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 102\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 103\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{inext}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 104\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 105\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 106\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 107\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 108\ }\hlstd{\\
+\hllin{\ \ 109\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{jnext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{j\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore ly}\hlopt{)\%}\hlstd{m\textunderscore ly}\hlopt{;}\\
+\hllin{\ \ 110\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{jpre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{j\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore ly}\hlopt{)\%}\hlstd{m\textunderscore ly}\hlopt{;}\\
+\hllin{\ \ 111\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 112\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)\ }\\
+\hllin{\ \ 113\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{jpre}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 114\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 115\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 116\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ =\ {-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 117\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 118\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ if\ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)}\\
+\hllin{\ \ 119\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{jnext}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 120\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 121\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 122\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ =\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 123\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 124\ }\hlstd{\\
+\hllin{\ \ 125\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{!=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)}\\
+\hllin{\ \ 126\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 127\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{knext}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{k\ }\hlopt{+\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lz}\hlopt{)\%}\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ 128\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{kpre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{k\ }\hlopt{{-}\ }\hlstd{}\hlnum{1\ }\hlstd{}\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore lz}\hlopt{)\%}\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ 129\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 130\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)\ }\\
+\hllin{\ \ 131\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{kpre}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 132\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 133\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 134\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}\ =\ {-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 135\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 136\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ if\ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)}\\
+\hllin{\ \ 137\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\&\&\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{knext}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 138\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 139\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{Bound}\hlopt{;}\\
+\hllin{\ \ 140\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}\ =\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 141\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 142\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 143\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 144\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 145\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Finally,\ we\ normalise\ normals\ ...}\\
+\hllin{\ \ 146\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 147\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 148\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 149\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\hlstd{\ \ \ \ \ \ \ \ \ }\hlopt{}\\
+\hllin{\ \ 150\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{norm\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 151\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)}\\
+\hllin{\ \ 152\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 153\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{l\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{l\ }\hlopt{!=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{;\ ++}\hlstd{l}\hlopt{)}\\
+\hllin{\ \ 154\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{norm\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{pow}\hlstd{}\hlopt{(}\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{l}\hlopt{{]},}\hlstd{}\hlnum{2}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 155\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{l\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{l\ }\hlopt{!=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{;\ ++}\hlstd{l}\hlopt{)}\\
+\hllin{\ \ 156\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{l}\hlopt{{]}\ /=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{norm}\hlopt{);}\\
+\hllin{\ \ 157\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 158\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 159\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 160\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{l\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{l\ }\hlopt{!=\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{;\ ++}\hlstd{l}\hlopt{)}\\
+\hllin{\ \ 161\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{norm\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{pow}\hlstd{}\hlopt{(}\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{l}\hlopt{{]},}\hlstd{}\hlnum{2}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 162\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{l\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{l\ }\hlopt{!=\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{;\ ++}\hlstd{l}\hlopt{)}\\
+\hllin{\ \ 163\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{l}\hlopt{{]}\ /=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{norm}\hlopt{);}\\
+\hllin{\ \ 164\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 165\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 166\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 167\ }\hlstd{\\
+\hllin{\ \ 168\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Load\ picture\ from\ file\ created\ with\ the\ png2txt\ script.}\\
+\hllin{\ \ 169\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{load\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{inputFile}\hlopt{)\ \{}\\
+\hllin{\ \ 170\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileName}\hlopt{;\ }\hlstd{fileName\ }\hlopt{$<$$<$\ }\hlstd{inputFile}\hlopt{;}\\
+\hllin{\ \ 171\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ in}\hlopt{;\ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileName}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{in}\hlopt{);}\\
+\hllin{\ \ 172\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ 173\ }}\hlstd{\ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore lx}\hlstd{\ \ }\hlstd{}\hlopt{$>$$>$\ }\hlstd{m\textunderscore ly}\hlstd{\ \ }\hlstd{}\hlopt{$>$$>$\ }\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ 174\ }\hlstd{\\
+\hllin{\ \ 175\ }}\hlstd{\ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]});}\\
+\hllin{\ \ 176\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{]}{[}}\hlstd{m\textunderscore lz}\hlopt{{]}{[}}\hlstd{}\hlnum{3}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ 177\ }\hlstd{\\
+\hllin{\ \ 178\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 179\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 180\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 181\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 182\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{value}\hlopt{;\ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{value}\hlopt{;}\\
+\hllin{\ \ 183\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{static\textunderscore cast}\hlstd{}\hlopt{$<$}\hlstd{node\textunderscore type}\hlopt{$>$(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 184\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 185\ }\hlstd{\\
+\hllin{\ \ 186\ }}\hlstd{\ \ \ \ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 187\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 188\ }\hlstd{\\
+\hllin{\ \ 189\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Save\ created\ geometry\ in\ file.\ }\\
+\hllin{\ \ 190\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ This\ file\ is\ the\ input\ for\ simulation.}\\
+\hllin{\ \ 191\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{save\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{outputFile}\hlopt{)\ \{}\\
+\hllin{\ \ 192\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileName}\hlopt{;\ }\hlstd{fileName\ }\hlopt{$<$$<$\ }\hlstd{outputFile}\hlopt{;}\\
+\hllin{\ \ 193\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ out}\hlopt{;\ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileName}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{out}\hlopt{);}\\
+\hllin{\ \ 194\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{precision}\hlstd{}\hlopt{(}\hlstd{std}\hlopt{::}\hlstd{numeric\textunderscore limits}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{$>$::}\hlstd{digits}\hlopt{);}\\
+\hllin{\ \ 195\ }\hlstd{\\
+\hllin{\ \ 196\ }}\hlstd{\ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore lx\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore ly\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore lz\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 197\ }\hlstd{\\
+\hllin{\ \ 198\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 199\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 200\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 201\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ !=\ }\hlstd{Bound}\hlopt{)}\\
+\hllin{\ \ 202\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}}\hlstd{\ \ \ \ \ \ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 203\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 204\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ }\\
+\hllin{\ \ 205\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}}\hlstd{\ \ \ \ \ \ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 206\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 207\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 208\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 209\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}}\hlstd{\ \ \ \ \ \ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 210\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 211\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 212\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 213\ }\hlstd{\\
+\hllin{\ \ 214\ }}\hlstd{\ \ \ \ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 215\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 216\ }\hlstd{\\
+\hllin{\ \ 217\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Save\ created\ geometry\ in\ file.\ }\\
+\hllin{\ \ 218\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ This\ file\ is\ formated\ for\ the\ gnuplot\ software\ and\ is\ only\ do\ for\ geometry\ checking.}\\
+\hllin{\ \ 219\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{save\textunderscore with\textunderscore coord\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{outputFile}\hlopt{)\ \{}\\
+\hllin{\ \ 220\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileName}\hlopt{;\ }\hlstd{fileName\ }\hlopt{$<$$<$\ }\hlstd{outputFile}\hlopt{;}\\
+\hllin{\ \ 221\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ out}\hlopt{;\ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileName}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{out}\hlopt{);}\\
+\hllin{\ \ 222\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{precision}\hlstd{}\hlopt{(}\hlstd{std}\hlopt{::}\hlstd{numeric\textunderscore limits}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{$>$::}\hlstd{digits}\hlopt{);}\\
+\hllin{\ \ 223\ }\hlstd{\\
+\hllin{\ \ 224\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ index\ 0\ :\ Fluid}\\
+\hllin{\ \ 225\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 226\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 227\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 228\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)}\\
+\hllin{\ \ 229\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ }\\
+\hllin{\ \ 230\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 231\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 232\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 233\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 234\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 235\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{k\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 236\ }\hlstd{\\
+\hllin{\ \ 237\ }}\hlstd{\ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 238\ }\hlstd{\\
+\hllin{\ \ 239\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ index\ 1}\\
+\hllin{\ \ 240\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 241\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 242\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 243\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{((}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Solid}\hlopt{))}\\
+\hllin{\ \ 244\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ }\\
+\hllin{\ \ 245\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 246\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 247\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 248\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 249\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 250\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{k\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 251\ }\hlstd{\\
+\hllin{\ \ 252\ }}\hlstd{\ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 253\ }\hlstd{}\hlstd{\ \ \ }\hlstd{\\
+\hllin{\ \ 254\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ index\ 2\ :\ Bound}\\
+\hllin{\ \ 255\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 256\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 257\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 258\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)}\\
+\hllin{\ \ 259\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ }\\
+\hllin{\ \ 260\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 261\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j}\hlstd{\ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 262\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 263\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 264\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 265\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{k\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ 266\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 267\ }\hlstd{\\
+\hllin{\ \ 268\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ index\ 3\ :\ Normals}\\
+\hllin{\ \ 269\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 270\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 271\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 272\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Bound}\hlopt{)}\\
+\hllin{\ \ 273\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore lz\ }\hlopt{==\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ }\\
+\hllin{\ \ 274\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 275\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 276\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 277\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 278\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else}\\
+\hllin{\ \ 279\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{i\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 280\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{j\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 281\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{k\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 282\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 283\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{\ \\
+\hllin{\ \ 284\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}\ $<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 285\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 286\ }}\hlstd{\ \ \ \ }\hlstd{out\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 287\ }\hlstd{\\
+\hllin{\ \ 288\ }}\hlstd{\ \ \ \ }\hlstd{out}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 289\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 290\ }\hlstd{\\
+\hllin{\ \ 291\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Infos\ is:}\\
+\hllin{\ \ 292\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ {-}\ Size\ of\ the\ geometry\ $\backslash$f\$\ (\ lx,\ ly,\ lz\ )\ $\backslash$f\$.}\\
+\hllin{\ \ 293\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ {-}\ The\ porosity\ $\backslash$f\$\ $\backslash$epsilon\ $\backslash$f\$\ of\ the\ geometry,\ }\\
+\hllin{\ \ 294\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///}\hlstd{\ \ \ }\hlslc{i.e.\ the\ ratio\ of\ the\ non{-}solid\ volume\ $\backslash$f\$\ V\textunderscore \{fluid\}\ $\backslash$f\$\ (excluding\ boundary)}\\
+\hllin{\ \ 295\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///}\hlstd{\ \ \ }\hlslc{and\ the\ total\ volume\ (namely\ $\backslash$f\$\ V\textunderscore \{total\}\ =\ lx$\backslash$,ly$\backslash$,lz\ $\backslash$f\$).\ $\backslash$n}\\
+\hllin{\ \ 296\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///}\hlstd{\ \ \ }\hlslc{Mathematicaly:\ $\backslash$f\$\ $\backslash$displaystyle\ $\backslash$epsilon\ =\ $\backslash$frac\{V\textunderscore \{fluid\}\}\{V\textunderscore \{total\}\}$\backslash$f\$}\\
+\hllin{\ \ 297\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$brief\ Provide\ informations\ about\ the\ geometry\ on\ the\ standard\ output.}\\
+\hllin{\ \ 298\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{infos\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 299\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Sizes\ =\ "}\hlstd{\ \\
+\hllin{\ \ 300\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{m\textunderscore lx\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{",\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore ly\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{",\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{m\textunderscore lz\ \\
+\hllin{\ \ 301\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 302\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 303\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{vol\textunderscore fluid\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 304\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)\ }\\
+\hllin{\ \ 305\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{j}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{j\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{j}\hlopt{)\ }\\
+\hllin{\ \ 306\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{k}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{k\ }\hlopt{!=\ }\hlstd{m\textunderscore lz}\hlopt{;\ ++}\hlstd{k}\hlopt{)\ }\\
+\hllin{\ \ 307\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{j}\hlopt{{]}{[}}\hlstd{k}\hlopt{{]}\ ==\ }\hlstd{Fluid}\hlopt{)\ ++}\hlstd{vol\textunderscore fluid}\hlopt{;}\\
+\hllin{\ \ 308\ }\hlstd{\\
+\hllin{\ \ 309\ }}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Porosity\ =\ "}\hlstd{\ \\
+\hllin{\ \ 310\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ (}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)}\hlstd{vol\textunderscore fluid\ }\hlopt{/\ (}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)(}\hlstd{m\textunderscore lx\ }\hlopt{{*}\ }\hlstd{m\textunderscore ly\ }\hlopt{{*}\ }\hlstd{m\textunderscore lz}\hlopt{)\ }\\
+\hllin{\ \ 311\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 312\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 313\ }\hlstd{\\
+\hllin{\ \ 314\ }}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{box\ }\hlstd{}\hlopt{()\ \{\ }\hlstd{}\hlslc{//\ 2D\ box}\\
+\hllin{\ \ 315\ }\hlstd{\\
+\hllin{\ \ 316\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore lx}\hlopt{;\ ++}\hlstd{i}\hlopt{)}\\
+\hllin{\ \ 317\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 318\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ }\hlstd{Solid}\hlopt{;\ }\\
+\hllin{\ \ 319\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{m\textunderscore ly}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ }\hlstd{Solid}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 320\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 321\ }\hlstd{\ \\
+\hllin{\ \ 322\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{;\ }\hlstd{i\ }\hlopt{!=\ }\hlstd{m\textunderscore ly}\hlopt{;\ ++}\hlstd{i}\hlopt{)}\\
+\hllin{\ \ 323\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ 324\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ }\hlstd{Solid}\hlopt{;}\\
+\hllin{\ \ 325\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore geom}\hlopt{{[}}\hlstd{m\textunderscore lx}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{[}}\hlstd{i}\hlopt{{]}{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}\ =\ }\hlstd{Solid}\hlopt{;\ }\\
+\hllin{\ \ 326\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 327\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 328\ }\hlstd{}\\
+\hllin{\ \ 329\ }\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 330\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{multi\textunderscore array}\hlopt{$<$}\hlstd{node\textunderscore type}\hlopt{,\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{$>$\ }\hlstd{m\textunderscore geom}\hlopt{,\ }\hlstd{m\textunderscore geom\textunderscore tmp}\hlopt{;}\\
+\hllin{\ \ 331\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Boundary\ normals'.}\\
+\hllin{\ \ 332\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{multi\textunderscore array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{4}\hlstd{}\hlopt{$>$\ }\hlstd{m\textunderscore normal}\hlopt{;}\\
+\hllin{\ \ 333\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ }\\
+\hllin{\ \ 334\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{m\textunderscore lx}\hlopt{,\ }\hlstd{m\textunderscore ly}\hlopt{,\ }\hlstd{m\textunderscore lz}\hlopt{;}\\
+\hllin{\ \ 335\ }\hlstd{}\hlopt{\};}\\
+\hllin{\ \ 336\ }\hlstd{}\\
+\hllin{\ \ 337\ }\hlppc{\#endif\ }\hlcom{/{*}\ \textunderscore GEOMETRY\textunderscore H\textunderscore \ {*}/}\hlppc{}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

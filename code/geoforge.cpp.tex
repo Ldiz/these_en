@@ -1,0 +1,46 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlcom{/{*}{*}}\\
+\hllin{\ \ \ \ 2\ }\hlcom{\ {*}\ @file}\hlstd{\ \ \ }\hlcom{geoforge.cpp}\\
+\hllin{\ \ \ \ 3\ }\hlcom{\ {*}\ @author\ Leonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 4\ }\hlcom{\ {*}\ @date}\hlstd{\ \ \ }\hlcom{Sun\ Aug\ 21\ 20:10:51\ 2011}\\
+\hllin{\ \ \ \ 5\ }\hlcom{\ {*}\ }\\
+\hllin{\ \ \ \ 6\ }\hlcom{\ {*}/}\hlstd{}\\
+\hllin{\ \ \ \ 7\ }\hlppc{\#include\ }\hlpps{"geometry.hpp"}\hlppc{}\\
+\hllin{\ \ \ \ 8\ }\hlstd{}\hlppc{\#include\ $<$iostream$>$}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\\
+\hllin{\ \ \ 10\ }\hlkwb{int\ }\hlstd{}\hlkwd{main}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{argc}\hlopt{,\ }\hlstd{}\hlkwb{char}\hlstd{}\hlopt{{*}\ }\hlstd{argv}\hlopt{{[}{]})}\\
+\hllin{\ \ \ 11\ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{switch\ }\hlstd{}\hlopt{(\ }\hlstd{argc\ }\hlopt{)\ }\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{case\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{:\ }\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{Geom\ G}\hlopt{;}\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{load}\hlstd{}\hlopt{(}\hlstd{argv}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{creat\textunderscore boundary}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{save}\hlstd{}\hlopt{(}\hlstd{argv}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]});}\hlstd{\ \ \ }\hlopt{}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{infos}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Done.}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 22\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 23\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{case\ }\hlstd{}\hlnum{4}\hlstd{}\hlopt{:\ }\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{Geom\ G}\hlopt{;}\\
+\hllin{\ \ \ 27\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{load}\hlstd{}\hlopt{(}\hlstd{argv}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]});\ }\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{creat\textunderscore boundary}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{save}\hlstd{}\hlopt{(}\hlstd{argv}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{save\textunderscore with\textunderscore coord}\hlstd{}\hlopt{(}\hlstd{argv}\hlopt{{[}}\hlstd{}\hlnum{3}\hlstd{}\hlopt{{]});}\\
+\hllin{\ \ \ 31\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{infos}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 32\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Done.}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{default}\hlstd{}\hlopt{:\ }\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\{}\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Usage:\ geoforge\ inputFile\ outputFile\ {[}CoordOutputFile{]}}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 38\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwd{exit}\hlstd{}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlopt{\}}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

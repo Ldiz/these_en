@@ -1,0 +1,316 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+This doctoral thesis concerns the contribution of kinetic theory to the
+simulation of fluid flows, particularly gas flows, in small confining
+structures. By small, we mean, for gases under standard conditions, sizes
+ranging from a millimeter down to a nanometer. We will therefore be dealing here
+with ``microflows,'' whose study is the subject of a recent discipline called
+microfluidics~\cite{Colin2004521,MemsHandbook}\footnote{Microfluidics is a
+  young discipline because the technical means of building microsystems, which
+  come mainly from microelectronics, are themselves young.}. Although
+microfluidics is mainly concerned with the study of manufactured
+microsystems\footnote{These microsystems are called MEMS, for
+  Micro-Electro-Mechanical Systems.} (microturbines, micropumps, etc.), such
+flows abound in nature, particularly in porous geomaterials, but also in
+industry, where porous materials, natural or synthetic, are used, for example,
+as filters, valves, molecular sieves, or motionless pumps~\cite{Gupta2008}.
+Porous materials have the particular feature of having relatively complex,
+tortuous, and disordered geometries, and they can also exhibit several
+characteristic sizes. Indeed, a porous material may have a very broad pore size
+distribution, or may simply contain cracks that are large compared to its
+average pore size. These two features make the numerical simulation of such
+flows difficult. On the one hand, complex geometries give rise to difficulties
+with boundary conditions; on the other hand, as we will see in the next section,
+the diversity of size scales of the confining structures requires a finer
+description of the fluid than continuum mechanics, which ceases to be valid at
+small scales, where the granular/atomic structure of matter begins to manifest
+itself.
+
+%% Lattice Boltzmann methods (LBM) have so far been developed
+%% as alternatives to classical CFD methods, based on solving
+%% the Navier-Stokes equations, whose validity is limited to the
+%% hydrodynamic regime (see, for example, \cite{Chen_Doolen_1998,Succi2001,Wolf-Gladrow}).
+%% These efficient and very flexible methods make it possible to simulate
+%% flows in complex geometries such as those of porous
+%% media~\cite{Shirani2007,Qinjun2002,Kutay2006,Sukop2007}.
+
+The description proposed here is that of non-equilibrium statistical physics, in
+which the fluid is described by a probability distribution function whose
+evolution is governed by the Boltzmann equation. More precisely, we propose to
+extend lattice Boltzmann methods (LBM), which are known to be valid in the
+hydrodynamic limit, to non-hydrodynamic flows, following the systematic
+procedure for constructing LBM proposed by Shan and He~\cite{ShanHe1998}.
+
+Let us begin by defining more precisely the different flow regimes, as well as
+the different descriptions and numerical methods associated with them.
+
+\section[Approaches in fluid mechanics and their limits of
+validity]{The different approaches in fluid mechanics and their limits of
+  validity}
+\label{sec:descriptions-regimes-validite}
+
+In fluid mechanics, the most commonly used description is continuum mechanics
+(CM). It describes the spatiotemporal evolution of the macroscopic density,
+momentum, and energy fields by means of the Navier-Stokes
+equations~\cite{landaumf,guyon}. From the point of view of statistical physics,
+these fields are at equilibrium. Yet, by definition, a system at equilibrium
+cannot evolve in time. The time evolution of these macroscopic fields therefore
+requires introducing equations that represent the departure of the system from
+equilibrium, which drives its evolution. These equations are called
+\emph{constitutive equations}\footnote{Examples of such equations are Fick's
+  law, for mass diffusion, and Fourier's law, for heat diffusion.} and require
+introducing empirical quantities called \emph{transport
+  coefficients}\footnote{The coefficient associated with Fick's law is the
+  diffusion coefficient; for Fourier's law, it is the thermal conductivity.}.
+However, within continuum mechanics, these evolution equations only represent
+very small departures from equilibrium. Yet, in some circumstances, a fluid may
+depart strongly from equilibrium, in which case the equations of continuum
+mechanics are no longer sufficient. A finer description of the fluid is then
+needed. We could, for example, consider the full set of molecules, or atoms,
+that make it up. Solving the equations of motion of this set of molecules,
+known as the $N$-body problem, reproduces the behavior of fluids, including when
+they depart strongly from equilibrium. However, such a description is
+computationally heavy and only allows the simulation of systems made up of a
+small number of molecules.
+
+Between these two descriptions (in terms of complexity) lies kinetic theory,
+which is essentially a statistical description of the $N$-body problem.
+Statistics makes it possible, on the one hand, to considerably reduce the number
+of degrees of freedom of the system and, on the other hand, to go from a
+discontinuous problem (the $N$ bodies) to a continuous one. The $N$ bodies are
+replaced by a statistical distribution function which, although continuous,
+retains the underlying discrete features, with the exception of
+fluctuations\footnote{Reintroducing thermal fluctuations into LBM is a current
+  research topic~\cite{Adhikari2005,Dunweg2009605,Burkhard2007,schillerThesis}.
+  These fluctuations are important for modeling, in particular, the Brownian
+  motion that disperses colloids suspended in liquids or gases.}. The evolution
+of this distribution function is governed by a partial differential equation,
+the Boltzmann equation, which is similar to the equations encountered in
+continuum mechanics and for which numerical techniques are highly developed.
+
+To solve a fluid mechanics problem, one must therefore choose one of these
+descriptions. This choice will obviously depend on the problem. But how can one
+rigorously determine which description is the most appropriate? The answer is
+given by the value of the Knudsen number, which characterizes the ability of the
+fluid to depart from equilibrium (\cf appendix~\ref{sec:Kn} for more details).
+The Knudsen number, denoted $K_n$, is defined by:
+
+\begin{equation}
+  \label{eq:defKn-intro}
+  K_n = \frac{\text{Mean free path of the fluid
+      particles}}{\text{Characteristic length of the flow}}  = \frac{\lambda}{L}.
+\end{equation}
+
+Depending on the value of this number, the flow regime is classified as
+follows:
+
+\begin{itemize}
+\item[$\bullet$] If $K_n \ll 1$, \ie if $\lambda \ll L$, collisions dominate
+  and the fluid remains close to equilibrium. The flow is said to be
+  hydrodynamic.
+\item[$\bullet$] If $K_n \gg 1$, \ie if $\lambda \gg L$, collisions are
+  negligible and the fluid can depart enormously from equilibrium. The flow is
+  called a free molecular flow.
+\item[$\bullet$] If $K_n \sim 1$, \ie if $\lambda \sim L$, the regime is called
+  intermediate or transitional. The fluid can depart from equilibrium, but
+  collisions tend to prevent it from doing so.
+\end{itemize}
+
+A finer division into different regimes can be made, as illustrated in
+figure~\ref{fig:regimes}, which also shows the descriptions and some of the
+methods associated with them. This division places the hydrodynamic regime at
+Knudsen numbers below 0.01. In this range, the equations of continuum mechanics,
+along with its assumptions, can be applied safely. This is the current framework
+of computational fluid dynamics (CFD), for which countless software tools have
+been developed. Some of them are based on solving the Navier-Stokes equations,
+but others rely on particular schemes for solving the Boltzmann-BGK equation,
+called lattice Boltzmann methods (LBM), which are limited to this flow regime.
+LBM are currently the subject of intensive research because they are
+particularly well suited to the parallel architecture of modern
+supercomputers\footnote{LBM are said to be highly parallelizable because the
+  operations they perform are local. Indeed, collisions are local, and
+  streaming only requires knowledge of the immediate neighborhood of the
+  current node.} (computing clusters). For Knudsen numbers greater than 10, we
+find the free molecular regime. It typically corresponds to the conditions
+encountered in aerospace, for example, an artificial satellite moving through
+the rarefied gas of the Earth's very high atmosphere. Indeed, the size $L$ of
+satellites is several times smaller than the mean free path $\lambda$ of the
+molecules of the atmosphere at those altitudes. This regime has also been the
+subject of intensive research and development, although the software tools are
+less abundant and less widely available than those dedicated to the
+hydrodynamic regime. These tools are generally either deterministic molecular
+dynamics codes (which solve the equations of motion of all the particles of the
+fluid, whose number remains limited) or codes that solve the Boltzmann equation
+using random sampling techniques (known as Direct Simulation Monte
+Carlo\footnote{A reference to dice, roulette, and other games of chance played
+  in the casinos of that district of Monaco.} (DSMC)~\cite{Zheng2002}). Between
+these two extreme regimes, two further sub-regimes are distinguished. For
+$0.01 \lesssim K_{n}\lesssim 0.1$, the regime is called the \emph{slip regime}.
+It can be seen as an extension of the hydrodynamic regime, in the sense that the
+fluid can still be described by continuum mechanics; however, some of its
+assumptions are no longer valid. In particular, the fluid can no longer be
+assumed to ``stick'' to the solid walls that bound it: the fluid may have a
+velocity different from that of the wall and appears to slip over it, hence the
+name ``\emph{slip regime}.'' The techniques used for this regime can therefore
+be derived from those used in continuum mechanics by adding special slip
+boundary conditions (slip BC). These slip conditions, however, are obtained from
+the kinetic (or statistical) description of the fluid. Finally, for
+$0.1 \lesssim K_{n} \lesssim 3$, the regime is called the \emph{transition
+  regime}, because it marks the transition between the continuous and granular
+aspects of matter, where matter can appear to exhibit a form of duality. The
+methods that can be used here can only be derived from the statistical
+description. Indeed, continuum mechanics is inadequate because it is not
+particle-based, and if we chose the particle description, we would have to
+compute statistics \textit{a posteriori} on the solutions obtained in order to
+recover the continuum. It is therefore wise, as described in the first chapter
+of this thesis, to compute statistics \textit{a priori} on the system of
+particles that makes up the fluid, and to determine the equations that govern
+the evolution of these statistical properties. This approach has the added
+advantage of considerably reducing the number of degrees of freedom needed to
+describe the system. Starting from this statistical description, two main
+routes are possible. The first consists in determining, through the Boltzmann
+equation, the evolution of the statistical properties of the system, and then
+deducing from the solutions obtained the evolution of the macroscopic
+quantities. This is the route we will take. The other route consists in
+constructing evolution equations for the macroscopic fields from the Boltzmann
+equation; this is known as the method of
+moments~\cite{GradMoments1949,Henning2003}.
+
+%% Burnett equations~\cite{GarciaColin2008149} and
+%% super-Burnett equations~\cite{Xu2003}.
+
+Finally, note that for $K_{n}=0$, the fluid is said to be ideal (inviscid): it has
+zero viscosity and zero thermal conductivity. The equations that govern its
+evolution are the Euler equations. At the other extreme, when
+$K_{n} \rightarrow \infty$, the gas molecules undergo no collisions at all; this
+is called a Knudsen gas.
+
+\begin{figure}
+  \centering
+  \input{images/introduction/regimes.pdf_t}
+  \caption{Flow regimes, descriptions, and associated methods (\cf
+    \tabref{tab:acronymes} for the meaning of the acronyms). The regimes of
+    interest are those likely to coexist within the porous structures
+    considered here. Note that the kinetic description does cover all of these
+    regimes of interest.}
+  \label{fig:regimes}
+\end{figure}
+
+\section{Coexistence of different regimes within the same medium}
+\label{sec:coexistence-regimes}
+
+\begin{figure}[h]
+  \centering
+  \input{images/introduction/poreux.pdf_t}
+  \caption{The confining structure has two characteristic sizes $L_{1}$ and
+    $L_{2}$. A fluid whose particles have a mean free path $\lambda$ flows
+    through this structure. This problem can therefore exhibit two distinct flow
+    regimes.}
+  \label{fig:regimes-poreux}
+\end{figure}
+
+Let us now illustrate how several flow regimes can coexist. A first possible
+situation is shown in figure~\ref{fig:regimes-poreux}, where we consider a
+confining structure made of two connected channels, one of size $L_{1}$ and the
+other of size $L_{2} < L_{1}$. Suppose that a gas under standard conditions
+flows through it. The mean free path of a gas under these conditions is always
+on the order of a hundred nanometers, \ie $\lambda \sim 10^{-7}\,m$. If we
+assume that the flow in the channel of size $L_{2}$ is in the slip regime, with
+$K_{n\,2} \sim 0.1$, then $L_{2} \sim 10\, \lambda \sim 1\,\mu m$. For two
+regimes to coexist, it is enough for the flow in the channel of size $L_{1}$ to
+be in the hydrodynamic regime, \ie $K_{n\,1} \lesssim 0.01$, hence
+$L_{1} \gtrsim 10\, L_{2} \sim 10\,\mu m$. Such a situation is not unusual in
+many porous materials. One example is coal, whose smallest pores are on the
+order of a nanometer in size~\cite{Rodrigues2002} and for which confinement
+effects modify the gas permeability\footnote{In liquids, the mean free path of
+  the molecules is on the order of the size of the molecules, \ie a few
+  angstroms. Liquid flows are therefore always in the hydrodynamic regime; they
+  do not slip, or only slightly. By contrast, a gas can slip if the geometry of
+  the medium and its mean free path allow it. Gas slip at the walls and liquid
+  no-slip lead to a difference between the gas and liquid permeabilities. This
+  phenomenon is known as the Klinkenberg effect.}~(see, for
+example,~\cite{Zhu2007971}).
+
+\begin{figure}[h]
+  \centering
+  \input{images/introduction/poiseuille-pr1.pdf_t}
+  \caption{Pressure-driven flow through a long channel. The length $L'$ of the
+    channel is very large compared to its width $L$. The relevant macroscopic
+    length for defining the Knudsen number here is the width $L$ of the
+    channel.}
+  \label{fig:poiseuille-pr1}
+\end{figure}
+
+The previous situation shows that different flow regimes can coexist within the
+same domain for geometric reasons. However, the existence of several
+characteristic sizes in a structure is not the only possible cause of the
+coexistence of several regimes. Another situation with the same kind of property
+is a gas flowing through a long channel of constant width $L$ under a large
+pressure gradient. To illustrate this, consider the situation shown in
+figure~\ref{fig:poiseuille-pr1}. To simplify the reasoning, the problem is
+assumed to be isothermal at temperature $T_{0}$. The gas is driven by a pressure
+gradient $-\nabla p = (p_{e} - p_{s})/L'$ imposed between the inlet and the
+outlet of the channel. Since the temperature is assumed to be uniform and equal
+to $T_{0}$, the pressure depends only on the local density $n$ in the channel.
+The inlet ($p_{e}$) and outlet ($p_{s} < p_{e}$) pressures therefore depend only
+on the densities $n_{e}$ and $n_{s}$, which correspond to different mean free
+paths $\lambda_{e}$ and $\lambda_{s}$ such that $\lambda_{s} > \lambda_{e}$,
+since $\lambda \propto n^{-1}$. It follows that the Knudsen number varies along
+the channel, with a value $K_{n\,e}$ at the inlet and $K_{n\,s} > K_{n\,e}$ at
+the outlet. Thus, if the pressure varies widely along the channel, different
+flow regimes may still coexist, even though the structure has only one
+characteristic length.
+
+In the general case, the two effects described above can of course combine, and
+the flow regime will depend both on the geometry and on the local mean free
+path.
+
+The key point is that, in some circumstances, several flow regimes can coexist
+within the medium in which we seek to simulate a fluid flow. This is
+particularly true in microporous media, where gas flows may be in regimes
+ranging from hydrodynamic to transitional. Yet, to date, no method can tackle
+such problems efficiently, and research on this question is only in its
+infancy. As mentioned above, methods do exist for handling these different flow
+regimes, but only separately from one another. Given the success of lattice
+Boltzmann methods (LBM) in solving hydrodynamic flows, and given their kinetic
+foundation, they appear to be good candidates for extension to the transition
+regime. This is the purpose of this thesis.
+
+\section{Outline of the thesis}
+\label{sec:plan-de-la-these}
+
+This thesis is organized as follows. In
+chapter~\ref{chap:elements-theorie-cinetique}, entitled ``Elements of Kinetic
+Theory,'' we introduce the fundamental concepts and notions of non-equilibrium
+statistical physics. This introduction to kinetic theory will allow us to place
+LBM back into this theoretical framework\footnote{LBM are indeed often presented
+  as particular methods for solving the Navier-Stokes equations, built on
+  cellular automata (the ``lattice-gas cellular automata'' introduced by Frisch
+  \andal~\cite{Frisch1986} in the late 1980s).}. In
+chapter~\ref{chap:limite-hydrodynamique-boltzmann}, entitled ``Hydrodynamic
+Limit of the Boltzmann Equation,'' we present the relationship between the
+kinetic description and hydrodynamics. We show that, in the limit of small
+Knudsen numbers, solving the Boltzmann equation is equivalent to solving the
+Navier-Stokes equations. In chapter~\ref{chap:ecoulements-glissants}, entitled
+``Slip and Transition Flows,'' we introduce the effects produced by departures
+from equilibrium. We begin by presenting Maxwell's kinetic boundary conditions,
+and then show that, at finite Knudsen numbers, the fluid slips at the walls. The
+effect of this slip on Poiseuille flow is then discussed in detail. The chapter
+ends with a brief description of thermal effects induced by confinement: the
+temperature jump at the wall and the phenomenon of thermal transpiration. In
+chapter~\ref{chap:boltzmann-sur-reseau}, entitled ``The Lattice Boltzmann
+Equation,'' we propose a new method for solving the Boltzmann-BGK equation,
+built on LBM. In chapter~\ref{chap:applications}, entitled ``Validation and
+Applications of the Method,'' the method proposed in
+chapter~\ref{chap:boltzmann-sur-reseau} is validated on a few test cases, whose
+implementations are given and discussed in appendix~\ref{chap:Codes}. With minor
+modifications, these tests can serve as a basis for studying practical cases.
+Finally, a conclusion to this dissertation, along with some perspectives, is
+given in chapter~\ref{chap:conclusion}.
+
+
+%%% local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

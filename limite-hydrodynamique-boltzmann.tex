@@ -1,0 +1,482 @@
+\chapter[Hydrodynamic Limit of the Boltzmann Equation]{Hydrodynamic Limit
+  of \\ the Boltzmann Equation}
+\label{chap:limite-hydrodynamique-boltzmann}
+
+The hydrodynamic behavior of a fluid only manifests itself over time intervals
+much longer than the relaxation time $\tau$ and over distances much larger than
+the mean free path $\lambda$ of the particles. This separation of
+micro/macro scales, characterized by small Knudsen numbers ($K_{n} \ll 1$),
+implies that the fluid is always very close to equilibrium.
+
+In general, the Boltzmann-BGK equation~\eqref{eq:Boltzmann-BGK} is equivalent to
+a hierarchy of balance equations for the moments of the distribution function.
+Like the Boltzmann-BGK equation, this hierarchy can represent the evolution of a
+gas whose distribution function is arbitrarily far from equilibrium---at least
+in principle. However, this hierarchy is open, and closure relations must be
+determined to make it usable.
+
+In this chapter, we begin by writing down and discussing this hierarchy. After
+showing that the first three equations of the moment hierarchy are balance
+equations for the collisional invariants, we will see that, once the
+hydrodynamic limit is reached, solving the Boltzmann-BGK equation is equivalent
+to solving the classical equations of continuum mechanics, \ie the continuity
+equations for the density, momentum, and energy fields.
+
+\section{Moment hierarchy}
+\label{sec:hierarchie-des-moments-sans-force}
+
+The evolution of the moments associated with the evolution of the distribution
+function is obtained by integrating the Boltzmann
+equation~\eqref{eq:Boltzmann-BGK}, weighted by $\Psi_{k}(\vv) = \bigotimes^{k}
+\vv$, over velocity space. When the force term is zero, since $\Psi_{k}$ depends
+neither on space nor on time, we obtain:
+\begin{equation}
+  \frac{\partial}{\partial t} \int \Psi_{k}(\vv)\,f d\vv +
+  \nablax \int
+  \underbrace{\Psi_{k}(\vv)\,\vv}_{\Psi_{k+1}(\vv)}\,f d\vv = \int
+  \Psi_{k}(\vv)\left( \frac{\partial f}{\partial t}\right)_{coll} d\vv.
+\end{equation}
+Or, since the moment of order $k$ of $f$ is
+$\cm_{k} =  \int \Psi_{k}\,f d\vv$:
+\begin{equation}
+  \label{eq:billan-Mk}
+  \drt \cm_{k} + \nabla \cm_{k+1} =
+  \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll}.
+\end{equation}
+
+This system of partial differential equations indexed by $k$ is called the
+\emph{moment hierarchy of $f$}. This hierarchy is open, in the sense that
+solving the equation of order $k$ requires the solution of the equation of order
+$k+1$. To close this hierarchy, we will later introduce some assumptions about
+the distribution function. We can nevertheless give it a meaning. Indeed, at a
+given rank $k$, this equation means that, in a volume $\cv$ of configuration
+space bounded by the surface $\partial \cv$, the time variation of the moment
+$\cm_{k}$ is equal to the incoming flux of the moment $\cm_{k+1}$ through
+$\partial \cv$, plus the variation of $\cm_{k}$ due to collisions. To see this,
+it suffices to integrate equation~(\ref{eq:billan-Mk}) over the volume $\cv$
+and then, using the divergence (Ostrogradsky) theorem, to transform the integral
+of $\nabla \cm_{k+1}$ into a surface integral over $\partial \cv$:
+\begin{equation}
+  \int_{\cv} \nabla \cm_{k+1}\;dV = \int_{\partial \cv} \cm_{k+1} d\V{s},
+\end{equation}
+where $d\V{s}$ is the outward-pointing vector normal to the surface, whose
+length equals the area of the element it represents.
+
+After substitution, we obtain:
+\begin{equation}
+  \drt \int_{\cv} \cm_{k} dV  = - \int_{\partial \cv} \cm_{k+1} d\V{s} +
+  \int_{\cv} \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll}dV.
+\end{equation}
+
+Finally, recall that this hierarchy represents the evolution of a gas with an
+arbitrary distribution function. We could therefore consider using it in place
+of the Boltzmann equation.
+
+\section{Collisional invariants}
+\label{sec:invariants-collisionnels}
+
+Let us first look at the change produced by the collision operator on the
+moments of $f$. To do so, we multiply the collision operator by the function
+$\Psi_{k}(\vv) = \bigotimes^{k}\vv$ and integrate over velocity space:
+\begin{equation}
+  \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll} =
+  -\frac{1}{\tau} \int \Psi_{k}(\vv)(f - \feq) d\vv = -\frac{1}{\tau} (\cm_{k} -
+  \cm^{eq}_{k}).
+\end{equation}
+We saw, when deriving the equilibrium distribution function
+(cf.~section~\ref{sec:fonction-de-distribution-equilibre}), that density,
+momentum, and internal energy are conserved in collisions:
+\begin{align}
+  \rho &= \int f d\vv = \int \feq d\vv \equiv \cm_{0} = \cm_{0}^{eq}, \\
+  \rho \V{u} &= \int \vv f d\vv = \int \vv \feq d\vv \equiv \cm_{1} =  \cm_{1}^{eq},\\
+  2\,\rho\,\varepsilon &= \int | \vv - \V{u} |^2 \,f d\vv = \int | \vv
+  - \V{u} |^2 \feq d\vv \equiv Tr(\cm_{2}) = Tr(\cm_{2}^{eq}).
+\end{align}
+This property therefore requires:
+\begin{align}
+  \left( \frac{\partial \cm_{0}}{\partial t}\right)_{coll} =
+  \left( \frac{\partial \cm_{1}}{\partial t}\right)_{coll} =
+  \left( \frac{\partial Tr(\cm_{2})}{\partial t}\right)_{coll} = 0.
+\end{align}
+We can therefore write that, if $\chi(\vx,\vv,t)$ is a collisional invariant,
+then:
+\begin{equation}
+  \int \chi(\vx,\vv,t) \left(\frac{\partial f}{\partial t}\right)_{coll} d\vv = 0.
+\end{equation}
+
+\section{Local balance equations for the collisional invariants}
+\label{sec:bilan-local-invariants-collisionnels}
+
+These equations are obtained by multiplying the Boltzmann equation by a
+collisional invariant and integrating it over velocity space:
+\begin{equation}
+ \int \chi(\vx,\vv,t) \left( \drt f + \vv\cdot\nablax f +
+   \V{g}\cdot\nablav f\right) d\vv = 0.
+\end{equation}
+This equation can be rewritten as:
+\begin{equation}
+  \label{eq:bilanGeneral}
+  \drt \langle \rho \chi \rangle - \rho\langle \drt \chi \rangle  + \nablax
+  \cdot \langle \rho \chi \vv \rangle - \rho  \langle \vv \cdot \nablax
+  \chi\rangle - \rho  \langle \V{g}\cdot \nablav \chi \rangle = 0,
+\end{equation}
+where we have reintroduced the averaging operator:
+\begin{equation}
+  \label{eq:moy-observable-normalisee}
+  \langle \ca \rangle(\vx,t) = \frac{1}{\rho} \int \ca\,f\,  d\vv.
+\end{equation}
+From this general local balance equation, we then deduce the balance equations
+for mass, momentum, and internal energy.
+
+\subsection{Mass balance}
+
+For $\chi = 1$, equation~\eqref{eq:bilanGeneral} gives:
+\begin{equation}
+   \drt \rho + \nabla \cdot (\rho \vu) =  0.
+\end{equation}
+Or, using the material derivative $\Dt = \drt + \vu \nabla$:
+\begin{equation}
+  \label{eq:bilanMasse}
+  \Dt \rho + \rho \nabla \cdot \vu =  0.
+\end{equation}
+
+\subsection{Momentum balance}
+
+For $\chi = \vv $, equation~\eqref{eq:bilanGeneral} gives:
+\begin{equation}
+  \drt(\rho \vu)   + \nabla
+  \cdot \langle \rho  \vv\vv \rangle = \rho \V g,
+\end{equation}
+which, given the expression of the pressure tensor:
+\begin{equation}
+  \V P = \int \vxi\vxi\,f\, d\vxi,\quad (\vxi = \vv - \vu),
+\end{equation}
+can be rewritten as:
+\begin{equation}
+  \drt(\rho \vu) + \nabla \cdot (\rho  \vu\vu) + \nabla \cdot \V P = \rho \V g,
+\end{equation}
+or equivalently:
+\begin{equation}
+  \label{eq:bilanQuantMouvementb}
+  \rho \Dt\vu = \rho \V g - \nabla \cdot \V P.
+\end{equation}
+
+We saw in section~\ref{sec:fonction-de-distribution-et-grandeurs-macroscopiques}
+that $\V P = \V\Pi + \I p $, with $p = \rho k_{B}T/m = \rho \theta$ the kinetic
+pressure and $\V \Pi$ the viscous stress tensor, which is traceless. We can
+therefore also write:
+\begin{equation}
+  \label{eq:bilanQuantMouvement}
+  \rho \Dt\vu = \rho \V g - \nabla p - \nabla \cdot \V \Pi,
+\end{equation}
+where $\rho \V g - \nabla p$ is the driving pressure and $\nabla \cdot \V \Pi$
+the viscous dissipation.
+
+\subsection{Internal energy balance}
+
+For $\chi = |\vv-\vu|^{2}/2 = \vxi^{2}/2$, equation~\eqref{eq:bilanGeneral}
+gives:
+\begin{equation}
+  \drt(\rho\,\varepsilon + \rho\, \vu^{2})   + \nabla
+  \cdot \langle\frac{1}{2}  \vxi\vxi^{2} \rangle = 0,
+\end{equation}
+which we rewrite as:
+\begin{equation}
+  \drt(\rho\,\varepsilon + \rho\, \vu^{2})   + \nabla
+  \cdot\left[ \vu \left(\rho\,\varepsilon + \rho\, \vu^{2} \right) + \V P \cdot
+    \V u + \V q \right] = 0,
+\end{equation}
+given that the heat flux (\cf Eq.~\eqref{eq:Q}), or conductive internal energy
+flux, is:
+\begin{equation}
+  \label{eq:moment-q}
+  2\,\V q = \int \vxi\vxi^{2} f(\vx,\vv,t)\, d \vv,
+\end{equation}
+
+Finally, using the material derivative $\Dt$, we write in compact form:
+\begin{equation}
+  \label{eq:bilanEnergieInterne}
+  \rho \Dt\,\varepsilon + \nabla \cdot \V q + \V P : (\nabla \vu) = 0,
+\end{equation}
+where the operator ``$:$'' is the fully contracted tensor product.
+
+\section{Hydrodynamic equations}
+\label{sec:equations-hydrodynamiques}
+
+
+As they stand, the balance equations \eqref{eq:bilanMasse},
+\eqref{eq:bilanQuantMouvement}, and \eqref{eq:bilanEnergieInterne} cannot be
+used, because they still lack closure relations or, in other words,
+constitutive equations. Indeed, the momentum and internal energy balance
+equations involve the pressure tensor $\V P$ and the conductive heat flux
+$\V q$. These quantities are moments of the distribution function $f$, and
+computing them requires knowing its expression. We must therefore determine a
+relevant form of $f$ in order to deduce $\V P$ and $\V q$ from it, and thus give
+the preceding balance equations a physical meaning, namely that of the
+hydrodynamic equations. To find a relevant form for $f$, we follow the
+Chapman-Enskog procedure, presented here.
+
+Recall first that the hydrodynamic behavior of a fluid requires a separation of
+micro/macro scales. This separation, characterized by a small Knudsen number
+($Kn= \lambda/L$), implies that the fluid is always very close to local
+thermodynamic equilibrium.
+
+For such systems, close to equilibrium, it seems natural to use perturbation
+theory. This is what is done in the \emph{Chapman-Enskog expansion}, which is a
+perturbative expansion of the distribution function $f$ around the local
+equilibrium $\feq$.
+
+Since the \emph{small parameter} $\epsilon$ used in the expansion must reflect
+the \emph{separation of scales}, it can be identified with the Knudsen number.
+Moreover, we assume that $f$ departs only linearly from
+equilibrium\footnote{One must indeed ask whether it is justified to carry the
+  expansion of $f$ beyond first order in $\epsilon$. Given how small
+  $\epsilon \equiv K_{n}$ is, the fluid must be very close to equilibrium, and
+  its departure from equilibrium should therefore be limited to a linear
+  response. Nevertheless, higher-order expansions are carried out and lead to
+  the Burnett~\cite{GarciaColin2008149,Bao20084139,Xue20014139,Xu2004} systems of
+  equations (limited to Knudsen numbers $K_{n} \le 0.1$ for the former
+  (cf.~\cite{Xue20014139})) and the super-Burnett equations~\cite{Xu2003}. This
+  problem is beyond the scope of this thesis, and we restrict ourselves to the
+  linear response, which is sufficient to obtain the Navier-Stokes-Fourier
+  equations.}. We therefore write $f$ as:
+\begin{align}
+  \label{eq:pert-f}
+  f = f^{(0)} + f^{(1)},
+\end{align}
+where $f^{(0)}$ is of order $\epsilon^{0} = 1$ and $f^{(1)}$ of order
+$\epsilon$; we thus have $f^{(1)} \ll f^{(0)}$ and $f^{(0)} \equiv \feq$.
+
+At zeroth order in $\epsilon$, for $f = \feq$, the viscous stresses
+$\V \Pi^{(0)}$ and the heat flux $\V q^{(0)}$, which are the associated moments
+of the Maxwell-Boltzmann distribution, vanish. At this order, we therefore speak
+of non-dissipative hydrodynamics, and the associated hydrodynamic equations are
+the Euler equations.
+
+At first order in $\epsilon$, the contributions to the viscous stresses
+$\V P^{(1)}$ and to the heat flux $\V q^{(1)}$ are the associated moments of the
+distribution $f^{(1)}$, whose expression we do not yet know. Let us therefore
+estimate the order of magnitude of this non-equilibrium part of $f$. Given that
+the characteristic macroscopic length of our system is $L$, and taking the
+speed of sound $c_{s}$ as the characteristic velocity, we can approximate the
+transport part of the Boltzmann equation~\eqref{eq:Boltzmann-BGK} by:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+  \cl f \sim \frac{c_{s}}{L} f.
+\end{equation}
+We thus have:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} f \sim -\frac{1}{\tau}(f - \feq),
+\end{equation}
+that is, replacing $f$ by its perturbative expansion~\eqref{eq:pert-f}:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} f^{(0)} + \frac{c_{s}}{L} f^{(1)} \sim -\frac{1}{\tau}( f^{(0)} + f^{(1)}- \feq),
+\end{equation}
+which, under the assumptions $f^{(1)} \ll f^{(0)}$ and $f^{(0)} \equiv \feq$,
+gives:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} \feq \sim -\frac{1}{\tau}f^{(1)}.
+\end{equation}
+This expression allows us to write:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ f^{(1)} \sim - \frac{\tau c_{s}}{L} \feq = - K_{n} \feq,
+\end{equation}
+since $\tau c_{s} = \lambda$ is the mean free path of the particles. This shows
+that $f^{(1)}$ is indeed of order $\epsilon \equiv K_{n}$, and that this
+expansion is only valid in the hydrodynamic limit.
+
+Formally, we finally write:
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \cl \feq  = -\frac{1}{\tau} f^{(1)},
+\end{equation}
+or equivalently:
+\begin{equation}
+ \label{eq:f1}
+ f^{(1)} = -\tau\left(\dr[t] + \vv\cdot\dr[\vx] + \V g \cdot\dr[\vv]  \right) \feq,
+\end{equation}
+at the order of approximation considered.
+
+Equation~\eqref{eq:f1} then allows us to compute the viscous stresses
+$\V P^{(1)}$ and the heat flux $\V q^{(1)}$, the associated moments of the
+distribution $f^{(1)}$, since the expression of $\feq$ is known. After some
+fairly technical calculations (see, for example, Pottier~\cite{pottier2007} or
+Wolf-Gladrow~\cite{Wolf-Gladrow}), we obtain:
+\begin{equation}
+ \V P^{(1)} = - \rho \nu \V \Lambda,
+\end{equation}
+with $\nu = \theta\tau$ the kinematic viscosity and $\V \Lambda$ the deviatoric
+tensor, such that:
+\begin{equation}
+  \Lambda_{\alpha\beta} = \dr[\alpha] u_{\beta} + \dr[\beta]
+  u_{\alpha} - \frac{2}{D}\dr[\gamma] u_{\gamma}\delta_{\alpha\beta}.
+\end{equation}
+
+The pressure tensor is finally $\V P = \V P^{(0)} + \V P^{(1)}$:
+\begin{equation}
+ \V P = \rho \theta \I - \rho \nu \V \Lambda,
+\end{equation}
+so the bulk viscosity is zero.
+
+
+And for $\V q^{(1)} \equiv \V q$:
+\begin{equation}
+  \V q = - \left(\frac{D + 2}{2} \right) \rho \alpha \V \nabla \theta.
+\end{equation}
+
+In this expression, $\alpha = \theta\tau$ is the thermal diffusivity and the
+factor $(D + 2)/2 = C_{p}$ is the heat capacity of a monatomic gas.
+
+For this expansion of $f$ to first order in $\epsilon$, the hydrodynamic
+equations obtained are the Navier-Stokes-Fourier equations, which are valid for
+dissipative fluids, \ie viscous and heat-conducting fluids.
+
+Note that, in the relaxation time approximation, the kinematic viscosity
+(momentum diffusion) and the thermal diffusivity are equal. The Prandtl number
+$P_{r} = \nu / \alpha$ is therefore equal to one.
+
+Another method for determining a relevant form for $f$ was proposed by
+H.~Grad~\cite{GradMoments1949,GradHermite1949}. It consists in seeking
+solutions of the Boltzmann-BGK equation projected onto the basis of Hermite
+polynomials. Grad's method yields equations for the pressure tensor and the
+energy flux which, together with the balance equations \eqref{eq:bilanMasse},
+\eqref{eq:bilanQuantMouvement}, and \eqref{eq:bilanEnergieInterne}, form what is
+known as Grad's 13-moment theory. We will not go into the details of this
+theory here, but we will use the expansion in Hermite polynomials. Indeed, as
+recently proposed by Shan and He~\cite{ShanHe1998} (see~\cite{Zhang2006} for a
+simpler presentation of the method), and as we will see, starting from such an
+expansion makes it possible to extend lattice Boltzmann methods (LBM) to the
+transition regime. The LBM construction procedure proposed by Shan and He also
+offers some advantages for hydrodynamics, in particular for correcting a lack of
+Galilean invariance in LBM schemes~\cite{Nie2008} or for supporting thermal
+effects (see first and foremost the work of Karlin, Bardow, and Ansumali).
+Finally, note that this approach has so far been used very little to extend LBM
+to microscale flows. The main work done in this direction (mainly by
+Kim~\cite{Kim20088655,Kim200816702,Kim200826704} and
+Ansumali~\cite{Chikatamarla2006,Ansumali2006289}, although Ansumali does not
+expand the equilibrium function in the same way) is all based on the use of a
+fourth-order Gauss-Hermite quadrature (which we will call $\ch_{4}$).
+
+The systematic analysis of the different orders carried out in this thesis is
+new. This analysis will also allow us to propose a new type of scheme, which we
+will call composite. These schemes will be introduced to accelerate the
+convergence of the Shan and He procedure, which we will see to be slow.
+
+\section{Relaxation time}
+\label{sec:temps-relaxation}
+
+As shown in the previous section, the relaxation time to equilibrium $\tau$ is
+an essential parameter. It defines the viscosity and the thermal conductivity of
+the gas (not independently, in our case), and therefore sets the parameters of
+our simulations. Indeed, for non-isothermal problems---the Prandtl number being
+fixed at one in the single-relaxation-time approximation---only two
+dimensionless numbers are needed to define a similarity between a physical
+situation and a simulation. These two numbers are a pair taken from
+$\{K_{n},\,R_{e},\,M_{a}\}$, given the relationship that exists between these
+three numbers (\cf appendix~\ref{sec:relat-kn-re-ma}).
+
+
+So far, no assumption has been made about how the relaxation time depends on
+macroscopic quantities such as density or temperature, yet such dependencies
+exist. Indeed, since an increase in density reduces the mean intermolecular
+distance, it increases the collision frequency and therefore decreases the
+relaxation time. Moreover, the collision cross section of molecules depends on
+their relative velocity, and an increase in temperature amounts (in the
+root-mean-square sense) to an increase in this relative velocity. An increase in
+temperature therefore corresponds to a decrease in the collision cross section,
+and hence to a decrease in the relaxation time.
+
+
+\subsection{Local relaxation time}
+\label{sec:temps-relaxation-local}
+
+Here, the relaxation time to equilibrium $\tau$ thus determines both the
+viscosity $\nu$ and the thermal diffusivity $\alpha$. However, this time depends
+locally on the density $\rho$ and the temperature $\theta$. Indeed, an increase
+in density or temperature increases the collision frequency between the fluid
+particles and therefore decreases the relaxation time.
+
+The commonly accepted law for $\tau (\rho,\theta)$ is:
+\begin{equation}
+  \label{eq:tau-local}
+  \tau (\rho, \theta) = \tau_{0} \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1-\varphi},
+\end{equation}
+where $\rho_{0}$ and $\theta_{0}$ are the reference density and temperature, for
+which the relaxation time is $\tau_{0}$, and where $\varphi$ is called the
+\emph{thermal exponent} of the gas. It depends on the interaction potential
+between the fluid particles. In what follows, we consider hard-sphere gases,
+for which $\varphi = 1/2$. The books by Hirschfelder
+\andal~\cite{Hischfelder1954} and Chapman \andal~\cite{chapman1991}, among
+others, provide further details on this subject.
+
+\subsection{Relaxation time and Knudsen number}
+\label{sec:temps-relaxation-knudsen}
+
+Starting from the relationship between the Knudsen, Mach, and Reynolds numbers
+(\cf appendix~\ref{chap:nombres-sans-dimension}):
+\begin{equation}
+%  \label{eq:}
+  K_{n} \sim \frac{M_{a}}{R_{e}},
+\end{equation}
+we obtain\footnote{The factor $A$ depends on the model used to obtain the
+  relationship between the numbers $K_{n}$, $M_{a}$, and $R_{e}$. It is usually
+  taken equal to $A = \sqrt{\gamma\pi/2}$; however, the schemes developed in
+  this thesis have the coefficient $A = \sqrt{2.5} \ne \sqrt{\pi/2}$ in two
+  dimensions.}:
+\begin{equation}
+%  \label{eq:}
+  K_{n} =  \frac{A \nu}{L\sqrt{\theta}}.
+\end{equation}
+We know that the viscosity is related to the relaxation time $\tau$ by
+$\nu = \theta \tau$, where $\theta$ is the temperature. Hence, from the
+expression~\eqref{eq:tau-local} of the relaxation time:
+\begin{equation}
+  \label{eq:kn-tau}
+  K_{n} =  \frac{A}{L\sqrt{\theta}}\,\theta \,\tau_{0} \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1-\varphi}.
+\end{equation}
+
+Consider then a reference Knudsen number $K_{n0}$, defined at density
+$\rho_{0}$ and temperature $\theta_{0}$. Given the previous expression, it
+reads:
+\begin{equation}
+  \label{eq:kn0}
+  K_{n0} =  \frac{A}{L\sqrt{\theta_{0}}}\,\theta_{0} \,\tau_{0},
+\end{equation}
+hence the associated relaxation time:
+\begin{equation}
+  \label{eq:tau0-kn0}
+ \tau_{0} =  K_{n0}  \frac{L}{A\sqrt{\theta_{0}}}.
+\end{equation}
+%Note that the parameter $\varphi$ does not appear here.
+
+Finally, substituting $\tau_{0}$ (Eq.~\eqref{eq:tau0-kn0}) into the expression
+of $K_{n}$ (Eq.~\eqref{eq:kn-tau}), we obtain the expression of the local
+Knudsen number:
+\begin{equation}
+  \label{eq:kn-local-general}
+  K_{n} = K_{n0}\, \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1/2-\varphi},
+\end{equation}
+which, for a hard-sphere gas ($\varphi = 1/2$), becomes:
+\begin{equation}
+  \label{eq:kn-local}
+  K_{n} = K_{n0}\, \frac{\rho_{0}}{\rho},
+\end{equation}
+which, notably, is independent of temperature for hard spheres.
+
+This result is interesting because it shows that the Knudsen number, and hence
+the flow regime, can vary locally through variations of the local density
+$\rho$. This case will be studied in section~\ref{sec:ecoulements-sous-pression},
+where a flow driven by a density gradient in a long channel is simulated.
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:
+

@@ -1,0 +1,581 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{///\ $\backslash$file}\hlstd{\ \ \ }\hlslc{node.hpp}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{///\ $\backslash$author\ Léonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{///\ $\backslash$date}\hlstd{\ \ \ }\hlslc{Tue\ Jun\ 22\ 18:47:26\ 2010}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\\
+\hllin{\ \ \ \ 5\ }\hlppc{\#ifndef\ \textunderscore NODE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlppc{\#define\ \textunderscore NODE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\\
+\hllin{\ \ \ \ 8\ }\hlppc{\#include\ }\hlpps{"globals.hpp"}\hlppc{}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\hlppc{\#include\ }\hlpps{"vspace.hpp"}\hlppc{}\\
+\hllin{\ \ \ 10\ }\hlstd{}\\
+\hllin{\ \ \ 11\ }\hlslc{///\ $\backslash$class\ Node}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlslc{///\ $\backslash$bref\ Abstract\ base\ class\ for\ lattice\ nodes.}\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlslc{///\ This\ classe\ should\ be\ differentiaded\ into\ Solide\textunderscore Node,\ }\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlslc{///\ Fluid\textunderscore Node,\ etc\ ...\ for\ built\ simulations.}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.\ }\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ the\ total\ number\ of\ discretes\ velocity.}\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlkwc{class\ }\hlstd{Node\ }\hlopt{\{}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor.}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Node\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 22\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dtor.}\\
+\hllin{\ \ \ 23\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlopt{$\sim$}\hlstd{}\hlkwd{Node\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 24\ }\hlstd{\\
+\hllin{\ \ \ 25\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type\ accessor.}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{node\textunderscore type\ }\hlkwd{type\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 27\ }\hlstd{\\
+\hllin{\ \ \ 28\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Velocity\ space.}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ }\hlstd{Vspace}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{vspace}\hlopt{;}\\
+\hllin{\ \ \ 30\ }\hlstd{\\
+\hllin{\ \ \ 31\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 32\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ setter.}\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ setter.}\\
+\hllin{\ \ \ 38\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Referece\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho0\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Referance\ density\ setter.}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 43\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 44\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ setter.}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ setter.}\\
+\hllin{\ \ \ 50\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 51\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ temperature\ accessor\ (this\ temperature\ can't\ be\ modified).}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta0\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 54\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 55\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ density\ setter.}\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ freqency\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 58\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{omega\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 59\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ freqency\ setter.}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore omega0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 61\ }\hlstd{\\
+\hllin{\ \ \ 62\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ \ 63\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore rho\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 64\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$u\textunderscore \{axis\}$\backslash$f\$\ component\ from\ distribution\ function.}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 66\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore theta\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$,\ $\backslash$f\$$\backslash$vec\{u\}$\backslash$f\$\ and\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 70\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$f\textunderscore \{i\}\textasciicircum \{eq\}$\backslash$f\$\ from\ macroscopic\ fields\ (Momenta).}\\
+\hllin{\ \ \ 71\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{compute\textunderscore eq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 72\ }\hlstd{\\
+\hllin{\ \ \ 73\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normal\ accessor\ (only\ for\ boundary\ nodes)}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{nomal\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 75\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normal\ setter(only\ for\ boundary\ nodes).}\\
+\hllin{\ \ \ 76\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore normal\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 77\ }\hlstd{\\
+\hllin{\ \ \ 78\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ collide\ procedure.}\\
+\hllin{\ \ \ 79\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{collide\ }\hlstd{}\hlopt{()\ =\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 80\ }\hlstd{}\\
+\hllin{\ \ \ 81\ }\hlopt{\};\ }\hlstd{}\hlslc{//$\sim$\ class\ Node}\\
+\hllin{\ \ \ 82\ }\hlstd{}\\
+\hllin{\ \ \ 83\ }\hlslc{///\ $\backslash$class\ Fluid\textunderscore Node}\\
+\hllin{\ \ \ 84\ }\hlstd{}\hlslc{///\ Fluid\ node\ class.}\\
+\hllin{\ \ \ 85\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.\ }\\
+\hllin{\ \ \ 86\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ the\ total\ number\ of\ discretes\ velocity.}\\
+\hllin{\ \ \ 87\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlkwc{class\ }\hlstd{Fluid\textunderscore Node\ }\hlopt{:\ }\hlstd{}\hlkwc{public\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ \{}\\
+\hllin{\ \ \ 89\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ \ 90\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor}\\
+\hllin{\ \ \ 91\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Fluid\textunderscore Node\ }\hlstd{}\hlopt{()\ :\ }\hlstd{}\hlkwd{m\textunderscore node\textunderscore type\ }\hlstd{}\hlopt{(}\hlstd{Fluid}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 92\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dtor}\\
+\hllin{\ \ \ 93\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlopt{$\sim$}\hlstd{}\hlkwd{Fluid\textunderscore Node\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ \ 94\ }\hlstd{\\
+\hllin{\ \ \ 95\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type\ accessor.}\\
+\hllin{\ \ \ 96\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ }\hlkwd{type\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ \ 97\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ \ 98\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ type\ ()}\\
+\hllin{\ \ \ 99\ }\hlstd{\\
+\hllin{\ \ 100\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 101\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ }\\
+\hllin{\ \ 102\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};\ }\\
+\hllin{\ \ 103\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ f\ ()}\\
+\hllin{\ \ 104\ }\hlstd{\\
+\hllin{\ \ 105\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ setter.}\\
+\hllin{\ \ 106\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 107\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 108\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore f\ ()}\\
+\hllin{\ \ 109\ }\hlstd{\\
+\hllin{\ \ 110\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 111\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 112\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore rho0}\hlopt{;}\\
+\hllin{\ \ 113\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho0\ ()\ }\\
+\hllin{\ \ 114\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 115\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ setter.}\\
+\hllin{\ \ 116\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 117\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho0\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 118\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho0\ ()}\\
+\hllin{\ \ 119\ }\hlstd{\\
+\hllin{\ \ 120\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 121\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 122\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 123\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho\ ()}\\
+\hllin{\ \ 124\ }\hlstd{\\
+\hllin{\ \ 125\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ setter.}\\
+\hllin{\ \ 126\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 127\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 128\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho\ ()}\\
+\hllin{\ \ 129\ }\hlstd{\\
+\hllin{\ \ 130\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 131\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 132\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]};\ }\\
+\hllin{\ \ 133\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ u\ ()}\\
+\hllin{\ \ 134\ }\hlstd{\\
+\hllin{\ \ 135\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ setter.}\\
+\hllin{\ \ 136\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 137\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 138\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore u\ ()}\\
+\hllin{\ \ 139\ }\hlstd{\\
+\hllin{\ \ 140\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 141\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 142\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore theta}\hlopt{;}\\
+\hllin{\ \ 143\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta\ ()}\\
+\hllin{\ \ 144\ }\hlstd{\\
+\hllin{\ \ 145\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ setter.}\\
+\hllin{\ \ 146\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 147\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore theta\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 148\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore theta\ ()}\\
+\hllin{\ \ 149\ }\hlstd{\\
+\hllin{\ \ 150\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 151\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 152\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{c02}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 153\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta0\ ()}\\
+\hllin{\ \ 154\ }\hlstd{\\
+\hllin{\ \ 155\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 156\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 157\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore Fext}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ 158\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$}\hlstd{\ \ }\hlslc{Fext}\hlstd{\ \ }\hlslc{()}\\
+\hllin{\ \ 159\ }\hlstd{\\
+\hllin{\ \ 160\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ density\ setter.}\\
+\hllin{\ \ 161\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 162\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore Fext}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 163\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore Fext\ ()}\\
+\hllin{\ \ 164\ }\hlstd{\\
+\hllin{\ \ 165\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ freqency\ accessor.}\\
+\hllin{\ \ 166\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ the\ local\ collision\ frequency.\ }\\
+\hllin{\ \ 167\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{omega\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 168\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore omega0}\hlopt{{*}(}\hlstd{m\textunderscore rho}\hlopt{{*}}\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{m\textunderscore theta}\hlopt{))/(}\hlstd{m\textunderscore rho0}\hlopt{{*}}\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{c0}\hlstd{}\hlopt{());}\\
+\hllin{\ \ 169\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ omega\ ()}\\
+\hllin{\ \ 170\ }\hlstd{\\
+\hllin{\ \ 171\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ collision\ freqency\ setter.}\\
+\hllin{\ \ 172\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore omega0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 173\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore omega0\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 174\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore omega0\ ()}\\
+\hllin{\ \ 175\ }\hlstd{\\
+\hllin{\ \ 176\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 177\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.}\\
+\hllin{\ \ 178\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore rho\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 179\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore rho\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;\ }\\
+\hllin{\ \ 180\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 181\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{a\textunderscore rho\ }\hlopt{+=\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ 182\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 183\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho\ }\hlopt{=\ }\hlstd{a\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 184\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore rho\ ()}\\
+\hllin{\ \ 185\ }\hlstd{\\
+\hllin{\ \ 186\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$u\textunderscore \{axis\}$\backslash$f\$\ component\ from\ distribution\ function.\ }\\
+\hllin{\ \ 187\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.}\\
+\hllin{\ \ 188\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 189\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore u\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 190\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 191\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{a\textunderscore u\ }\hlopt{+=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{axis}\hlopt{)\ {*}\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ 192\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 193\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{a\textunderscore u\ }\hlopt{/\ }\hlstd{m\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 194\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore u\ ()}\\
+\hllin{\ \ 195\ }\hlstd{\\
+\hllin{\ \ 196\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 197\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.}\\
+\hllin{\ \ 198\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore theta\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 199\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore theta\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 200\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 201\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{a\textunderscore theta\ }\hlopt{+=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v2}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{)\ {*}\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ 202\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 203\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{u2\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 204\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 205\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{u2\ }\hlopt{+=\ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ {*}\ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ 206\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ 207\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore theta\ }\hlopt{=\ (}\hlstd{a\textunderscore theta\ }\hlopt{/\ }\hlstd{m\textunderscore rho\ }\hlopt{{-}\ }\hlstd{u2}\hlopt{)\ /\ (}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)}\hlstd{T\textunderscore D}\hlopt{;}\\
+\hllin{\ \ 208\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore theta\ ()}\\
+\hllin{\ \ 209\ }\hlstd{\\
+\hllin{\ \ 210\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$,\ $\backslash$f\$$\backslash$vec\{u\}$\backslash$f\$\ and\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.\ }\\
+\hllin{\ \ 211\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.}\\
+\hllin{\ \ 212\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 213\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{compute\textunderscore rho}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 214\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 215\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwd{compute\textunderscore u}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{);\ }\\
+\hllin{\ \ 216\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ 217\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{compute\textunderscore theta}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 218\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore macros()}\\
+\hllin{\ \ 219\ }\hlstd{\\
+\hllin{\ \ 220\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$f\textunderscore \{i\}\textasciicircum \{eq\}$\backslash$f\$\ from\ macroscopic\ fields\ (Momenta).\ }\\
+\hllin{\ \ 221\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.}\\
+\hllin{\ \ 222\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{compute\textunderscore eq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 223\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{u2\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.,\ }\hlstd{vu\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 224\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 225\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{u2\ }\hlopt{+=\ (}\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ +\ }\hlstd{m\textunderscore Fext}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ /\ (}\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{()\ {*}\ }\hlstd{m\textunderscore rho}\hlopt{)){*}}\\
+\hllin{\ \ 226\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{(}\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ +\ }\hlstd{m\textunderscore Fext}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ /\ (}\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{()\ {*}\ }\hlstd{m\textunderscore rho}\hlopt{));}\\
+\hllin{\ \ 227\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{vu\ }\hlopt{+=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{axis}\hlopt{)\ {*}\ (}\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ +\ }\hlstd{m\textunderscore Fext}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ /\ (}\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{()\ {*}\ }\hlstd{m\textunderscore rho}\hlopt{));}\\
+\hllin{\ \ 228\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ 229\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ 230\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vu2\ }\hlopt{=\ }\hlstd{vu}\hlopt{{*}}\hlstd{vu}\hlopt{;}\\
+\hllin{\ \ 231\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vu3\ }\hlopt{=\ }\hlstd{vu2}\hlopt{{*}}\hlstd{vu}\hlopt{;}\\
+\hllin{\ \ 232\ }\hlstd{\\
+\hllin{\ \ 233\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{v2}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v2}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 234\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{w}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{w}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 235\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 236\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{kon2}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{kon2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 237\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k2}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 238\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k2on2\ }\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k2on2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 239\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k3}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k3}\hlstd{}\hlopt{();}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 240\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k3on6\ }\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k3on6}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 241\ }\hlstd{\\
+\hllin{\ \ 242\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ f\textasciicircum eq\ with\ N\ =\ 2}\\
+\hllin{\ \ 243\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{w\ }\hlopt{{*}\ }\hlstd{m\textunderscore rho\ }\hlopt{{*}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.\ +\ }\hlstd{k}\hlopt{{*}}\hlstd{vu\ }\hlopt{+\ }\hlstd{k2on2}\hlopt{{*}}\hlstd{vu2}\hlstd{\ \ }\hlstd{}\hlopt{{-}\ }\hlstd{kon2}\hlopt{{*}}\hlstd{u2\ }\hlopt{+\ }\hlstd{kon2}\hlopt{{*}(}\hlstd{m\textunderscore theta\ }\hlopt{{-}\ }\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{()){*}(}\hlstd{k}\hlopt{{*}}\hlstd{v2\ }\hlopt{{-}\ }\hlstd{T\textunderscore D}\hlopt{));}\\
+\hllin{\ \ 244\ }\hlstd{\\
+\hllin{\ \ 245\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ f\textasciicircum eq\ with\ N\ =\ 3}\\
+\hllin{\ \ 246\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ return\ w\ {*}\ m\textunderscore rho\ {*}\ (1.\ +\ k{*}vu\ +\ k2on2{*}vu2}\hlstd{\ \ }\hlslc{{-}\ kon2{*}u2\ {-}\ k2on2{*}vu{*}u2\ +\ k3on6{*}vu3}\\
+\hllin{\ \ 247\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{+\ kon2{*}(m\textunderscore theta\ {-}\ theta0()){*}(k{*}v2\ {-}\ T\textunderscore D)\ }\\
+\hllin{\ \ 248\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{+\ k2on2{*}(m\textunderscore theta\ {-}\ theta0()){*}(k{*}v2\ {-}\ 2{*}T\textunderscore D){*}vu);}\\
+\hllin{\ \ 249\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore eq}\\
+\hllin{\ \ 250\ }\hlstd{\\
+\hllin{\ \ 251\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ collide\ procedure.\ }\\
+\hllin{\ \ 252\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$todo\ Documenter\ cette\ fonction.\ Operateur\ BGK}\\
+\hllin{\ \ 253\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{collide\ }\hlstd{}\hlopt{()\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 254\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 255\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ {*}=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.\ {-}\ }\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 256\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ +=\ }\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{()\ {*}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 257\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 258\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ collide()}\\
+\hllin{\ \ 259\ }\hlstd{}\\
+\hllin{\ \ 260\ }\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 261\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function.}\\
+\hllin{\ \ 262\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore f}\hlopt{;}\\
+\hllin{\ \ 263\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ collision\ freqency\ $\backslash$f\$$\backslash$omega\textunderscore 0\ =\ $\backslash$frac\{1\}\{$\backslash$tau\textunderscore 0\}$\backslash$f\$\ }\\
+\hllin{\ \ 264\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ where\ $\backslash$f\$$\backslash$tau\textunderscore 0$\backslash$f\$\ is\ the\ reference\ relaxation\ time.}\\
+\hllin{\ \ 265\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore omega0}\hlopt{;}\\
+\hllin{\ \ 266\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$rho\textunderscore 0$\backslash$f\$\ :\ Reference\ density.}\\
+\hllin{\ \ 267\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore rho0}\hlopt{;}\\
+\hllin{\ \ 268\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$rho$\backslash$f\$\ :\ Density.}\\
+\hllin{\ \ 269\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 270\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$vec\{u\}$\backslash$f\$\ :\ Macroscopic\ velocity.}\\
+\hllin{\ \ 271\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore D}\hlopt{$>$\ }\hlstd{m\textunderscore u}\hlopt{;}\\
+\hllin{\ \ 272\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$equiv\ $\backslash$theta\ =\ $\backslash$frac\{k\textunderscore B\ T\}\{m\}$\backslash$f\$\ where\ $\backslash$f\$T$\backslash$f\$\ is\ the\ Temperature.}\\
+\hllin{\ \ 273\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore theta}\hlopt{;}\\
+\hllin{\ \ 274\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ density.}\\
+\hllin{\ \ 275\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore D}\hlopt{$>$\ }\hlstd{m\textunderscore Fext}\hlopt{;}\\
+\hllin{\ \ 276\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type.}\\
+\hllin{\ \ 277\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ 278\ }\hlstd{}\\
+\hllin{\ \ 279\ }\hlopt{\};\ }\hlstd{}\hlslc{//$\sim$\ class\ Fluid\textunderscore Node}\\
+\hllin{\ \ 280\ }\hlstd{}\\
+\hllin{\ \ 281\ }\\
+\hllin{\ \ 282\ }\hlslc{///\ $\backslash$class\ Bound\textunderscore Node}\\
+\hllin{\ \ 283\ }\hlstd{}\hlslc{///\ Boundary\ node\ class.}\\
+\hllin{\ \ 284\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.\ }\\
+\hllin{\ \ 285\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ the\ total\ number\ of\ discretes\ velocity.}\\
+\hllin{\ \ 286\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$}\\
+\hllin{\ \ 287\ }\hlstd{}\hlkwc{class\ }\hlstd{Bound\textunderscore Node\ }\hlopt{:\ }\hlstd{}\hlkwc{public\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ \{}\\
+\hllin{\ \ 288\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 289\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor.}\\
+\hllin{\ \ 290\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Bound\textunderscore Node\ }\hlstd{}\hlopt{()\ :\ }\hlstd{}\hlkwd{m\textunderscore node\textunderscore type\ }\hlstd{}\hlopt{(}\hlstd{Bound}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ 291\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dtor.}\\
+\hllin{\ \ 292\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlopt{$\sim$}\hlstd{}\hlkwd{Bound\textunderscore Node\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ 293\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 294\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type\ accessor.}\\
+\hllin{\ \ 295\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ }\hlkwd{type\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 296\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ 297\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ type\ ()}\\
+\hllin{\ \ 298\ }\hlstd{\\
+\hllin{\ \ 299\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normal\ accessor.}\\
+\hllin{\ \ 300\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{normal\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 301\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ 302\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ normal\ ()}\\
+\hllin{\ \ 303\ }\hlstd{\\
+\hllin{\ \ 304\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normal\ setter.}\\
+\hllin{\ \ 305\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore normal\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 306\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;}\\
+\hllin{\ \ 307\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore normal\ ()}\\
+\hllin{\ \ 308\ }\hlstd{\\
+\hllin{\ \ 309\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 310\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ }\\
+\hllin{\ \ 311\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};\ }\\
+\hllin{\ \ 312\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ f\ ()}\\
+\hllin{\ \ 313\ }\hlstd{\\
+\hllin{\ \ 314\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ setter.}\\
+\hllin{\ \ 315\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 316\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 317\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore f\ ()}\\
+\hllin{\ \ 318\ }\hlstd{\\
+\hllin{\ \ 319\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 320\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 321\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore rho0}\hlopt{;}\\
+\hllin{\ \ 322\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho0\ ()}\\
+\hllin{\ \ 323\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 324\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ setter.}\\
+\hllin{\ \ 325\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 326\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho0\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 327\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho0\ ()}\\
+\hllin{\ \ 328\ }\hlstd{\\
+\hllin{\ \ 329\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 330\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 331\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 332\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho\ ()}\\
+\hllin{\ \ 333\ }\hlstd{\\
+\hllin{\ \ 334\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ setter.}\\
+\hllin{\ \ 335\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 336\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 337\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho\ ()}\\
+\hllin{\ \ 338\ }\hlstd{\\
+\hllin{\ \ 339\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 340\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 341\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ 342\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ u\ ()}\\
+\hllin{\ \ 343\ }\hlstd{\\
+\hllin{\ \ 344\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ setter.}\\
+\hllin{\ \ 345\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 346\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]}\ =\ }\hlstd{value}\hlopt{;}\\
+\hllin{\ \ 347\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore u\ ()}\\
+\hllin{\ \ 348\ }\hlstd{\\
+\hllin{\ \ 349\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 350\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 351\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore theta}\hlopt{;}\\
+\hllin{\ \ 352\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta\ ()}\\
+\hllin{\ \ 353\ }\hlstd{\\
+\hllin{\ \ 354\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ setter.}\\
+\hllin{\ \ 355\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 356\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore theta\ }\hlopt{=\ }\hlstd{value}\hlopt{;\ }\\
+\hllin{\ \ 357\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore theta\ ()}\\
+\hllin{\ \ 358\ }\hlstd{\\
+\hllin{\ \ 359\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 360\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 361\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{c02}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 362\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta0\ ()}\\
+\hllin{\ \ 363\ }\hlstd{\\
+\hllin{\ \ 364\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ rho\ from\ distribution\ function.\ }\\
+\hllin{\ \ 365\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore rho\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 366\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore rho\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;\ }\\
+\hllin{\ \ 367\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 368\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{a\textunderscore rho\ }\hlopt{+=\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ 369\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 370\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore rho\ }\hlopt{=\ }\hlstd{a\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 371\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore rho\ ()}\\
+\hllin{\ \ 372\ }\hlstd{\\
+\hllin{\ \ 373\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$u\textunderscore \{axis\}$\backslash$f\$\ component\ from\ distribution\ function.}\\
+\hllin{\ \ 374\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 375\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore u\ ()}\\
+\hllin{\ \ 376\ }\hlstd{\ \\
+\hllin{\ \ 377\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 378\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore theta\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 379\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore theta\ ()}\\
+\hllin{\ \ 380\ }\hlstd{\\
+\hllin{\ \ 381\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$,\ $\backslash$f\$$\backslash$vec\{u\}$\backslash$f\$\ and\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 382\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 383\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{compute\textunderscore rho}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 384\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore macros\ ()}\\
+\hllin{\ \ 385\ }\hlstd{\\
+\hllin{\ \ 386\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$f\textunderscore \{i\}\textasciicircum \{eq\}$\backslash$f\$\ from\ macroscopic\ fields\ (Momenta).}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 387\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{compute\textunderscore eq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 388\ }\hlstd{\\
+\hllin{\ \ 389\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{u2\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.,\ }\hlstd{vu\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 390\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 391\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{u2\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{pow}\hlstd{}\hlopt{(}\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]},}\hlstd{}\hlnum{2}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 392\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{vu\ }\hlopt{+=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{axis}\hlopt{)\ {*}\ (}\hlstd{m\textunderscore u}\hlopt{{[}}\hlstd{axis}\hlopt{{]});}\\
+\hllin{\ \ 393\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ 394\ }\hlstd{\\
+\hllin{\ \ 395\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vu2\ }\hlopt{=\ }\hlstd{vu}\hlopt{{*}}\hlstd{vu}\hlopt{;}\\
+\hllin{\ \ 396\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vu3\ }\hlopt{=\ }\hlstd{vu2}\hlopt{{*}}\hlstd{vu}\hlopt{;}\\
+\hllin{\ \ 397\ }\hlstd{\\
+\hllin{\ \ 398\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{v2}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v2}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 399\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{w}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{w}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 400\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 401\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{kon2}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{kon2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 402\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k2}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 403\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k2on2\ }\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k2on2}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 404\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k3}\hlstd{\ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k3}\hlstd{}\hlopt{();}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 405\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{k3on6\ }\hlopt{=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{k3on6}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 406\ }\hlstd{\\
+\hllin{\ \ 407\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ f\textasciicircum eq\ with\ N\ =\ 2}\\
+\hllin{\ \ 408\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{w\ }\hlopt{{*}\ }\hlstd{m\textunderscore rho\ }\hlopt{{*}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.\ +\ }\hlstd{k}\hlopt{{*}}\hlstd{vu\ }\hlopt{+\ }\hlstd{k2on2}\hlopt{{*}}\hlstd{vu2}\hlstd{\ \ }\hlstd{}\hlopt{{-}\ }\hlstd{kon2}\hlopt{{*}}\hlstd{u2\ }\hlopt{+\ }\hlstd{kon2}\hlopt{{*}(}\hlstd{m\textunderscore theta\ }\hlopt{{-}\ }\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{()){*}(}\hlstd{k}\hlopt{{*}}\hlstd{v2\ }\hlopt{{-}\ }\hlstd{T\textunderscore D}\hlopt{));}\\
+\hllin{\ \ 409\ }\hlstd{\\
+\hllin{\ \ 410\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ f\textasciicircum eq\ with\ N\ =\ 3}\\
+\hllin{\ \ 411\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ return\ w\ {*}\ m\textunderscore rho\ {*}\ (1.\ +\ k{*}vu\ +\ k2on2{*}vu2}\hlstd{\ \ }\hlslc{{-}\ kon2{*}u2\ {-}\ k2on2{*}vu{*}u2\ +\ k3on6{*}vu3}\\
+\hllin{\ \ 412\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{+\ kon2{*}(m\textunderscore theta\ {-}\ theta0()){*}(k{*}v2\ {-}\ T\textunderscore D)\ }\\
+\hllin{\ \ 413\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{+\ k2on2{*}(m\textunderscore theta\ {-}\ theta0()){*}(k{*}v2\ {-}\ 2{*}T\textunderscore D){*}vu);}\\
+\hllin{\ \ 414\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore eq\ ()}\\
+\hllin{\ \ 415\ }\hlstd{\\
+\hllin{\ \ 416\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ collide\ procedure.}\\
+\hllin{\ \ 417\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{collide\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 418\ }\hlstd{\\
+\hllin{\ \ 419\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{num\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.,\ }\hlstd{denom\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 420\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 421\ }\hlstd{\\
+\hllin{\ \ 422\ }}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vn\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;\ }\hlstd{}\hlkwb{double\ }\hlstd{vnn\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 423\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 424\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{vn\ }\hlopt{+=\ (}\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{axis}\hlopt{){-}}\hlstd{}\hlkwd{u}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{))\ {*}\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{axis}\hlopt{{]};\ }\\
+\hllin{\ \ 425\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{vnn\ }\hlopt{+=\ }\hlstd{vn}\hlopt{{*}}\hlstd{vn}\hlopt{;}\hlstd{}\hlslc{//std::pow((Node$<$T\textunderscore D,T\textunderscore N$>$::vspace.v(index,axis))\ {*}\ m\textunderscore normal{[}axis{]},2);}\\
+\hllin{\ \ 426\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ 427\ }\hlstd{\\
+\hllin{\ \ 428\ }}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{vn\ }\hlopt{$<$\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)\ \{\ }\\
+\hllin{\ \ 429\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{num\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{vnn}\hlopt{)\ {*}\ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]};}\\
+\hllin{\ \ 430\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{denom\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{vnn}\hlopt{)\ {*}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 431\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 432\ }\hlstd{\\
+\hllin{\ \ 433\ }}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 434\ }\hlstd{\\
+\hllin{\ \ 435\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 436\ }\hlstd{\\
+\hllin{\ \ 437\ }}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{vn\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 438\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 439\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{vn\ }\hlopt{+=\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{v}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{axis}\hlopt{)\ {*}\ }\hlstd{m\textunderscore normal}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ 440\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis\ }\\
+\hllin{\ \ 441\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 442\ }}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{vn\ }\hlopt{$>$\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)\ \{}\\
+\hllin{\ \ 443\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{m\textunderscore f}\hlopt{{[}}\hlstd{index}\hlopt{{]}\ =\ (}\hlstd{num\ }\hlopt{/\ }\hlstd{denom}\hlopt{)\ {*}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 444\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 445\ }\hlstd{\\
+\hllin{\ \ 446\ }}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 447\ }\hlstd{\\
+\hllin{\ \ 448\ }}\hlstd{\ \ }\hlstd{}\hlopt{\}}\hlstd{}\hlslc{//$\sim$\ collide\ ()}\\
+\hllin{\ \ 449\ }\hlstd{}\\
+\hllin{\ \ 450\ }\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 451\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function.}\\
+\hllin{\ \ 452\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ }\hlstd{m\textunderscore f}\hlopt{;}\\
+\hllin{\ \ 453\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$rho\textunderscore 0$\backslash$f\$\ :\ Reference\ density.}\\
+\hllin{\ \ 454\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore rho0}\hlopt{;}\\
+\hllin{\ \ 455\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$rho$\backslash$f\$\ :\ Density.}\\
+\hllin{\ \ 456\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore rho}\hlopt{;}\\
+\hllin{\ \ 457\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$vec\{u\}\textunderscore \{($\backslash$vec\{n\},$\backslash$vec\{t\})\}$\backslash$f\$\ :\ Imposed\ macroscopic\ velocity.}\\
+\hllin{\ \ 458\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$vec\{u\}\textunderscore \{($\backslash$vec\{n\},$\backslash$vec\{t\})\}$\backslash$f\$\ is\ expressed\ in\ the}\hlstd{\ \ }\hlslc{$\backslash$f\$\{($\backslash$vec\{n\},$\backslash$vec\{t\})\}$\backslash$f\$}\\
+\hllin{\ \ 459\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ basis,\ where\ the\ tangant\ vector\ $\backslash$f\$$\backslash$vec\{t\}$\backslash$f\$\ is\ build\ by\ a\ $\backslash$f\$$\backslash$frac\{$\backslash$pi\}\{2\}$\backslash$f\$\ }\\
+\hllin{\ \ 460\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ rotation\ of\ the\ normal\ vector\ $\backslash$f\$$\backslash$vec\{n\}$\backslash$f\$\ in\ the\ xOy\ plan.}\\
+\hllin{\ \ 461\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore D}\hlopt{$>$\ }\hlstd{m\textunderscore u}\hlopt{;}\\
+\hllin{\ \ 462\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$f\$$\backslash$equiv\ $\backslash$theta\ =\ $\backslash$frac\{k\textunderscore B\ T\}\{m\}$\backslash$f\$\ where\ $\backslash$f\$T$\backslash$f\$\ is\ the\ Temperature.}\\
+\hllin{\ \ 463\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{m\textunderscore theta}\hlopt{;}\\
+\hllin{\ \ 464\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Normal\ to\ boundary.}\\
+\hllin{\ \ 465\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{,\ }\hlstd{T\textunderscore D}\hlopt{$>$\ }\hlstd{m\textunderscore normal}\hlopt{;}\\
+\hllin{\ \ 466\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type.}\\
+\hllin{\ \ 467\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ 468\ }\hlstd{}\\
+\hllin{\ \ 469\ }\hlopt{\};\ }\hlstd{}\hlslc{//$\sim$\ class\ Bound\textunderscore Node}\\
+\hllin{\ \ 470\ }\hlstd{}\\
+\hllin{\ \ 471\ }\hlslc{///\ $\backslash$class\ Solid\textunderscore Node}\\
+\hllin{\ \ 472\ }\hlstd{}\hlslc{///\ Solid\ node\ class.}\\
+\hllin{\ \ 473\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.\ }\\
+\hllin{\ \ 474\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ the\ total\ number\ of\ discretes\ velocity.}\\
+\hllin{\ \ 475\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$}\\
+\hllin{\ \ 476\ }\hlstd{}\hlkwc{class\ }\hlstd{Solid\textunderscore Node\ }\hlopt{:\ }\hlstd{}\hlkwc{public\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>$\ \{}\\
+\hllin{\ \ 477\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 478\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor}\\
+\hllin{\ \ 479\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Solid\textunderscore Node\ }\hlstd{}\hlopt{()\ :\ }\hlstd{}\hlkwd{m\textunderscore node\textunderscore type\ }\hlstd{}\hlopt{(}\hlstd{Solid}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ 480\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dtor}\\
+\hllin{\ \ 481\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwc{virtual\ }\hlstd{}\hlopt{$\sim$}\hlstd{}\hlkwd{Solid\textunderscore Node\ }\hlstd{}\hlopt{()\ \{\ \}}\\
+\hllin{\ \ 482\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 483\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type\ accessor.}\\
+\hllin{\ \ 484\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ }\hlkwd{type\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 485\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ 486\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ type\ ()}\\
+\hllin{\ \ 487\ }\hlstd{\\
+\hllin{\ \ 488\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 489\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ }\\
+\hllin{\ \ 490\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{w}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);;}\\
+\hllin{\ \ 491\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ f\ ()}\\
+\hllin{\ \ 492\ }\hlstd{\\
+\hllin{\ \ 493\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ setter.}\\
+\hllin{\ \ 494\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 495\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore f\ ()}\\
+\hllin{\ \ 496\ }\hlstd{\\
+\hllin{\ \ 497\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 498\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 499\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 500\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho0\ ()\ }\\
+\hllin{\ \ 501\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 502\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ setter.}\\
+\hllin{\ \ 503\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 504\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho0\ ()}\\
+\hllin{\ \ 505\ }\hlstd{\\
+\hllin{\ \ 506\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 507\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 508\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 509\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho\ ()}\\
+\hllin{\ \ 510\ }\hlstd{\\
+\hllin{\ \ 511\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ setter.}\\
+\hllin{\ \ 512\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 513\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho\ ()}\\
+\hllin{\ \ 514\ }\hlstd{\\
+\hllin{\ \ 515\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 516\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 517\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;\ }\\
+\hllin{\ \ 518\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ u\ ()}\\
+\hllin{\ \ 519\ }\hlstd{\\
+\hllin{\ \ 520\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ setter.}\\
+\hllin{\ \ 521\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 522\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore u\ ()}\\
+\hllin{\ \ 523\ }\hlstd{\\
+\hllin{\ \ 524\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 525\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 526\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{c02}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 527\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta\ ()}\\
+\hllin{\ \ 528\ }\hlstd{\\
+\hllin{\ \ 529\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ setter.}\\
+\hllin{\ \ 530\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 531\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore theta\ ()}\\
+\hllin{\ \ 532\ }\hlstd{\\
+\hllin{\ \ 533\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 534\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta0\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 535\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$::}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{c02}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 536\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta0\ ()}\\
+\hllin{\ \ 537\ }\hlstd{\\
+\hllin{\ \ 538\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ freqency\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 539\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{omega\ }\hlstd{}\hlopt{()\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 540\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ omega\ ()}\\
+\hllin{\ \ 541\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 542\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ freqency\ setter.}\\
+\hllin{\ \ 543\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore omega0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 544\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore omega0\ ()}\\
+\hllin{\ \ 545\ }\hlstd{\\
+\hllin{\ \ 546\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 547\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore rho\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 548\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore rho\ ()}\\
+\hllin{\ \ 549\ }\hlstd{\\
+\hllin{\ \ 550\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$u\textunderscore \{axis\}$\backslash$f\$\ component\ from\ distribution\ function.}\\
+\hllin{\ \ 551\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{\ }\\
+\hllin{\ \ 552\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore u\ ()}\\
+\hllin{\ \ 553\ }\hlstd{\\
+\hllin{\ \ 554\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 555\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore theta\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 556\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore theta\ ()}\\
+\hllin{\ \ 557\ }\hlstd{\\
+\hllin{\ \ 558\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$$\backslash$rho$\backslash$f\$,\ $\backslash$f\$$\backslash$vec\{u\}$\backslash$f\$\ and\ $\backslash$f\$$\backslash$theta$\backslash$f\$\ from\ distribution\ function.}\\
+\hllin{\ \ 559\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 560\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore macros()}\\
+\hllin{\ \ 561\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 562\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ $\backslash$f\$f\textunderscore \{i\}\textasciicircum \{eq\}$\backslash$f\$\ from\ macroscopic\ fields\ (Momenta).}\\
+\hllin{\ \ 563\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{compute\textunderscore eq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 564\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore eq\ ()}\\
+\hllin{\ \ 565\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 566\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ collide\ procedure.}\\
+\hllin{\ \ 567\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{collide\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ 568\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ collide()}\\
+\hllin{\ \ 569\ }\hlstd{}\\
+\hllin{\ \ 570\ }\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 571\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type.}\\
+\hllin{\ \ 572\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ m\textunderscore node\textunderscore type}\hlopt{;}\\
+\hllin{\ \ 573\ }\hlstd{\ }\\
+\hllin{\ \ 574\ }\hlopt{\};\ }\hlstd{}\hlslc{//$\sim$\ class\ Solid\textunderscore Node}\\
+\hllin{\ \ 575\ }\hlstd{\ }\\
+\hllin{\ \ 576\ }\hlppc{\#endif\ }\hlcom{/{*}\ \textunderscore NODE\textunderscore H\textunderscore \ {*}/}\hlppc{}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

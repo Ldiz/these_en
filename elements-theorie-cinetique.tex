@@ -1,0 +1,528 @@
+\chapter{Elements of Kinetic Theory}
+\label{chap:elements-theorie-cinetique}
+
+
+The purpose of this chapter is to present the formalism and the fundamental
+concepts needed to understand this thesis. It therefore sets out the basics of
+\emph{statistical physics}, the formalism used to describe mechanical systems
+with a large number of degrees of freedom, also called thermodynamic systems.
+Statistical physics is a branch of modern physics initiated by \emph{Ludwig
+  Boltzmann} in the late nineteenth century, with the aim of understanding how
+the properties of bodies at the scale we perceive, called macroscopic, can be
+explained from those of their microscopic constituents: atoms, molecules,
+electrons, etc.
+
+This problem of going from the microscopic scale to the macroscopic scale can
+only be solved by statistical methods. Indeed, although mechanics allows us to
+describe the evolution of any system once we know its equations of motion and
+its state at a given instant, it is technically impossible to measure such a
+state exactly for a thermodynamic system\footnote{Even if such a measurement
+  were possible, the number of equations to be solved simultaneously
+  (typically $10^{23}$) would be beyond the reach of any computer, however
+  powerful.}. The statistical methods presented here therefore aim to
+``smooth out'' the details of reality and extract its essentials, which are
+sufficient for its macroscopic description.
+
+We begin the presentation of this formalism by defining phase space, which is
+the most suitable space for studying thermodynamic systems. Introducing the
+Gibbs ensemble will then allow us to show that the macroscopic state of a
+thermodynamic system is determined simply by knowing the density of microscopic
+states in phase space, which can be related unambiguously to the macroscopic
+state of the system, which is itself measurable. Finally, we introduce the
+Boltzmann equation, which governs the time evolution of the density of states
+in phase space.
+
+\section{Phase space and Hamilton's equations}
+\label{sec:espace-des-phases}
+
+\emph{Phase space} is the most suitable space for studying thermodynamic
+systems. It is an abstract space which, for a gas of $N$ particles (indexed by
+$k$), is spanned by all the coordinates $\vx_{k}$ and momenta $m_{k}\vv_{k}$ of
+the gas particles; each point of this space represents a state of the system
+under consideration. The position subspace of phase space is called
+\emph{configuration space}, and the momentum subspace is called \emph{momentum
+  space}. In this space, the evolution of the system is governed by
+\emph{Hamilton's equations}:
+\begin{align}
+  m_{k} \, \frac{\partial \vx_{k}}{\partial t} &
+  =  \frac{\partial H}{\partial  \vv_{k}}, \label{eq:eq-hamilton-a} \\
+  m_{k} \, \frac{\partial \vv_{k}}{\partial t} &
+  =  -\frac{\partial H}{\partial  \vx_{k}},  \label{eq:eq-hamilton-b} \\
+  \{\vx_{0k},\vv_{0k}\}& : \text{ Initial state},
+\end{align}
+where $H$ is the \emph{Hamilton function} (or \emph{Hamiltonian}) of the system.
+This is a system of first-order differential equations. The number of
+equations is equal to the dimension of phase space, \ie $6N$ in three
+dimensions.
+
+To illustrate this, consider a particle of mass $m$ subjected to a force field
+$\V{F}(\vx,t)$ deriving from a potential $\Phi(\vx,t)$ (\ie
+$\V{F}(\vx,t) = - \nabla \Phi(\vx,t)$). This system has $3$ degrees of freedom
+and its phase space has dimension $6$. In this case, the
+Hamiltonian\footnote{For conservative systems, the Hamiltonian coincides with
+  the total energy (kinetic + potential). The potential energy is either of
+  external origin or due to interactions between particles.} of the system is:
+\begin{equation}
+  \label{eq:hamiltonien-a}
+  H(\vx,\vv,t) = \frac{1}{2}m\,v^{2} + \Phi(\vx,t).
+\end{equation}
+
+The evolution of the system is then given by solving Hamilton's equations:
+\begin{align}
+  m \, \frac{\partial \vx}{\partial t} &=  \frac{\partial H}{\partial  \vv} =
+  m\vv, \label{eq:eq-hamilton-c}\\
+  m \, \frac{\partial \vv}{\partial t} &=  -\frac{\partial H}{\partial  \vx} = -
+  \nablax \Phi = \V{F}, \label{eq:eq-hamilton-d}\\
+  &(\vx_{0},\vv_{0}) : \text{ Initial state}.
+\end{align}
+
+Note that, in the present case, the second of Hamilton's equations corresponds
+to the fundamental law of \emph{dynamics}: $\V F = m\drt \vv$. As for the first,
+it amounts to the definition of \emph{kinematics}: $\drt \vx = \vv$. This is
+therefore a simple dynamics problem, whose generalization to a system of $N$
+particles interacting through a pair potential presents no difficulty. However,
+for systems of macroscopic size, $N$ is on the order of Avogadro's number
+$\cn_{A} \approx 6.02 \times 10^{23}$, and it is impossible to build a computer
+capable of solving such a large system of equations. This is why we will adopt
+the point of view of statistical physics and considerably reduce the number of
+degrees of freedom.
+
+\section[Distribution function in phase space]{Distribution function in phase space}
+\label{sec:fonction-de-distribution-espace-des-phases}
+
+\subsection{$N$-particle distribution function}
+\label{sec:fonction-de-distribution-n-particules}
+
+To each macroscopic state ($\rho,\,\vu,\,T$) of a thermodynamic system
+corresponds a whole collection of different microscopic states
+$\{ (\vx_{k},\vv_{k})_{k=1\dots N}\}$\footnote{These are called compatible
+  microscopic states.}. Such an infinite collection of microscopic systems,
+different from one another but identical from the macroscopic point of view,
+is called a \emph{Gibbs ensemble}.
+
+Since the number of systems in the Gibbs ensemble is extremely large, the
+corresponding representative points are dense in phase space. It is therefore
+possible to define a \emph{density of states in phase space}, represented by a
+\emph{distribution function} denoted $f^{N}$. This function depends on the
+coordinates $\Omega = (\vx_1,\dots,\vx_N,\vv_1,\dots,\vv_N)$ and on time $t$. By
+definition, the quantity:
+\begin{equation}
+  f^{N}(\Omega,t)\,d\Omega,
+\end{equation}
+represents the probability of finding, at time $t$, the representative point of
+the microscopic state of the system in the volume element
+$d\Omega = d\vx_{1}\dots d\vx_{N}d\vv_{1}\dots d\vv_{N}$ of phase space centered
+on $\Omega$.
+
+This distribution function must be normalized:
+\begin{equation}
+  \int_{\Gamma} f(\Omega,t)\,d\Omega = 1 ,\; \forall t,
+\end{equation}
+where the integral is taken over the whole phase space $\Gamma$.
+
+\subsection{Reduced distribution function}
+\label{sec:fonction-de-distribution-reduite}
+
+The distribution function defined in the previous section is called the
+\emph{$N$-particle distribution function} (denoted here $f^{N}$). In the
+particular case where the particles of the system are
+uncorrelated\footnote{In this case, the probability of finding one of the
+  particles of the system in a particular state $(\vx,\vv)$ is independent of
+  the state of all the other particles. This is the case, in particular, for
+  ideal gases, for which the particle-particle interaction time is very short
+  compared to the ballistic flight time of the particles.}, it can be reduced by
+integrating over the phase space of all the particles but one:
+\begin{equation}
+  f^{1}(\vx, \vv,t) = \int f^{N}(\Omega,t)\,d\Omega_{1} \dots d\Omega_{N-1},
+\end{equation}
+where $d\Omega_{i} = d\vx_{i}d\vv_{i}$. The distribution function resulting from
+this integration is called the \emph{reduced} (or one-particle)
+\emph{distribution function}. This function depends on only 6 coordinates (3 in
+configuration space and 3 in velocity space). In what follows, we will only use
+the reduced distribution function, bearing in mind that we restrict ourselves
+to gases of uncorrelated particles.
+
+\subsection{Distribution function and macroscopic quantities}
+\label{sec:fonction-de-distribution-et-grandeurs-macroscopiques}
+
+Consider a microscopic quantity $\ca(\vx,\vv,t)$. The associated local
+macroscopic quantity is given by the integral of $\ca$ over velocity space,
+weighted by $f$:
+\begin{equation}
+  \label{eq:moy-observable}
+  \langle \ca \rangle(\vx,t) = \int \ca\,f\,d\vv.
+\end{equation}
+
+In particular, if $\ca(\vx,\vv,t) \equiv \Psi_{k}(\vv) = \bigotimes^{k} \vv$,
+the associated macroscopic variable $\cm_k \equiv \langle\ca\rangle$ is called
+the \emph{moment}\footnote{Like the function $\Psi_{k}$, the moment $\cm_k$ is a
+  tensor of order $k$.} of order $k$ of $f$. These moments are very important
+because they are \emph{essentially equal} to the macroscopic quantities we
+measure, such as density, velocity, temperature, etc. They are given by:
+\begin{equation}
+  \label{eq:moments}
+  \cm_k(\vx,t) = \int  \Psi_{k}(\vv)\,f(\vx,\vv,t)\, d \vv.
+\end{equation}
+
+In particular, for $k=0,1$ we obtain the density and the momentum,
+respectively:
+\begin{align}
+  \cm_{0} = \rho(\vx,t) = \int f(\vx,\vv,t)\, d \vv,   \label{eq:moment-rho}\\
+  \cm_{1} = \rho(\vx,t)\, \vu(\vx,t)  =  \int \vv\, f(\vx,\vv,t)\, d
+  \vv.  \label{eq:moment-u}
+\end{align}
+
+For higher-order moments, it is preferable to work in the frame moving with the
+fluid. We take $\Psi_{k}(\vxi) = \bigotimes^{k}\vxi$, with
+$\vxi = (\vv - \vu(\vx,t))$. Then, for $k=2$ we obtain:
+\begin{equation}
+  \label{eq:moment-tenseur-visc}
+  \cm_{2} = \V P(\vx,t) = \int \vxi\vxi\, f(\vx,\vv,t)\, d \vxi,
+\end{equation}
+where $\V P(\vx,t)$ is the pressure tensor, which can be decomposed as
+$\V P = \V \Pi + \I p $, with $p$ the kinetic pressure and $ \V \Pi$ the viscous
+stress tensor, which is traceless.
+
+In the absence of viscous stresses, $\V P$ reduces to the kinetic pressure,
+which is given by the trace of~\eqref{eq:moment-tenseur-visc}, that is, in
+dimension $D$:
+\begin{equation}
+  \label{eq:moment-nrj}
+  D\,p(\vx,t)  = \int \vxi^{2}\, f(\vx,\vv,t)\, d \vxi
+  = 2\,\rho\,\varepsilon(\vx,t),
+\end{equation}
+where $\varepsilon$ is the internal energy.
+
+The equipartition theorem gives $\displaystyle
+\varepsilon= \frac{D}{2}\frac{k_{B}T}{m}$, from which we deduce that the
+equation of state of the gas is that of an ideal gas:
+\begin{equation}
+  \label{eq:p}
+  p = \rho \frac{k_{B}T}{m} = \rho \theta.
+\end{equation}
+
+Finally, for $k=3$, we obtain the tensor of conductive internal energy
+fluxes:
+\begin{equation}
+  \label{eq:Q}
+  \cm_{3} = 2\,\V Q(\vx,t) = \int \vxi\vxi\vxi\, f(\vx,\vv,t)\, d \vxi.
+\end{equation}
+
+The conductive heat flux is then given by
+$\V q_{\alpha} = \V Q_{\alpha\beta\beta}$.
+
+
+\subsection{Equilibrium distribution function}
+\label{sec:fonction-de-distribution-equilibre}
+
+A particular macroscopic state of thermodynamic systems is the
+\emph{equilibrium state}. This equilibrium can be reached \emph{locally} or
+\emph{globally}; we then speak of systems in local thermodynamic equilibrium
+(LTE) or global thermodynamic equilibrium (GTE), respectively. Global
+thermodynamic equilibrium is characterized by the homogeneity and
+stationarity of the system as a whole; the equilibrium function is then
+independent of time and space. Note that at GTE, although the distribution
+function is stationary, the representative point of the state of the system
+evolves in phase space according to Hamilton's equations. In particular, the
+particles of the system collide, and the equilibrium distribution function must
+be compatible with the properties of these collisions.
+
+Obtaining the expression of the equilibrium distribution, denoted $f^{eq}$,
+requires introducing a fundamental theorem of statistical physics, known as
+\emph{Boltzmann's H-theorem}\footnote{The H-theorem is the kinetic counterpart
+  of the \emph{second law of thermodynamics}.}. This theorem states that, at
+equilibrium, a thermodynamic system minimizes a functional of $f$, denoted
+$H$, \emph{subject to the constraint of the first three moments} of $f$. These
+three moments are the quantities that are invariant (conserved) under
+particle-particle collisions: the density~\eqref{eq:moment-rho}, the
+momentum~\eqref{eq:moment-u}, and the energy~\eqref{eq:moment-nrj}. This
+functional is called the \emph{entropy functional}, and its expression is:
+\begin{equation}
+  \label{eq:H}
+  H(f) = \int f \ln f d\vv.
+\end{equation}
+
+The expression of the equilibrium function $\feq$ is then obtained by the method
+of Lagrange multipliers for constrained optimization. This method consists in
+defining a new functional:
+\begin{equation}
+  \label{eq:H1}
+  \hat{H} := H + \lambda_{\rho} \rho + \V{\lambda}_{\rho \vu} \cdot \rho \vu
+  + \lambda_{\rho\varepsilon} \rho \varepsilon,
+\end{equation}
+augmented by its constraints.
+Using the expression of the moments, this reads:
+\begin{equation}
+  \label{eq:H2}
+  \hat{H} := \int \left(f \ln f + \lambda_{\rho} f + \V{\lambda}_{\rho \vu} \cdot \vv  f
+    + \lambda_{\rho\varepsilon}  \frac{(\vv - \vu)^{2}}{2} f \right) d\vv,
+\end{equation}
+where the $\lambda_{\rho,\rho\vu,\rho\varepsilon}$ are the Lagrange multipliers
+associated with the constraints of the first three moments. The equilibrium
+function is then the solution of the equation:
+\begin{equation}
+  \left[\frac{\partial \hat{H}}{\partial f}\right]_{f=f^{eq}} = 0.
+\end{equation}
+That is:
+\begin{equation}
+  \int_{-\infty}^{+\infty} \frac{\partial}{\partial f}\left(f \ln f + \lambda_{\rho} f +
+    \V{\lambda}_{\rho \vu} \cdot \vv f + \lambda_{\rho\varepsilon}
+    \frac{(\vv - \V{u})^{2}}{2} f \right) d\vv= 0, \, \forall v.
+\end{equation}
+Since this expression holds for any perturbation of $f$ around equilibrium, we
+have:
+\begin{equation}
+  \ln \feq + 1 + \lambda_{\rho} + \V{\lambda}_{\rho \V{u}} \cdot
+  \vv + \lambda_{\rho\varepsilon} \frac{(\vv - \V{u})^{2}}{2} = 0,
+\end{equation}
+or equivalently:
+\begin{equation}
+  \feq = A\,\exp{\left(- \V{\lambda}_{\rho \V{u}} \cdot \vv
+      - \lambda_{\rho\varepsilon}  \frac{(\vv - \V{u})^{2}}{2}\right)},
+\end{equation}
+with $A = \exp{\left(- 1 - \lambda_{\rho}\right)}$.
+
+The unknowns $\{ A,\V{\lambda}_{\rho\vu},\lambda_{\rho\varepsilon} \}$ are then
+obtained from the collisional invariance constraints:
+\begin{align}
+  \rho &= \int f d\vv = \int \feq d\vv, \\
+  \rho \V{u} &= \int \vv f d\vv = \int \vv \feq d\vv,\\
+  D \rho \frac{k_{B} T}{m} &= \int | \vv - \V{u} |^2 \,f d\vv = \int | \vv - \V{u} |^2 \feq d\vv.
+\end{align}
+That is:
+\begin{align}
+  A &= \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2},\\
+  \V{\lambda}_{\rho\vu} &= \V 0 ,\\
+  \lambda_{\rho\varepsilon} &= \frac{m}{k_{B}T}.
+\end{align}
+
+The equilibrium function finally obtained is the \emph{Maxwell-Boltzmann
+  distribution}:
+\begin{equation}
+  \label{eq:dist-max-bolt}
+  f^{eq} = \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2}
+  \exp{\left(-\frac{m(\vv - \vu)^{2}}{2 k_B T}\right)}.
+\end{equation}
+
+This function is a Gaussian in the space of microscopic velocities $\vv$, whose
+area under the curve is the density $\rho$, whose center is the macroscopic
+velocity $\vu$, and whose full width at half maximum depends on the temperature
+$T$. Note that it depends explicitly only on the first three moments of $f$.
+
+
+\section{Evolution of the distribution function in
+  phase space}
+\label{sec:evolution-fonction-distribution}
+
+We now have a distribution function $f$ in phase space, we know its expression
+at thermodynamic equilibrium, and we know that the hydrodynamic quantities of
+the system are given by its first three moments in velocity space. However, we
+do not yet know how this distribution function must evolve. This is what we
+will now determine, in the particular case where the system is conservative.
+This class of systems includes all gases of particles interacting through a
+pair potential.
+
+
+We first derive the evolution equation for the reduced distribution function
+(thus for a single particle, without collisions), known as the
+\emph{Liouville equation}. Then, by means of an operator, we introduce
+collisions between particles, to finally obtain the \emph{Boltzmann equation}.
+
+\subsection{Liouville equation}
+\label{sec:equation-liouville}
+
+By considering the evolution, under Hamilton's equations, of a set of
+representative points contained in a volume of phase space, one can show that,
+for conservative systems, this volume is conserved over time\footnote{This
+  volume may deform, fray, etc., but its measure always remains invariant.}.
+One way to determine the evolution equation of the function $f$ in
+\emph{phase space} is therefore to treat the contents of this space as an
+\emph{incompressible fluid} with local density $f(\vx,\vv,t)$. The evolution
+equation of this fluid can then be written in the Lagrangian representation
+as:
+\begin{equation}
+  \Dt f = 0,
+\end{equation}
+where $\Dt$ is the material derivative operator. In phase space, the Eulerian
+representation of this operator is:
+\begin{equation}
+  \Dt \equiv \drt + \drt\vx\cdot\nablax + \drt\vv\cdot\nablav.
+\end{equation}
+Using Hamilton's equations
+\eqref{eq:eq-hamilton-a}-\eqref{eq:eq-hamilton-b}, this operator can be
+rewritten as:
+\begin{equation}
+  \Dt \rightarrow \cl = \drt +
+  \frac{1}{m}\frac{\partial H}{\partial \vv}\cdot\nablax -
+  \frac{1}{m}\frac{\partial H}{\partial \vx}\cdot\nablav,
+\end{equation}
+which is called the Liouville operator. We finally obtain the following
+evolution equation for $f$, called the \emph{one-particle Liouville
+  equation}:
+\begin{equation}
+  \label{eq:liouville}
+  \cl f \equiv   \drt f + \vv\cdot\nablax f
+  + \V g \cdot \nablav f = 0,
+\end{equation}
+where we have set $\V g = \V{F}/m$.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/elements-theorie-cinetique/transport.pdf_t}
+  \caption{Transport of the distribution function in phase space over a time
+    interval $\delta t$.}
+  \label{fig:transport}
+\end{figure}
+
+This is a \emph{pure transport} of $f$ in phase space, at velocity $\vv$ in
+configuration space and at ``velocity'' $\V{g}$ in velocity space.
+Figure~\ref{fig:transport} illustrates the action of the operator $\cl$ on $f$.
+Finally, note that in the one-particle Liouville equation, the force $\V F$ is
+the \emph{mean field} created by all the particles and/or created outside the
+system.
+
+\subsection{Collision operator}
+\label{sec:operateur-collision}
+
+Since the Liouville equation only gives the evolution of the distribution
+function of a single particle, it cannot account for collisions between
+particles within the fluid. We therefore reintroduce these collisions by means
+of an operator acting on $f$ in the Liouville equation:
+\begin{equation}
+  \cl f =  \left( \frac{\partial f}{\partial t}\right)_{coll}.
+\end{equation}
+This operator essentially expresses the change in the distribution function due
+to binary collisions within the gas\footnote{Binary collisions are the most
+  frequent, being more likely than collisions involving more than two
+  particles.}. Several operators have been proposed, the first by Boltzmann
+himself, but here we discuss only the simplest and most commonly used one: the
+BGK operator~\cite{Bhatnagar1954} (named after its authors,
+\textbf{B}hatnagar, \textbf{G}ross, and \textbf{K}rook).
+
+This operator is built on fairly simple reasoning: the effect of collisions is
+to make the distribution function $f$ relax toward the local equilibrium
+function $\feq$ (see figure~\ref{fig:collisions}), over a characteristic time
+$\tau$ inversely proportional to the particle-particle collision frequency.
+
+More precisely, we assume that $f$ relaxes toward $\feq$ exponentially with time
+constant $\tau$\footnote{Collisions are a random process, whose number of events
+  over a given time interval is sought. Their distribution therefore follows a
+  Poisson law, hence the exponential decay.}:
+\begin{equation}
+  f(t) = f(t=0) \exp{\left(-\frac{t}{\tau}\right)} + \left[1 -
+    \exp{\left(-\frac{t}{\tau}\right)}\right] \feq.
+\end{equation}
+
+\begin{figure}[h]
+  \centering
+  \input{images/elements-theorie-cinetique/collisions.pdf_t}
+  \caption{Effect of collisions on the distribution function.}
+  \label{fig:collisions}
+\end{figure}
+
+Since we will only use this expression over times that are short compared to
+the relaxation time, we can linearize it. The first-order Taylor expansion of
+$\exp{(-t/\tau)}$ at $t=0$ being $1 - t/\tau$, for a small time interval
+$\delta t$ we have:
+\begin{equation}
+  f(\vx,\vv,t + \delta t) = f(\vx,\vv,t) -
+  \frac{\delta t}{\tau} (f(\vx,\vv,t) - \feq(\vx,\vv)),
+\end{equation}
+hence
+\begin{equation}
+  \label{eq:BGK}
+  \left( \frac{\partial f}{\partial t}\right)_{coll} = - \frac{1}{\tau}(f - f^{eq}).
+\end{equation}
+
+With this collision operator, the Liouville equation becomes:
+\begin{equation}
+  \label{eq:L-BGK}
+  \cl f = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+or equivalently:
+\begin{equation}
+  \label{eq:Boltzmann-BGK}
+  \drt f + \vv\cdot\nablax f + \V g \cdot\nablav f = -\frac{1}{\tau}(f - \feq).
+\end{equation}
+This is the \emph{Boltzmann-BGK equation}.
+
+Note that the term $f^{neq} = f - \feq$ corresponds to the non-equilibrium part
+of $f$. Note also that the effect of collisions vanishes when the system is at
+equilibrium ($f^{neq} = f - \feq = 0$).
+
+\section{Dilute gases: limits of validity of the Boltzmann equation}
+\label{sec:gaz-dillu{\'e}s}
+
+The approximations made in deriving the Boltzmann equation, in particular the
+absence of correlations between particles and the definition of macroscopic
+quantities as moments of the distribution function, lead us to define the
+limits of validity of these approximations.
+
+Let us begin by defining the criterion for the absence of correlations between
+the gas particles. The Boltzmann equation derived in this chapter represents
+the evolution of a \emph{dilute gas} of $N$ identical molecules of mass $m$
+confined inside a box of volume $V$. The gas is assumed to be ideal, \ie the
+interaction energy between molecules is negligible compared to their kinetic
+energy or, equivalently, the interaction time between particles is very small
+compared to their free flight time. The ``ideal gas'' approximation is all the
+better as the gas is more dilute. To define dilution, let $d$ be the effective
+diameter\footnote{$d$ is the diameter associated with the total cross section of
+  the molecule, \ie the diameter of the molecule seen as a hard sphere.} of the
+molecules and $\delta$ the mean intermolecular distance (see
+Fig.~\ref{fig:limites-gaz-dilu{\'e}s}); the gas is then called \emph{dilute} if:
+\begin{equation}
+  \label{eq:gaz-dilue}
+  \frac{\delta}{d} \gg 1,
+\end{equation}
+and \emph{dense} otherwise.
+
+Furthermore, the intermolecular distance can be expressed in terms of the local
+density $n = N/V$ as $\delta \sim n^{-1/3}$ in three dimensions.
+
+In addition, the number $n$ of molecules contained in a representative
+elementary volume (REV) must be large enough for statistical fluctuations to be
+negligible in it; otherwise, the definitions of macroscopic quantities lose
+their meaning. Since the relative amplitude of the statistical fluctuations of
+macroscopic quantities is, for uncorrelated particles, on the order of
+$1/\sqrt{n}$ (\cf \cite{Diu}), fluctuations are about $3\%$ for $n=10^{3}$ and
+$1\%$ for $n=10^{4}$. We will assume that a fluctuation level of $3\%$ is
+acceptable, hence a minimum number of $n_{min} = 10^{3}$ molecules contained in
+the REV. Thus, the minimum representative length $l_{REV}$ must satisfy the
+criterion $l_{REV}/\delta \ge 10$. The characteristic macroscopic length $L$ of
+the system under study must therefore be greater than the representative
+elementary length $l_{REV}$ for fluctuations to be negligible.
+
+\begin{figure}[h]
+  \centering
+  \input{images/elements-theorie-cinetique/limites.pdf_t}
+  \caption{Limits of the different approximations (\cf Bird~\cite{bird94}). The
+    lines $\delta/d=7$ (dense gas--dilute gas limit), $L/\delta=100$, and
+    $Kn=0.1$ are given for reference. The length $L$ of the system is taken such
+    that $L=10\,l_{REV}$ for an acceptable fluctuation level of $3\%$. For air at
+    STP (\ie $T = 273\,K$ and $P=10^{5}\,Pa$), the different flow regimes (which
+    depend on the Knudsen number) are shown. CM denotes the hydrodynamic regime
+    (continuum mechanics), Sl the slip regime, Tr the transition regime, and FM
+    the free molecular regime.}
+  \label{fig:limites-gaz-dilu{\'e}s}
+\end{figure}
+
+As is done in the appendix (\cf appendix~\ref{chap:nombres-sans-dimension}),
+let us consider the particular case of air at standard temperature and pressure
+(\ie $T = 273\,K$ and $P=10^{5}\,Pa$). The classical diameter of air, seen as an
+average molecule, is about $d\approx 0.35\,nm$; moreover, under these standard
+conditions, air is characterized by $\delta =3.3\,nm$, a mean free path
+$\lambda = 65\,nm$, and a number density $n=2.7\cdot10^{25}\,m^{-3}$. Under
+these conditions, the limiting representative length is
+$l_{REV} = 10\,\delta = 33\,nm$, \ie $l_{REV} \approx \lambda/2$.
+
+We thus note that as we approach the transition regime (for
+$K_{n}=\lambda/L\sim 1$), the length $L$ becomes of the same order of magnitude
+as $l_{REV}$, and it is then not obvious that the Boltzmann equation, under the
+assumptions made here, is sufficient. Although the goal here is to reach the
+transition regime by solving the Boltzmann equation, these considerations on
+fluctuations are beyond the scope of this thesis.
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these.tex"
+%%% End:

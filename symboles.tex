@@ -1,0 +1,255 @@
+%************ List of symbols *****************%
+
+\newcommand{\vx}{{\bm{x}}}
+
+\newcommand{\vv}{{\bm{v}}}
+\newcommand{\vvi}{{\bm{v}_{i}}}
+\newcommand{\vxi}{{\bm{\xi}}}
+\newcommand{\vxii}{{\bm{\xi}_{i}}}
+\newcommand{\vu}{{\bm{u}}}
+
+\newcommand{\nablax}{{\bm{\nabla}_{\bm{x}}}}
+\newcommand{\nablav}{{\bm{\nabla}_{\bm{\vv}}}}
+\newcommand{\dr}[1][]{{\partial_{{#1}}}}
+\newcommand{\drt}{\partial_{t}}
+\newcommand{\Dt}{D_{t}}
+
+\newcommand{\fI}{f_{i}}
+\newcommand{\feq}{f^{eq}}
+\newcommand{\feqi}{f^{eq}_{i}}
+
+\newcommand{\an}[1][n]{\bm{a}_{#1}}
+\newcommand{\anind}[1][0]{a_{#1}}
+
+\newcommand{\aneq}{\bm{a}_{n}^{eq}}
+\newcommand{\aneqind}[1][0]{a_{#1}^{eq}}
+
+\newcommand{\QH}[1][n]{{\mathcal H}_{#1}}
+\newcommand{\Hn}[1][n]{{\mathcal H}_{#1}}
+\newcommand{\Hgn}[1][n]{{\mathcal H}^{[\theta_{0}]}_{#1}}
+\newcommand{\THn}[1][n]{\bm{{\mathcal H}}_{#1}}
+\newcommand{\THgn}[1][n]{\bm{{\mathcal H}}^{[\theta_{0}]}_{#1}}
+
+\def\bch{{\bm{\mathcal H}}}
+\def\bcm{{\bm{\mathcal M}}}
+
+\chapter*{List of Symbols and Notation\markboth{List of Symbols and Notation}{}}
+\addcontentsline{toc}{chapter}{List of Symbols and Notation}
+
+\noindent \textbf{\large Acronyms and abbreviations}
+\begin{center}
+  \begin{longtable}{p{0.3\textwidth} | p{0.59\textwidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Acronym/abbreviation}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endhead
+    \hline \hline
+
+    \caption{Acronyms and abbreviations \label{tab:acronymes}}
+    \endfoot
+
+    BC   & Boundary Conditions \\
+    BGK  & Bhatnagar-Gross-Krook (collision operator) \\
+    Boltzmann-BGK & Boltzmann equation with the BGK operator \\
+    CFD  & Computational Fluid Dynamics
+    \\
+    DSMC & Direct Simulation Monte Carlo (method for solving the Boltzmann
+    equation based on random sampling) \\
+    LBM  & Lattice Boltzmann Method \\
+    CM  & Continuum Mechanics \\
+
+  \end{longtable}
+\end{center}
+
+\noindent \textbf{\large Dimensionless numbers}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symbol}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endhead
+
+    \hline \hline
+    \caption{Dimensionless numbers (\cf
+      appendix~\ref{chap:nombres-sans-dimension})\label{tab:NombresSansDim}}
+    \endfoot
+
+    $E_{c}$ & Eckert number \\
+    $K_{n}$ & Knudsen number \\
+    $M_{a}$ & Mach number \\
+    $P_{r}$ & Prandtl number \\
+    $R_{e}$ & Reynolds number \\
+  \end{longtable}
+\end{center}
+
+
+
+\newpage
+\noindent\textbf{\large Greek letters}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symbol}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endfirsthead
+
+    \multicolumn{2}{l}{{\bfseries \textit{Continued from previous page}}} \\ \hline
+    \multicolumn{1}{l|}{\textbf{Symbol}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries \textit{Continued on next page}}} \\
+    \endfoot
+
+    \hline \hline
+    \caption{Greek letters \label{tab:lettresGreques}}
+    \endlastfoot
+
+    $\alpha$ & Thermal diffusivity \\
+    $\beta$ & Momentum accommodation coefficient \\
+    $\beta_{T}$ & Energy accommodation coefficient \\
+    $\gamma$ & Adiabatic index \\
+    $\delta t$ & Time step \\
+    $\delta x$ & Space step \\
+    $\epsilon$ & Chapman-Enskog expansion parameter\\
+    $\kappa$ & Thermal conductivity \\
+    $\lambda$ & Mean free path \\
+    $\V \Lambda$ & Viscous stress tensor \\
+    $\mu$ & Dynamic viscosity \\
+    $\nu$ & Kinematic viscosity \\
+    $\omega_{i}$ & Gauss-Hermite quadrature weight \\
+    $\psi(r)$ & Flux limiter \\
+    $\rho$ & Mass density \\
+    $\rho\varepsilon$ & Internal energy density \\
+    $\tau$ & Relaxation time to equilibrium \\
+    $\tau_{M}$ & Characteristic time of evolution at the macroscopic scale \\
+    $\tau_{m}$ & Characteristic time of evolution at the microscopic scale \\
+    $\theta$  & $k_{B}T/m$  \\
+    $\theta_{0}$ & $k_{B}T_{0}/m$  \\
+    $\vxi$ & Particle velocity expressed in the fluid frame \\
+    $\vxii$ & Discrete particle velocity, in the fluid frame \\
+
+  \end{longtable}
+\end{center}
+
+\newpage
+\noindent \textbf{\large Latin letters}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symbol}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endfirsthead
+
+    \multicolumn{2}{l}{{\bfseries \textit{Continued from previous page}}} \\ \hline
+    \multicolumn{1}{l|}{\textbf{Symbol}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries\textit{Continued on next page}}} \\
+    \endfoot
+
+    \hline \hline
+    \caption{Latin letters \label{tab:lettresLatines}}
+    \endlastfoot
+
+    $\an,\,\anind[n\alpha_{1}\ldots\alpha_{n}]$ & Order-$n$ coefficient of the Hermite expansion of $f$ \\
+    $\aneq,\,\aneqind[n\alpha_{1}\ldots\alpha_{n}]$ & Order-$n$ coefficient of the Hermite expansion of $\feq$\\
+    $c_{0}$ & Root-mean-square velocity at the reference temperature $T_{0}$ \\
+    $c_{max}$ & Largest discrete velocity \\
+    $c_{s}$ & Speed of sound \\
+    $C_{p}$ & Heat capacity at constant pressure \\
+    $C_{v}$ & Heat capacity at constant volume \\
+    $f$ & Distribution function in velocity space \\
+    $\fI$ & Discretized distribution function \\
+    $D$ & Dimension of physical space \\
+    $\feq$  & Equilibrium distribution function \\
+    $\feqi$  & Discretized equilibrium distribution function \\
+    $f^{neq}$  & Non-equilibrium part of the distribution function \\
+    $\V F$ & External force \\
+    $\V g$ & $\V F/m$ \\
+    $H$ & Hamiltonian, or Boltzmann entropy \\
+    $\Hgn(v)$ & Hermite polynomial of degree $n$ generalized to the temperature $\theta_{0}$ \\
+    $\Hn(v)$ & Hermite polynomial of degree $n$ \\
+    $\THgn(\vv),$ $\Hgn[n\alpha_{1}\ldots\alpha_{n}](\vv)$  & Tensor Hermite polynomial of degree $n$ generalized to the temperature $\theta_{0}$ \\
+    $\THn(\vv),$ $\Hn[n\alpha_{1}\ldots\alpha_{n}](\vv)$ & Tensor Hermite polynomial of degree $n$ \\
+    $k_{B}$ & Boltzmann constant \\
+    $L$ & Characteristic macroscopic length \\
+    $\cl$ & Liouville operator \\
+    $m$ & Mass of a particle \\
+    $\bcm_{k}$ & Moment of order $k$ of $f$ \\
+    $n$ & Particle number density $\rho/m$\\
+    $\V n$ & Wall normal vector \\
+    $\cn_{A}$ & Avogadro number \\
+    $p$ & Kinetic pressure \\
+    $\V P$ & Pressure tensor \\
+    $\V q$ & Internal energy flux \\
+    $\V Q$ & Internal energy flux tensor \\
+    $\V t$ & Wall tangent vector \\
+    $T$ & Temperature \\
+    $T_{0}$ & Reference temperature \\
+    $T_{W}$ & Wall temperature \\
+    $t$ & Time \\
+    $\V u$ & Macroscopic (or mean) velocity \\
+    $u_{slip}$ & Slip velocity \\
+    $\V U_{W}$ & Wall velocity \\
+    $\vvi$ & Discrete particle velocity, expressed in the laboratory frame \\
+    $\vv$ & Particle velocity expressed in the laboratory frame \\
+    $w^{[\theta]}(\vxi)$ & Weight function for the Hermite polynomials generalized to the temperature $\theta$ \\
+    $w(\vxi)$ & Weight function for the Hermite polynomials \\
+    $\vx$ & Position \\
+    $\vx_{W}$ & Wall position \\
+
+  \end{longtable}
+\end{center}
+
+\noindent \textbf{\large Objects and operators}
+\begin{center}
+  \begin{longtable}{p{0.24\textwidth} | p{0.7\textwidth}}
+     \hline
+    \multicolumn{1}{c|}{\textbf{Notation}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endfirsthead
+
+    \multicolumn{2}{l}{{\bfseries \textit{Continued from previous page}}} \\
+    \hline
+    \multicolumn{1}{c|}{\textbf{Notation}} &
+    \multicolumn{1}{c}{\textbf{Meaning}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries\textit{Continued on next page}}} \\
+    \endfoot
+
+    \hline \hline
+    \caption{Objects and operators \label{tab:notations}}
+    \endlastfoot
+
+    $s$ & Scalar \\
+    $\V v$, $v_{\alpha}$ & Vector  \\
+    $\V T$, $T_{\alpha\beta\gamma...}$ & Tensor  \\ \hline
+    $\V u \cdot \V v$, $u_{\alpha}v_{\alpha}$ & Scalar product \\
+    $\V S : \V T$, $S_{\alpha\beta}T_{\alpha\beta}$ & Fully contracted tensor product \\
+    $\V u \V v$,$\V u \otimes \V v$,$u_{\alpha}v_{\beta}$ & Tensor product \\
+    \hline
+    $\drt$ & Time derivative \\
+    $\nablax$, $\partial_{x\alpha}, \partial_{\alpha}$ &  Nabla: gradient or divergence in position space \\
+    $\nablav$, $\partial_{v\alpha}$ & Gradient or divergence in velocity
+    space \\
+    $\Dt$ & Material derivative\\
+    $\Mid$ & Identity matrix \\
+  \end{longtable}
+\end{center}
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

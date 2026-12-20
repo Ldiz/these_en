@@ -1,0 +1,137 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlcom{/{*}{*}}\\
+\hllin{\ \ \ \ 2\ }\hlcom{\ {*}\ @file}\hlstd{\ \ \ }\hlcom{poiseuille\textunderscore fext.cpp}\\
+\hllin{\ \ \ \ 3\ }\hlcom{\ {*}\ @author\ Léonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 4\ }\hlcom{\ {*}\ @date}\hlstd{\ \ \ }\hlcom{Wed\ Jan\ 12\ 21:08:31\ 2011}\\
+\hllin{\ \ \ \ 5\ }\hlcom{\ {*}/}\hlstd{}\\
+\hllin{\ \ \ \ 6\ }\\
+\hllin{\ \ \ \ 7\ }\hlppc{\#include\ }\hlpps{"maBLB.hpp"}\hlppc{}\\
+\hllin{\ \ \ \ 8\ }\hlstd{}\\
+\hllin{\ \ \ \ 9\ }\hlkwa{using\ namespace\ }\hlstd{std}\hlopt{;}\\
+\hllin{\ \ \ 10\ }\hlstd{}\\
+\hllin{\ \ \ 11\ }\hlkwb{const\ size\textunderscore t\ }\hlstd{TD}\hlopt{=}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{TN}\hlopt{=}\hlstd{}\hlnum{16}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlkwb{const\ size\textunderscore t\ }\hlstd{Lx}\hlopt{=}\hlstd{}\hlnum{4}\hlstd{}\hlopt{,\ }\hlstd{Ly}\hlopt{=}\hlstd{}\hlnum{15}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 13\ }\hlstd{}\\
+\hllin{\ \ \ 14\ }\hlkwb{void\ }\hlstd{}\hlkwd{Create\textunderscore geometry\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlstd{\ \ }\hlstd{Geom\ }\hlkwd{G}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{,}\hlstd{Ly}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);\ }\\
+\hllin{\ \ \ 16\ }\hlstd{\\
+\hllin{\ \ \ 17\ }}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{!=\ }\hlstd{Lx}\hlopt{;\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{Ly}\hlopt{;\ ++}\hlstd{iY}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(\ }\hlstd{iY\ }\hlopt{==\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{\textbar \textbar \ }\hlstd{iY\ }\hlopt{==\ }\hlstd{Ly}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)}\hlstd{\ \ }\hlopt{}\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore node\textunderscore type}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{Solid}\hlopt{);}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{else\ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore node\textunderscore type}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{Fluid}\hlopt{);}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ \ 22\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX}\\
+\hllin{\ \ \ 23\ }\hlstd{\\
+\hllin{\ \ \ 24\ }}\hlstd{\ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{creat\textunderscore boundary}\hlstd{}\hlopt{();\ }\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{save}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"in\textunderscore geom.txt"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{save\textunderscore with\textunderscore coord}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"coord\textunderscore geom.txt"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 27\ }\hlstd{}\hlstd{\ \ }\hlstd{G}\hlopt{.}\hlstd{}\hlkwd{infos}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ Geometry\ ()}\\
+\hllin{\ \ \ 29\ }\hlstd{}\\
+\hllin{\ \ \ 30\ }\hlkwb{void\ }\hlstd{}\hlkwd{Init\ }\hlstd{}\hlopt{(}\hlstd{Lattice}\hlopt{$<$}\hlstd{TD}\hlopt{,}\hlstd{TN}\hlopt{$>$\ \&\ }\hlstd{Lattice}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{Kn}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{Ma}\hlopt{)\ \{}\\
+\hllin{\ \ \ 31\ }\hlstd{\\
+\hllin{\ \ \ 32\ }}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{theta0\ }\hlopt{=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{uMax\ }\hlopt{=\ }\hlstd{Ma\ }\hlopt{{*}\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{theta0}\hlopt{);}\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{nu0\ }\hlopt{=\ }\hlstd{Kn\ }\hlopt{{*}\ ((}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)}\hlstd{Ly}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.)\ {*}\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{theta0}\hlopt{)\ /\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{}\hlnum{2.5}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 35\ }\hlstd{\\
+\hllin{\ \ \ 36\ }}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{!=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{);\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);\ ++}\hlstd{iY}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 38\ }\hlstd{\\
+\hllin{\ \ \ 39\ }}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore omega0}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{./(}\hlstd{nu0}\hlopt{/}\hlstd{theta0\ }\hlopt{+\ }\hlstd{}\hlnum{.5}\hlstd{}\hlopt{));}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore Fext}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{8}\hlstd{}\hlopt{.\ {*}\ }\hlstd{uMax\ }\hlopt{{*}\ }\hlstd{nu0\ }\hlopt{/(((}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)}\hlstd{Ly}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.){*}((}\hlstd{}\hlkwb{double}\hlstd{}\hlopt{)}\hlstd{Ly}\hlopt{){-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.));\ }\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore Fext}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.);}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore rho}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.);}\\
+\hllin{\ \ \ 43\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore rho0}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.);}\\
+\hllin{\ \ \ 44\ }\hlstd{}\hlstd{\ \ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 45\ }}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{!=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{dimension}\hlstd{}\hlopt{();\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore u}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.);}\hlstd{\ \ \ \ \ \ \ \ \ \ \ }\hlopt{}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ axis}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 49\ }}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore theta}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{));\ }\\
+\hllin{\ \ \ 50\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ \ 51\ }}\hlstd{\ \ \ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{set\textunderscore f2feq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX}\\
+\hllin{\ \ \ 54\ }\hlstd{}\\
+\hllin{\ \ \ 55\ }\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ Init\ ()}\\
+\hllin{\ \ \ 56\ }\hlstd{}\\
+\hllin{\ \ \ 57\ }\hlkwb{void\ }\hlstd{}\hlkwd{Save\ }\hlstd{}\hlopt{(}\hlstd{Lattice}\hlopt{$<$}\hlstd{TD}\hlopt{,}\hlstd{TN}\hlopt{$>$\ \&\ }\hlstd{Lattice}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{Kn}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{Ma}\hlopt{)\ \{}\\
+\hllin{\ \ \ 58\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{theta0\ }\hlopt{=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{);\ }\\
+\hllin{\ \ \ 59\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{uMax\ }\hlopt{=\ }\hlstd{Ma\ }\hlopt{{*}\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{sqrt}\hlstd{}\hlopt{(}\hlstd{theta0}\hlopt{);}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlstd{\ \ }\hlstd{std}\hlopt{::}\hlstd{ofstream\ o}\hlopt{;\ }\\
+\hllin{\ \ \ 61\ }\hlstd{}\hlstd{\ \ }\hlstd{o}\hlopt{.}\hlstd{}\hlkwd{precision}\hlstd{}\hlopt{(}\hlstd{PRECISION}\hlopt{);}\\
+\hllin{\ \ \ 62\ }\hlstd{}\hlstd{\ \ }\hlstd{o}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"profils.res"}\hlstd{}\hlopt{,\ }\hlstd{std}\hlopt{::}\hlstd{ofstream}\hlopt{::}\hlstd{app}\hlopt{);\ }\\
+\hllin{\ \ \ 63\ }\hlstd{\\
+\hllin{\ \ \ 64\ }}\hlstd{\ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\#Kn\ =\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{Kn\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);\ ++}\hlstd{iY}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 66\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{compute\textunderscore macros}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{rho}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)\ $<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{u}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)/}\hlstd{uMax\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{u}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{)/}\hlstd{uMax\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 70\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{theta}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)/}\hlstd{theta0\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 71\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{rho}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{){*}}\hlstd{Lattice}\hlopt{.}\hlstd{}\hlkwd{theta}\hlstd{}\hlopt{(}\hlstd{Lx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{)/}\hlstd{theta0\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ "}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 72\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{std}\hlopt{::}\hlstd{endl}\hlopt{;}\\
+\hllin{\ \ \ 73\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlstd{\ \ }\hlstd{o\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 75\ }\hlstd{\\
+\hllin{\ \ \ 76\ }}\hlstd{\ \ }\hlstd{o}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 77\ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ Save\ ()}\\
+\hllin{\ \ \ 78\ }\hlstd{}\\
+\hllin{\ \ \ 79\ }\hlkwb{int\ }\hlstd{}\hlkwd{main}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{int\ }\hlstd{argc}\hlopt{,\ }\hlstd{}\hlkwb{char\ }\hlstd{}\hlopt{{*}}\hlstd{argv}\hlopt{{[}{]})\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 80\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ L\ :\ Lattice$<$Dimension,\ Total\textunderscore number\textunderscore of\textunderscore beams$>$\ ...}\\
+\hllin{\ \ \ 81\ }\hlstd{}\hlstd{\ \ }\hlstd{Lattice}\hlopt{$<$}\hlstd{TD}\hlopt{,}\hlstd{TN}\hlopt{$>$\ }\hlstd{L}\hlopt{;}\\
+\hllin{\ \ \ 82\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 83\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Creat\ geometry\ ...\ }\\
+\hllin{\ \ \ 84\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Create\textunderscore geometry}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 85\ }\hlstd{\\
+\hllin{\ \ \ 86\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Load\ geometry\ ...\ }\\
+\hllin{\ \ \ 87\ }\hlstd{}\hlstd{\ \ }\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{load\textunderscore geometry}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"in\textunderscore geom.txt"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 88\ }\hlstd{\\
+\hllin{\ \ \ 89\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Load\ velocity\ space\ ...}\\
+\hllin{\ \ \ 90\ }\hlstd{}\hlstd{\ \ }\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{load\textunderscore velocity\textunderscore space}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"vspace.txt"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 91\ }\hlstd{\\
+\hllin{\ \ \ 92\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ The\ Mach\ number\ (Ma\ =\ uMax/c0).}\\
+\hllin{\ \ \ 93\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{Ma\ }\hlopt{=\ }\hlstd{}\hlnum{.01}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 94\ }\hlstd{\\
+\hllin{\ \ \ 95\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ The\ Knudsen\ number.\ }\\
+\hllin{\ \ \ 96\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{Kn\ }\hlopt{=\ }\hlstd{}\hlnum{.01}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 97\ }\hlstd{\\
+\hllin{\ \ \ 98\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Then\ Init\ ...}\\
+\hllin{\ \ \ 99\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Init}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{,}\hlstd{Kn}\hlopt{,}\hlstd{Ma}\hlopt{);}\\
+\hllin{\ \ 100\ }\hlstd{\\
+\hllin{\ \ 101\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Main\ loop\ over\ time\ ...}\\
+\hllin{\ \ 102\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{bool\ }\hlstd{conv\ }\hlopt{=\ }\hlstd{}\hlkwa{false}\hlstd{}\hlopt{;\ }\hlstd{}\hlkwb{double\ }\hlstd{last\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.,\ }\hlstd{present}\hlopt{,\ }\hlstd{epsilon\ }\hlopt{=\ }\hlstd{}\hlnum{1e{-}8}\hlstd{}\hlopt{;}\hlstd{\ \ \ \ \ \ }\hlopt{}\\
+\hllin{\ \ 103\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{time\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{,\ }\hlstd{save\textunderscore step\ }\hlopt{=\ }\hlstd{}\hlnum{100}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 104\ }\hlstd{\\
+\hllin{\ \ 105\ }}\hlstd{\ \ }\hlstd{}\hlkwa{while\ }\hlstd{}\hlopt{(\ !}\hlstd{conv\ }\hlopt{)\ \{\ }\\
+\hllin{\ \ 106\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{propagate\textunderscore and\textunderscore collide}\hlstd{}\hlopt{();\ }\\
+\hllin{\ \ 107\ }\hlstd{}\hlstd{\ \ \ }\hlstd{\\
+\hllin{\ \ 108\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ Convergence\ test.}\\
+\hllin{\ \ 109\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{present\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 110\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{Ly}\hlopt{;\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ 111\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{compute\textunderscore macros}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{)/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.,}\hlstd{iY}\hlopt{,}\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{));}\\
+\hllin{\ \ 112\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{present\ }\hlopt{+=\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{u}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{)/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.,}\hlstd{iY}\hlopt{,}\hlstd{L}\hlopt{.}\hlstd{}\hlkwd{size}\hlstd{}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{),}\hlstd{}\hlnum{0}\hlstd{}\hlopt{));}\\
+\hllin{\ \ 113\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 114\ }\hlstd{\\
+\hllin{\ \ 115\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(\ }\hlstd{time\ }\hlopt{\%\ }\hlstd{save\textunderscore step\ }\hlopt{==\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{)\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 116\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwd{Save}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{,}\hlstd{Kn}\hlopt{,}\hlstd{Ma}\hlopt{);\ }\\
+\hllin{\ \ 117\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"espilon\ =\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{present\ }\hlopt{{-}\ }\hlstd{last}\hlopt{)\ $<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 118\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{time}\hlopt{++;}\\
+\hllin{\ \ 119\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ 120\ }}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{present\ }\hlopt{{-}\ }\hlstd{last}\hlopt{)\ $<$\ }\hlstd{epsilon\ }\hlopt{\textbar \textbar \ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{abs}\hlstd{}\hlopt{(}\hlstd{present\ }\hlopt{{-}\ }\hlstd{last}\hlopt{)\ $>$\ }\hlstd{}\hlnum{10}\hlstd{}\hlopt{)\ \{}\\
+\hllin{\ \ 121\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwd{Save}\hlstd{}\hlopt{(}\hlstd{L}\hlopt{,}\hlstd{Kn}\hlopt{,}\hlstd{Ma}\hlopt{);}\\
+\hllin{\ \ 122\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{conv\ }\hlopt{=\ }\hlstd{}\hlkwa{true}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 123\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ if\ (conv)}\\
+\hllin{\ \ 124\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{last\ }\hlopt{=\ }\hlstd{present}\hlopt{;}\\
+\hllin{\ \ 125\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//$\sim$\ Convergence\ test.}\\
+\hllin{\ \ 126\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ 127\ }}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ while\ (\ !conv\ )}\\
+\hllin{\ \ 128\ }\hlstd{\\
+\hllin{\ \ 129\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ The\ End.}\\
+\hllin{\ \ 130\ }\hlstd{}\hlstd{\ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"}\hlesc{$\backslash$n}\hlstr{The\ Simulation\ is\ done.}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 131\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{return\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 132\ }\hlstd{}\hlopt{\}}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

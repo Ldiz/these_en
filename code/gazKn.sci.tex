@@ -1,0 +1,106 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{//\ Fichier}\hlstd{\ \ }\hlslc{:\ Gaz\textunderscore Kn.sci}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{//\ Language\ :\ Scilab.}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\hlslc{//}\\
+\hllin{\ \ \ \ 5\ }\hlstd{}\hlslc{//\ Résolution\ de\ l'equation\ Boltzmann\ 1D\ sans\ collision.}\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\hlkwa{clear}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ \ 8\ }\hlstd{}\\
+\hllin{\ \ \ \ 9\ }\hlslc{//{*}{*}{*}\ Function\ feq()}\\
+\hllin{\ \ \ 10\ }\hlstd{}\hlslc{//{*}{*}{*}\ Fonction\ de\ distribution\ d'équilibre.}\\
+\hllin{\ \ \ 11\ }\hlstd{}\hlslc{//\ Liste\ des\ arguments\ :}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlslc{//\ Mi\ :\ Moments\ de\ f.}\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M0\ :\ Densité.}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M1\ :\ Impulsion.}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M2\ :\ Energie\ totale.}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlslc{//\ ci\ :\ Noeuds\ des\ l'espace\ des\ vitesses.}\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlslc{//\ wi\ :\ Poids\ de\ la\ quadrature.}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlkwa{function\ }\hlstd{}\hlopt{{[}}\hlstd{fi}\hlopt{{]}\ =\ }\hlstd{feq}\hlopt{(}\hlstd{M0}\hlopt{,}\hlstd{M1}\hlopt{,}\hlstd{M2}\hlopt{,}\hlstd{cw}\hlopt{)}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ }\hlstd{rho\ }\hlopt{=\ }\hlstd{M0}\hlopt{;\ }\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ }\hlstd{u\ }\hlopt{=\ }\hlstd{M1}\hlopt{./}\hlstd{rho}\hlopt{;}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ }\hlstd{theta\ }\hlopt{=\ (}\hlstd{M2\ }\hlopt{{-}\ (}\hlstd{u}\hlopt{.\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)./}\hlstd{rho}\hlopt{)./}\hlstd{rho}\hlopt{;}\\
+\hllin{\ \ \ 22\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 23\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ feq\ pour\ N=2}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlstd{\ \ }\hlstd{deff}\hlopt{(\ }\hlstd{}\hlstr{'{[}y{]}\ =\ maxwellienne(c)'}\hlstd{}\hlopt{,\ ...}\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlstr{'{[}y{]}\ =\ rho.{*}(1.+\ c{*}u\ +\ (c{*}u)\textasciicircum 2/2.\ +\ (theta{-}1){*}(c\textasciicircum 2{-}1)/2.\ {-}u\textasciicircum 2/2.)'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 26\ }\hlstd{\\
+\hllin{\ \ \ 27\ }}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{length}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:)),}\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{fi}\hlopt{(:,}\hlstd{i}\hlopt{)\ =\ }\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{).{*}}\hlstd{maxwellienne}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlkwa{endfunction}\\
+\hllin{\ \ \ 31\ }\hlstd{}\\
+\hllin{\ \ \ 32\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 33\ }\hlstd{}\hlslc{//\ Initialisation}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{}\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 35\ }\hlstd{}\\
+\hllin{\ \ \ 36\ }\hlslc{//\ Définition\ des\ paramètres\ de\ la\ simulation\ }\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlslc{//\ Mi0}\hlstd{\ \ }\hlslc{:\ Moments\ initiaux}\\
+\hllin{\ \ \ 38\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M00\ :\ Densité.}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M10\ :\ Impulsion.}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M20\ :\ Energie\ totale.}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlslc{//\ tau\ :\ Temps\ de\ relaxation\ vers\ l'équilibre.}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlslc{//\ Nx}\hlstd{\ \ }\hlslc{:\ Nombre\ de\ noeuds\ en\ configurations.}\\
+\hllin{\ \ \ 43\ }\hlstd{}\hlslc{//\ L}\hlstd{\ \ \ }\hlslc{:\ Longueur\ de\ l'espace\ des\ configuration.}\\
+\hllin{\ \ \ 44\ }\hlstd{}\hlslc{//\ x\ :\ Variable\ de\ configurations\ (position).}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlslc{//\ Nv}\hlstd{\ \ }\hlslc{:\ Nombre\ de\ noeuds\ en\ vitesses.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlslc{//\ k}\hlstd{\ \ \ }\hlslc{:\ Variable\ de\ Fourier.}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlslc{//\ k0}\hlstd{\ \ }\hlslc{:\ Vecteur\ d'onde\ du\ mode\ fondamantal.}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlslc{//\ dt}\hlstd{\ \ }\hlslc{:\ Pas\ de\ temps.}\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlslc{//\ Tf}\hlstd{\ \ }\hlslc{:\ Temps\ discret\ final.}\\
+\hllin{\ \ \ 50\ }\hlstd{\\
+\hllin{\ \ \ 51\ }Nv\ }\hlopt{=\ }\hlstd{}\hlnum{9}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlslc{//{*}{*}{*}\ Quadrature\ de\ G{-}H.}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlkwa{exec}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"GaussHermite.sci"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 54\ }\hlstd{}\hlslc{//\ Quadrature\ "pure"}\\
+\hllin{\ \ \ 55\ }\hlstd{cw\ }\hlopt{=\ {[}}\hlstd{racines}\hlopt{(}\hlstd{hermite}\hlopt{(}\hlstd{Nv}\hlopt{))}\hlstd{}\hlstr{'\ ;\ poids(hermite(Nv))'}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ \ 56\ }\hlstd{}\\
+\hllin{\ \ \ 57\ }\hlslc{//\ Quadrature\ composite}\\
+\hllin{\ \ \ 58\ }\hlstd{}\hlslc{//\ cw\ =\ {[}{[}racines(hermite(Nv{-}1));\ racines(hermite(Nv)){]}'\ ;\ ...}\\
+\hllin{\ \ \ 59\ }\hlstd{}\hlslc{//\ {[}poids(hermite(Nv{-}1))./2;poids(hermite(Nv))./2{]}'{]};}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlslc{//\ Nv=2{*}Nv{-}1;}\\
+\hllin{\ \ \ 61\ }\hlstd{\\
+\hllin{\ \ \ 62\ }L}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{}\hlnum{50}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 63\ }\hlstd{Nx\ }\hlopt{=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{\textasciicircum }\hlstd{}\hlnum{8}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 64\ }\hlstd{x}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{L}\hlopt{{*}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nx}\hlopt{{]}}\hlstd{}\hlstr{'/Nx;\ }\\
+\hllin{\ \ \ 65\ }\hlstr{dx\ =\ L/Nx;\ }\\
+\hllin{\ \ \ 66\ }\hlstr{k0\ =\ 2{*}\%pi/L;}\\
+\hllin{\ \ \ 67\ }\hlstr{k}\hlstd{\ \ }\hlstr{=\ k0{*}{[}{-}{[}0:Nx/2{]},{[}Nx/2{-}1:{-}1:1{]}{]}'}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 68\ }\hlstd{Tf\ }\hlopt{=\ }\hlstd{Nx}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 69\ }\hlstd{dt\ }\hlopt{=\ (}\hlstd{L}\hlopt{/}\hlstd{Nx}\hlopt{)/(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{length}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:))));\ }\hlstd{}\hlslc{//\ Condition\ CFL\ (dx/dt\ =\ c\textunderscore \{max\})}\\
+\hllin{\ \ \ 70\ }\hlstd{}\\
+\hllin{\ \ \ 71\ }\hlslc{//\ {*}{*}\ Definition\ des\ moments\ initiaux\ {*}{*}\ //}\\
+\hllin{\ \ \ 72\ }\hlstd{}\\
+\hllin{\ \ \ 73\ }\hlslc{//===\ Densité\ initiale\ (M0\ =\ rho).}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlslc{//\ Densité\ de\ référence\ :}\\
+\hllin{\ \ \ 75\ }\hlstd{rho0}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;\ }\\
+\hllin{\ \ \ 76\ }\hlstd{}\hlslc{//\ Perturbation\ gaussienne\ d'amplitude\ alpha\ de\ la\ densité\ initiale\ :}\\
+\hllin{\ \ \ 77\ }\hlstd{alpha\ }\hlopt{=\ }\hlstd{}\hlnum{.01}\hlstd{}\hlopt{;\ }\hlstd{M0\ }\hlopt{=\ }\hlstd{rho0\ }\hlopt{{*}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.\ +\ }\hlstd{alpha}\hlopt{.{*}}\hlstd{exp}\hlopt{({-}((}\hlstd{x}\hlopt{{-}}\hlstd{L}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{).\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)/(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{)));\ }\\
+\hllin{\ \ \ 78\ }\hlstd{}\\
+\hllin{\ \ \ 79\ }\hlslc{//===\ Impulsion\ initiale\ (M1\ =\ rho{*}u0).}\\
+\hllin{\ \ \ 80\ }\hlstd{u0\ }\hlopt{=\ }\hlstd{}\hlnum{.0}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//\ Vitesse\ initiale}\\
+\hllin{\ \ \ 81\ }\hlstd{M1\ }\hlopt{=\ }\hlstd{M0}\hlopt{.{*}}\hlstd{u0}\hlopt{;}\\
+\hllin{\ \ \ 82\ }\hlstd{}\\
+\hllin{\ \ \ 83\ }\hlslc{//===\ Energie\ totale\ initiale\ (M2\ =\ D{*}rho{*}theta\ +\ rho{*}u\textasciicircum 2)}\\
+\hllin{\ \ \ 84\ }\hlstd{theta0\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;\ }\hlstd{}\hlslc{//\ "Température"\ de\ référence\ (imposée\ à\ 1\ du\ fait\ de\ la\ quadrature)}\\
+\hllin{\ \ \ 85\ }\hlstd{M2\ }\hlopt{=\ }\hlstd{M0}\hlopt{{*}}\hlstd{theta0\ }\hlopt{+\ (}\hlstd{M1}\hlopt{.\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)./}\hlstd{M0}\hlopt{;}\\
+\hllin{\ \ \ 86\ }\hlstd{}\\
+\hllin{\ \ \ 87\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlslc{//\ Simulation}\\
+\hllin{\ \ \ 89\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 90\ }\hlstd{}\\
+\hllin{\ \ \ 91\ }\hlslc{//\ Initialisation\ de\ la\ fonction\ de\ distribution.}\\
+\hllin{\ \ \ 92\ }\hlstd{f\ }\hlopt{=\ }\hlstd{feq}\hlopt{(}\hlstd{M0}\hlopt{,}\hlstd{M1}\hlopt{,}\hlstd{M2}\hlopt{,}\hlstd{cw}\hlopt{);}\\
+\hllin{\ \ \ 93\ }\hlstd{}\\
+\hllin{\ \ \ 94\ }\hlslc{//\ Boucle\ principale.}\\
+\hllin{\ \ \ 95\ }\hlstd{}\hlkwa{for\ }\hlstd{t\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Tf}\hlopt{,}\\
+\hllin{\ \ \ 96\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Transport\ //}\\
+\hllin{\ \ \ 97\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nv}\hlopt{,\ }\\
+\hllin{\ \ \ 98\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{fk}\hlopt{(:,}\hlstd{i}\hlopt{)\ =\ }\hlstd{fft}\hlopt{(}\hlstd{f}\hlopt{(:,}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ \ 99\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{f}\hlopt{(:,}\hlstd{i}\hlopt{)}\hlstd{\ \ }\hlopt{=\ }\hlstd{}\hlkwb{real}\hlstd{}\hlopt{(}\hlstd{ifft}\hlopt{(}\hlstd{fk}\hlopt{(:,}\hlstd{i}\hlopt{).{*}}\hlstd{exp}\hlopt{(}\hlstd{\%i}\hlopt{{*}}\hlstd{k}\hlopt{{*}}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{){*}}\hlstd{dt}\hlopt{)));}\\
+\hllin{\ \ 100\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 101\ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//\ Fin\ de\ la\ boucle\ principale.}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

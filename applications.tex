@@ -1,0 +1,1019 @@
+\chapter{Validation and Applications of the Method}
+\label{chap:applications}
+
+In this chapter, we apply the method developed in the previous chapter to
+various problems\footnote{The computer codes used to solve these problems are
+  given in appendix~\ref{chap:Codes} of this thesis.}. Some of the problems
+addressed simply serve to validate the ability of the schemes, on the one hand,
+to capture rarefaction effects and, on the other hand, to represent heat
+conduction. These validations are carried out systematically, for schemes based
+on quadratures of different orders, both pure and composite. In fact, we will see
+that the idea of building composite schemes stems from the behaviors observed
+when applying the pure schemes (\textit{a posteriori}).
+
+We begin with the study of a one-dimensional, periodic gas\footnote{An
+  implementation of the method in one dimension is given in
+  appendix~\ref{sec:Mise-en-oeuvre-1D}. Streaming is not performed with a
+  flux-limiter scheme but with a spectral method.}. The study of this very
+simple system first allows us to consider the limiting case in which the gas
+molecules undergo no collisions. This problem lets us observe the behavior of
+the method in the free-particle limit. Second, still in one dimension, we turn
+to the validation of the thermal behavior; in particular, we verify that the
+thermal diffusivity of the simulated gas is indeed the one we intend.
+
+We then move on to two-dimensional problems, starting with the study of a gas
+placed between two infinite parallel plates. The integration domain is periodic
+in one spatial direction and bounded by kinetic boundaries in the other
+direction. This problem first allows us to verify that the temperature jump at
+the wall (which depends on the Knudsen number) is correctly captured by the
+method. In this case, the two walls are held at different temperatures. The same
+geometry then allows us to study Poiseuille flow driven by an external force. We
+proceed in the same way, with a systematic study of the results obtained with
+the different schemes. We look primarily at the values of the flow rate and of
+the slip velocity at the wall as functions of the Knudsen number. Once the
+best-performing scheme has been identified, we use it to compute velocity and
+temperature profiles of Poiseuille flow for different values of the Knudsen
+number.
+
+Finally, this chapter ends with the study of a flow through a long channel,
+driven by a density gradient. This example shows that the Knudsen number can
+vary to the point that the flow changes regime, not only for geometric reasons
+but also for thermodynamic ones (here, the density variations along the
+channel).
+
+\section{One-dimensional Knudsen gas}
+\label{sec:gaz-kn-1D}
+
+We first propose to study, in one dimension, the relaxation of a Gaussian
+density perturbation in a collisionless gas, also called a \emph{Knudsen
+  gas}\footnote{The results presented here can be reproduced with the Scilab
+  code ``\emph{Gaz\textunderscore Kn.sci}'' given in
+  appendix~\ref{sec:code-gKn}.}. This limiting situation is the one encountered
+inside the Knudsen layer, within which the gas molecules hardly collide at all.
+Recall that the Knudsen layer is present near the solid surfaces that bound the
+fluid. The gas inside this layer therefore comes partly from the bulk of the
+fluid and partly from the solid surface, the surface on which the distribution
+function is thermalized. The purpose of the exercise proposed here is to see to
+what extent different schemes, built on quadratures of different orders, are
+able to describe the part of the distribution function that propagates inside
+the Knudsen layer coming from the wall. We therefore assume that the
+distribution function is initially at equilibrium and that it propagates
+freely, \ie without collisions. In addition, we assume that the initial
+distribution function corresponds to a Gaussian density distribution. This
+initial condition has the advantage of giving the problem an analytical
+solution, to which we can compare the numerical results.
+
+We start from the collisionless Boltzmann equation:
+\begin{equation}
+  \label{equ:boltzmann-kn}
+  \drt f + v \,\partial_{x} f = 0,
+\end{equation}
+whose solution at time $t$ is the characteristic solution:
+\begin{equation}
+  \label{equ:soluTr}
+  f(x, v, t) = f(x - v\,t, v, 0).
+\end{equation}
+
+Consider then the Maxwell-Boltzmann GTE distribution:
+\begin{equation}
+  w_0(v) = \frac{\rho_0}{\sqrt{2 \pi\,c_0^2}}\,\exp{\left(-\frac{v^2}{2\,c_0^2}\right)},
+\end{equation}
+where $c_{0}$ is the thermal velocity and $\rho_{0}$ the reference density,
+which we take such that $\rho_0=1$ and $c_0=1$, hence:
+\begin{equation}
+  \label{equ:ETG}
+  w_0(v) = \frac{1}{\sqrt{2\pi}}\,\exp{\left(-\frac{v^2}{2}\right)}.
+\end{equation}
+Consider then, in configuration space, a Gaussian perturbation of amplitude
+$\alpha \ll 1$ and unit width:
+\begin{equation}
+  \label{equ:ETG_perturbe}
+  f(x,v,t=0) =  w_0(v) \left[1 + \alpha\,\exp{\left(-\frac{x^2}{2}\right)}\right].
+\end{equation}
+
+The distribution function~(\ref{equ:ETG_perturbe}) is used as the initial
+condition. Using solution~(\ref{equ:soluTr}), we then obtain for $f$ at time
+$t$:
+\begin{equation}
+  \label{equ:solution2}
+  f(x,v,t) =   w_0(v) \left[ 1 + \alpha\,\exp{\left(-\frac{(x-v\,t)^2}{2}\right)} \right].
+\end{equation}
+
+We are only interested here in the first three moments of $f$, namely the
+density $\rho(x,t)$, the momentum $\rho(x,t)\,u(x,t)$, and the total energy
+$\rho(x,t)\,\varepsilon(x,t)$, defined by the following integrals:
+\begin{eqnarray}
+  \rho(x,t)                   & = & \int f(x,v,t)    \,dv, \\
+  \rho(x,t)\,u(x,t)           & = & \int v\,f(x,v,t) \,dv, \\
+  \rho(x,t)\,\varepsilon(x,t) & = & \int \frac{1}{2} |v-u(x,t)|^2 \,f(x,v,t)\,dv\\
+  & = & \rho(x,t)\,u^{2}(x,t) + \rho(x,t)\,\theta(x,t).
+\end{eqnarray}
+Computing these integrals then gives the macroscopic fields of density
+$\rho(x,t)$, velocity $u(x,t)$, and temperature $\theta(x,t)$, which at the
+initial time are:
+\begin{eqnarray}
+  \rho(x,0)   & = & 1 + \alpha\,\exp{\left(-\frac{x^2}{2}\right)},\\
+  u(x,0)      & = & 0,\\
+  \theta(x,0) & = & 1,
+\end{eqnarray}
+and which are used to initialize the equilibrium distribution function
+$w_0(v)$ (Eq.~\ref{equ:ETG}).
+
+Finally, for $t > 0$, these fields obey the following evolution equations:
+\begin{eqnarray}
+  \label{eq:kg-rho}
+  \rho(x,t)                   & = & 1 +
+  \alpha\,\frac{1}{\sqrt{1+t^2}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}, \\
+  \label{eq:kg-u}
+  u(x,t)           & = &\frac{1}{\rho(x,t)}
+  \alpha\,\frac{x\,t}{\sqrt{(1+t^2)^3}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}, \\
+  \label{eq:kg-theta}\nonumber
+  \theta(x,t) & = & \frac{1}{\rho(x,t)} +
+  \frac{\alpha}{\rho(x,t)}\frac{1+t^2+(x\,t)^2}{\sqrt{(1+t^2)^5}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}\\
+  & &  - u^{2}(x,t).
+\end{eqnarray}
+
+
+\begin{figure}[h]
+    \subfigure[Density at time $t=1.5$.]{\input{images/applications/kg-rho4.pdf_t}}\quad
+    \subfigure[Density at time $t=2.3$.]{\input{images/applications/kg-rho3.pdf_t}}
+
+    \subfigure[Mean velocity at time $t=1.5$.]{\input{images/applications/kg-u4.pdf_t}}\quad
+     \subfigure[Mean velocity at time $t=2.3$.]{\input{images/applications/kg-u3.pdf_t}}
+
+    \subfigure[Temperature at time $t=1.5$.]{\input{images/applications/kg-T4.pdf_t}}\quad
+    \subfigure[Temperature at time $t=2.3$.]{\input{images/applications/kg-T3.pdf_t}}
+
+    \caption{Simulation of the relaxation of a Gaussian density perturbation in
+      the Knudsen gas. The results show that increasing the number of discrete
+      velocities improves the numerical solution.}
+  \label{fig:kg1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/gk-drho1.pdf_t}
+  \caption{Density $\rho(L/2,t)$ as a function of discrete time at $x=L/2$, the
+    position where the density is maximal.}
+  \label{fig:gkrho01}
+\end{figure}
+
+Figures~\ref{fig:kg1} and~\ref{fig:kg2} show simulation results for this problem
+obtained with the program given in appendix~\ref{sec:code-gKn}. The length of
+the domain is $L=50$ and the number of nodes is $N=2^{8}$.
+Figure~\ref{fig:kg1} compares the results obtained for three ``pure''
+quadratures, $\ch_{3}$, $\ch_{6}$, and $\ch_{9}$, with the analytical
+solutions~(\ref{eq:kg-rho})-(\ref{eq:kg-theta}). The density, mean velocity, and
+temperature fields are shown at two different times. One readily sees that the
+evolution is simulated correctly over longer times as the order of the
+quadrature increases, \ie as the number of discrete velocities grows. Moreover,
+the errors appear as oscillations around the theoretical solutions. These
+oscillations are explained by the ``separation'' of the different beams, each
+carrying part of the density at its own velocity. Since there are no
+collisions, each beam simply transports the initial discrete equilibrium
+function (\cf Eq.~(\ref{eq:feq-i-N2}), section~\ref{sec:fonction-quilibre-discrete}):
+\begin{equation}
+  \feq_{i}(x,t=0) = \omega_{i}\,\rho(x,t=0),
+\end{equation}
+at the discrete velocity $v_{i}$.
+
+This explains why, at sufficiently long times, as many Gaussians as there are
+beams appear in the density field, the amplitude of the Gaussian transported at
+velocity $v_{i}$ being $(1+\alpha)\,\omega_{i}$. In particular, for odd-order
+quadratures, which have a zero-velocity beam (whose weight $\omega_{i}$ is the
+largest), one Gaussian stays fixed, as can be seen in the solutions for
+$\ch_{3}$ and $\ch_{9}$. In contrast, the solution obtained with $\ch_{6}$ has a
+dip at that position, which is clearly visible in graph (b)
+(Fig.~\ref{fig:kg1}). This observation leads us to plot the time evolution of
+the density at the point $x=L/2$, where the maximum of the initial Gaussian is
+located. Figure~\ref{fig:gkrho01} gives the time evolution of the density
+$\rho(L/2,t)$ obtained for the quadratures $\ch_{n=3\ldots 8}$, together with the
+analytical solution. Two things are noteworthy. The first is that increasing the
+order of the quadrature makes it possible to represent the evolution of the
+density over longer and longer times, although the time at which the curves
+``break away'' from the theoretical curve increases only very slowly with the
+order of the quadrature. The second noteworthy point is the way in which schemes
+of successive orders converge to the analytical solution. There is indeed an
+\emph{alternating convergence} of the schemes toward the theoretical solution,
+with a systematic overestimation by odd-order schemes and an underestimation by
+even-order schemes. We will see below, in the study of Poiseuille flow, that
+the curves of flow rate versus Knudsen number exhibit a convergence of the same
+kind. To close this point, note finally that the evolution of the temperature
+field shows the same behavior as that of the density.
+
+%% For Poiseuille flow, the explanation of this behavior is not as obvious as
+%% for the problem treated here; we will come back to it.
+
+The alternating convergence observed here gave us the idea of trying to
+compensate the underestimation of the density and temperature at the point
+$x=L/2$ by the even schemes with the overestimation by the odd schemes, by
+combining two schemes of successive orders, and hence of different parities.
+These schemes underlie the composite quadratures presented in
+section~\ref{sec:quadratures-composites}. Let us see what they give on the
+previous problem. Figure~\ref{fig:gkrho02} shows the evolution of the density at
+the maximum of the perturbation, obtained with the scheme based on the composite
+quadrature $\ch_{4|5}$. This composite quadrature, shown in
+figure~\ref{fig:quad-compos}(c), has 9 discrete velocities, and we compare the
+results obtained with it to those obtained with the pure quadratures $\ch_{7}$
+and $\ch_{8}$. Since these three schemes have comparable numbers of discrete
+velocities, the numerical effort required to obtain the solutions is also
+comparable. We then see that the result obtained with $\ch_{4|5}$ follows the
+theoretical solution much longer than those obtained with $\ch_{7}$ and
+$\ch_{8}$. The result for $\ch_{4|5}$ is nevertheless not perfect, because errors
+appear earlier, at the times when the pure schemes $\ch_{4}$ and $\ch_{5}$ that
+make up $\ch_{4|5}$ ``break away'' from the theoretical curve (\cf
+Fig.~\ref{fig:gkrho01}).
+
+Let us look at the density, velocity, and temperature fields obtained with the
+schemes based on $\ch_{4|5}$ and $\ch_{9}$, each made of 9 beams. The results are
+shown in figure~\ref{fig:kg2} at times $t=2.3$ (left column; for a more complete
+comparison, figure~\ref{fig:kg1} gives the solutions obtained at the same time
+with the pure schemes) and $t=4$ (right column). Analysis of these curves shows
+that, for moderately long times ($t=2.3$, Fig.~\ref{fig:kg2}, left column), the
+schemes based on $\ch_{4|5}$ and $\ch_{9}$ are of similar quality. Observing the
+solutions at the long time $t=4$ (Fig.~\ref{fig:kg2}, right column), however,
+allows us to tell them apart. Indeed, the oscillations of the solutions around
+the theoretical solutions~(\ref{eq:kg-rho})-(\ref{eq:kg-theta}) have smaller
+amplitudes for $\ch_{4|5}$ than for $\ch_{9}$.
+
+\begin{figure}[h]
+    \subfigure[Density at time $t=2.3$.]{\input{images/applications/kg-rho.pdf_t}}\quad
+    \subfigure[Density at time $t=4$.]{\input{images/applications/kg-rho2.pdf_t}}
+
+    \subfigure[Mean velocity at time $t=2.3$.]{\input{images/applications/kg-u.pdf_t}}\quad
+    \subfigure[Mean velocity at time $t=4$.]{\input{images/applications/kg-u2.pdf_t}}
+
+    \subfigure[Temperature at time $t=2.3$.]{\input{images/applications/kg-T.pdf_t}}\quad
+    \subfigure[Temperature at time $t=4$.]{\input{images/applications/kg-T2.pdf_t}}
+    \caption{Comparison of the composite scheme $\ch_{4|5}$ with the scheme based
+      on $\ch_{9}$. Both schemes have 9 discrete velocities.}
+  \label{fig:kg2}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/gk-drho2.pdf_t}
+  \caption{Density $\rho(L/2,t)$ as a function of discrete time at $x=L/2$, the
+    position where the density is maximal. Comparison of the composite quadrature
+    $\ch_{4|5}$ with two ``pure'' quadratures of equivalent orders.}
+  \label{fig:gkrho02}
+\end{figure}
+
+\clearpage
+\section{Validation of thermal behavior}
+\label{sec:validation-thermique}
+
+We now turn to thermal processes, beginning by verifying that the thermal
+diffusivity $\alpha$ of the simulated gas, in the hydrodynamic limit (\ie for
+$\tau \ll 1$), is indeed related to the relaxation time to equilibrium $\tau$ by
+the relation $\alpha = \theta\tau$. Finally, we verify that the temperature
+jump at the wall, as a function of the Knudsen number, follows the relation
+discussed in section~\ref{sec:saut-temperature}.
+
+\subsection{Thermal conductivity}
+\label{sec:conductivit{\'e}-thermique}
+
+Recall that, in the collisionless limit (\ie for $\tau \rightarrow \infty$), we
+found (\cf section~\ref{sec:gaz-kn-1D}) that the evolution of the temperature
+field could be represented correctly by the lattice Boltzmann schemes proposed
+in this thesis. In particular, we observed that the evolution of the macroscopic
+fields could be represented over longer times as the order of the quadrature
+increased.
+
+In this section, we verify that, in the hydrodynamic limit, \ie for
+$\tau \ll 1$, these schemes indeed represent a gas whose thermal diffusivity is
+such that $\alpha = \theta\tau$. To verify this property, we consider a
+one-dimensional problem\footnote{The results presented here can be reproduced
+  with the Scilab code ``\emph{boltzmannBGK.sci}'' given in
+  appendix~\ref{sec:code-B-BGK}.} similar to the one treated in
+section~\ref{sec:gaz-kn-1D} for the collisionless gas.
+
+
+The proposed validation method is to solve simultaneously the diffusion of a
+nonuniform temperature field, with the method developed here and by solving the
+heat equation:
+\begin{equation}
+  \label{eq:chaleur}
+  \partial_{t} \theta = \Delta \left(\alpha\, \theta\right),
+\end{equation}
+while keeping the pressure uniform, so as to avoid any transport of internal
+energy by advection. Then, if the thermal diffusivity is indeed such that
+$\alpha = \theta\tau$, the solutions obtained by the two methods must be the
+same.
+
+Equation~(\ref{eq:chaleur}) is solved with the finite-difference scheme:
+\begin{equation}
+  \label{eq:chaleur-disc}
+  \theta(x,t+\delta t) = \theta(x,t) + \alpha(x,t)\frac{\delta t}{\delta x^{2}}
+  \left[\theta(x+\delta x,t) - 2\,\theta(x,t) +\theta(x-\delta x,t)\right],
+\end{equation}
+where the thermal diffusion coefficient $\alpha(x,t)$ is local. It depends on
+$\rho(x,t)$ and $\theta(x,t)$ through the relation:
+\begin{equation}
+  \alpha(x,t) =
+  \theta(x,t)\frac{\rho_{0}}{\rho(x,t)}\left(\frac{\theta_{0}}{\theta(x,t)}\right)^{1/2}\tau_{0},
+\end{equation}
+where $\tau_{0}$ is the relaxation time defined at the reference density
+$\rho_{0}$ and temperature $\theta_{0}$.
+
+As the initial temperature field, we impose a Gaussian perturbation of
+amplitude $\eta$ and full width at half maximum equal to 2 around the reference
+temperature $\theta_{0}$:
+\begin{equation}
+  \theta(x,t=0) = \theta_{0}\left(1 + \eta
+    \exp{\left(-\frac{(x-L/2)^2}{4}\right)}\right),
+\end{equation}
+where $L = 30$ is the length of the integration domain.
+
+So that the initial pressure $p_{0}(x)\equiv p_{0}$ is uniform and such that
+$p_{0} = \rho_{0}\,\theta_{0} = 1$, the initial density field is taken as:
+\begin{equation}
+\rho(x,0) = (\theta(x,0))^{-1}.
+\end{equation}
+
+Simulating this problem with various pure (Fig.~\ref{fig:Themp1D1}) and
+composite (Fig.~\ref{fig:Themp1D2}) quadratures, and with an equilibrium
+distribution function expanded to order $N=2$, shows that the thermal
+diffusivity is indeed given by $\alpha = \theta\tau$. We verify that this holds
+only for the pure quadratures $\ch_{n}$ and the composite quadratures
+$\ch_{n|n+1}$ with $n>3$, and for an equilibrium distribution function
+$\feq_{i}$:
+\begin{equation}
+  \label{eq:dev-feqi-app}
+  \feq_{i}(x,t) =  \omega_{i} \sum_{n = 0}^{N} \frac{1}{n!}\, a_{n}^{eq}(x,t)\, \ch_n^{[\theta_{0}]}(v_{i}),
+\end{equation}
+expanded to order $N\ge 2$ (\cf section~\ref{sec:fonction-quilibre-discrete}).
+
+Indeed, it has also been shown analytically that the first of our schemes to
+support thermal effects is $\ch_{4}$~\cite{Kim200816702}. It is also known that
+the LBM $D_{2}Q_{9}$ and $D_{3}Q_{27}$, which are equivalent to the schemes built
+on $\ch_{3}$ in 2 and 3 dimensions, do not support thermal
+effects~\cite{Ansumali2007}. Moreover, we observe here that this remains true
+even if the equilibrium distribution function is expanded up to order 2 (and
+thus reintroduces the temperature $\theta$). This result shows that these
+schemes with three beams per direction cannot account for the heat flux. We
+might have hoped that the scheme resulting from the combination of $\ch_{3}$ and
+$\ch_{4}$, with 7 beams per direction, would not inherit the defect of
+$\ch_{3}$; however, this is not the case. As figure~\ref{fig:Themp1D2} shows,
+the scheme based on $\ch_{3|4}$ does not have the expected thermal diffusivity.
+In conclusion, the first composite scheme that supports thermal effects is
+based on $\ch_{4|5}$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Temp1D1.pdf_t}
+  \caption{Temperature fields obtained with the pure quadratures
+    $\ch_{n},\text{ for } n=3\ldots 8$, at time $t = 24.90$. The simulation
+    parameters are: $\delta t = 0.1$, $\delta x = 0.5$, and $\tau_{0} =
+    0.1\,\delta t = 0.01$.}
+  \label{fig:Themp1D1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Temp1D2.pdf_t}
+  \caption{Temperature fields obtained with the composite quadratures
+    $\ch_{n|n+1},\text{ for } n=3\ldots 5$, at time $t = 24.90$. The simulation
+    parameters are: $\delta t = 0.1$, $\delta x = 0.5$, and
+    $\tau_{0} = 0.1\,\delta t = 0.01$.}
+  \label{fig:Themp1D2}
+\end{figure}
+
+%\clearpage
+\subsection{Temperature jump at the wall}
+\label{sec:validation-saut-de-temp{\'e}rature}
+
+The goal here is to verify the ability of the different schemes to account for
+the temperature jump at the wall, discussed in
+section~\ref{sec:saut-temperature}. To do so, we propose to study the
+temperature field of a gas contained between two infinite parallel plates,
+placed at $y=0$ and $y=L$, whose respective normalized temperatures
+$\hat \theta = \theta/\theta_{0}$ are $\theta(0)/\theta_{0} = (1+0.05)$ and
+$\theta(L)/\theta_{0} = (1-0.05)$.
+
+This problem is two-dimensional, and the temperature jump reads:
+\begin{equation}
+  \label{eq:Tjump}
+  \hat \theta_{jump} = \hat \theta(\hat y_{W}) - \hat \theta_{W} =
+  \frac{4}{3}K_{n}\left.\frac{\partial \hat \theta}{\partial \hat
+      y}\right|_{\hat y_{W}},
+\end{equation}
+where, recall, $\hat \theta_{W}$ is the temperature of the solid wall and
+$\hat \theta(\hat y_{W})$ the temperature of the gas immediately adjacent to it.
+
+To verify that the different schemes do follow this relation, we compare the
+values of the temperature jump $\hat \theta_{jump}$ obtained for different
+Knudsen numbers, measuring it by $(\hat \theta(\hat y_{W}) - \hat \theta_{W})$
+on the one hand and by $\frac{4}{3}K_{n}\left.\frac{\partial \hat
+    \theta}{\partial \hat y}\right|_{\hat y_{W}}$ on the other, and we do so
+with different schemes. Figure~\ref{fig:ProfT} shows the temperature profiles
+obtained for Knudsen numbers $0.005\le K_{n} \le 5.12$ with the scheme built on
+$\ch_{4|5}$. A temperature jump is indeed observed at the wall, whose amplitude
+increases with the Knudsen number.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/profilesTj.pdf_t}
+  \caption{Temperature fields between two walls held at temperatures
+    $\theta_{0} \pm 0.05$ for different values of the Knudsen number. These
+    results were obtained with the composite scheme $\ch_{4|5}$. Note that the
+    temperature jump increases with the Knudsen number.}
+  \label{fig:ProfT}
+\end{figure}
+
+For the schemes based on $\ch_{3,4,5}$, $\ch_{4|5}$, and $\ch_{5|6}$, the
+temperature jump, \ie the difference between the temperature of the wall placed
+at $y=0$ and that of the fluid at $y=1$, is plotted as a function of $K_{n}$ in
+figure~\ref{fig:Tj}. These results show that the different schemes give very
+similar results. Surprisingly, the scheme based on $\ch_{3}$, although it does
+not support heat diffusion, captures the temperature jump as well as the
+higher-order schemes. This behavior is probably due to a difference in
+properties between fluid nodes and boundary nodes, a remark corroborated by the
+fact that the temperature profiles obtained with $\ch_{3}$ are not correct.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Tj.pdf_t}
+  \caption{Temperature jump at the wall $\hat \theta_{jump}$ obtained by
+    measuring $\hat \theta(y_{W}) - \hat \theta_{W}$.}
+  \label{fig:Tj}
+\end{figure}
+
+Figure~\ref{fig:TjDeriv} gives the temperature jumps obtained by measuring the
+slope of the temperature profile $\left.\frac{\partial \hat
+    \theta}{\partial \hat y}\right|_{\hat y_{W}}$. The resulting curves are
+compared with one of the curves obtained with the first measurement method.
+Although the measurements of $\hat \theta_{jump}$ from the slope are more
+scattered than those shown in figure~\ref{fig:Tj}, they agree well with the
+previous measurements, which allows us to conclude that the schemes presented
+here satisfy a property of nonequilibrium gases related to their temperature
+through relation~(\ref{eq:Tjump}).
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Tjderivee.pdf_t}
+  \caption{Temperature jump at the wall $\hat \theta_{jump}$ obtained by
+    measuring the slope $\left.\frac{\partial \hat \theta}{\partial \hat
+        y}\right|_{\hat y_{W}}$. Comparison with the curves obtained by
+    measuring $\hat \theta(y_{W}) - \hat \theta_{W}$ for the scheme based on
+    $\ch_{5|6}$ shows that relation~(\ref{eq:Tjump}) is indeed satisfied by all
+    the schemes.}
+  \label{fig:TjDeriv}
+\end{figure}
+
+
+
+\clearpage
+\section{Plane Poiseuille flow -- The Knudsen paradox}
+\label{sec:paradoxe-de-knudsen}
+
+This section deals with the study of plane Poiseuille flow driven by an external
+force. We use the results stated in
+section~\ref{sec:ecoulement-poiseuille-avec-glissement} of
+chapter~\ref{chap:ecoulements-glissants} first to determine which quadrature
+has the best properties for solving this flow over a wide range of Knudsen
+numbers (typically $0.001 < K_{n} <10$), corresponding to the hydrodynamic
+through transition regimes.
+
+We begin by studying the flow rates and slip velocities as functions of the
+Knudsen number, obtained with different pure and composite quadratures.
+Comparison with semi-analytical solutions and experimental values allows us to
+rank the schemes by quality. Finally, measuring the computation times of the
+different schemes allows us to determine which quadrature performs best.
+
+
+\subsection{Flow-rate curves}
+\label{sec:courbes-debits}
+
+We saw in section~\ref{sec:vitesse-debitante} that the flow rate of a
+Poiseuille flow, normalized by $4\,U_{0}\,K_{n}$, is given as a function of the
+Knudsen number $K_{n}$ by the relation:
+\begin{equation}
+  \label{eq:Q0}
+  Q_{0} = \frac{Q}{4\,U_{0}\,K_{n}} = \frac{1}{6\,K_{n}} + 1 + 2\times 0.13\, K_{n},
+\end{equation}
+
+where $U_{0}$ is the maximum velocity in the flow in the \emph{hydrodynamic
+  regime}. Recall that this expression is obtained with slip to second order in
+$K_{n}$; its validity is therefore limited to relatively small values of
+$K_{n}$.
+
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Q.pdf_t}
+  \caption{Flow-rate curves as a function of the Knudsen number, obtained with
+    the schemes based on the pure quadratures $\ch_{n}$, for $n=3,\ldots,8$.}
+  \label{fig:Q}
+\end{figure}
+
+Let us first compare the results obtained with the schemes based on different
+pure quadratures. Figure~\ref{fig:Q} shows the flow-rate curves obtained with
+such schemes. For comparison, the theoretical curves $Q_{0}$
+(Eq.~(\ref{eq:Q0})) and $1/(6\,K_{n})$ (Navier-Stokes without slip) are shown,
+together with experimental values (Dong~\cite{Dong1956}).
+
+These results lead to the following observations:
+\begin{enumerate}
+\item In the hydrodynamic limit, for $K_{n} < 0.01$, all the schemes converge to
+  the flow rates given by the no-slip Navier-Stokes equations.
+\item The flow rates obtained with the schemes $\ch_{n}$, for $n>3$, agree very
+  well with the theoretical flow rates with slip ($Q_{0}$) for Knudsen numbers up
+  to $0.1$. The scheme based on $\ch_{3}$, however, reaches its limit of
+  validity at $K_{n} \lessapprox 0.1$.
+\item In general, increasing the order of the quadrature increases the value of
+  the Knudsen number beyond which the results stop agreeing with the reference
+  values. Schemes of successive orders therefore converge to the solution.
+\item The convergence of schemes of successive orders to the solution is slow.
+  It is moreover alternating, with an overestimation by odd-order schemes and an
+  underestimation by even-order schemes. In addition, the subfamily of
+  even-order schemes converges to the solution more slowly than that of the
+  odd-order schemes.
+\item Odd-order schemes exhibit a minimum, unlike even-order schemes. This
+  flow-rate minimum gives the odd schemes an advantage over the even ones, in the
+  sense that they represent, at least qualitatively, the Knudsen paradox.\\
+\end{enumerate}
+
+These observations lead us to conclude that, as they stand, these schemes can
+only with difficulty be used to solve the transition regime. Indeed, the
+numerical costs (discussed below, \cf\figref{fig:runtime}
+page~\pageref{fig:runtime}) of the schemes $\ch_{7}$ and $\ch_{8}$ are already
+very high, and they have still not converged to the solution for $K_{n}=1$.
+Nevertheless, the scheme based on $\ch_{4}$ makes it possible to solve flows for
+Knudsen numbers $K_{n} \lesssim 0.3$, corresponding to the beginning of the
+transition regime, and hence to the end of the slip regime.
+
+In the section on the Knudsen gas (section~\ref{sec:gaz-kn-1D}), we had already
+observed the alternating convergence of the results obtained with schemes of
+successive orders. It was then proposed to combine them in order to accelerate
+the convergence of the schemes.
+
+%% It might be tempting to consider $\ch_{4}$ as the best compromise; this
+%% scheme does give good results given its numerical cost. However, the flow-rate
+%% curve obtained for $\ch_{4}$ has no minimum, so it does not capture the
+%% Knudsen paradox.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Qcompo.pdf_t}
+  \caption{Flow-rate curves as a function of the Knudsen number, obtained with
+    the schemes based on the composite quadratures $\ch_{n|n+1}$, for
+    $n=3,\ldots,6$.}
+  \label{fig:Qcompo}
+\end{figure}
+
+Figure~\ref{fig:Qcompo} gives the flow-rate curves obtained with the composite
+schemes. One immediately sees that composing the quadratures considerably
+improves the solutions. The quality of these results must of course be weighed
+against their respective numerical costs. Figure~\ref{fig:runtime}, which gives
+the computation times of the different schemes, shows, for example, that
+$\ch_{4|5}$ is comparable to $\ch_{6}$ and that $\ch_{5|6}$ is comparable to
+$\ch_{7}$.
+
+We thus show that the composite schemes proposed in this thesis accelerate the
+convergence of the LBM construction procedure proposed by Shan and He, whose
+known drawback is slow convergence.
+
+We also note that increasing the order of the composite schemes $\ch_{n|n+1}$
+improves the solution only very slightly for $n>3$. The quadrature $\ch_{4|5}$ is
+optimal, in the sense that higher-order quadratures only increase the
+computation times.
+
+%\clearpage
+\subsection{Slip velocities}
+\label{sec:vitesse-glissement}
+
+In section~\ref{sec:profil-de-vitesse}, we obtained the following velocity
+profile for Poiseuille flow:
+\begin{equation}
+  \label{eq:sol-pois-glissement2}
+  u_{x}(y) = 4\,U_{0}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}}  \right) +
+ 4\,U_{0}\left(K_{n} + 2\times 0.13\,K_{n}^{2}\right),
+\end{equation}
+with slip to second order in $K_{n}$.
+
+This expression allows us to write the slip velocity at the wall,
+$U_{slip} \equiv u_{x}(0)$, normalized by $U_{0}$:
+\begin{equation}
+  \label{eq:glissement}
+  \frac{U_{slip}}{U_{0}} = 4\,K_{n} + 4\times 2\times 0.13\,K_{n}^{2}.
+\end{equation}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Vs.pdf_t}
+  \caption{Slip velocities as a function of the Knudsen number. Results
+    obtained with the schemes based on the pure quadratures $\ch_{n}$, for
+    $n=3,\ldots,8$.}
+  \label{fig:Vs}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Vscompo.pdf_t}
+  \caption{Slip velocities as a function of the Knudsen number. Results
+    obtained with the schemes based on the composite quadratures $\ch_{n|n+1}$,
+    for $n=3,\ldots,6$.}
+  \label{fig:Vscompo}
+\end{figure}
+%\clearpage
+
+The normalized slip velocities obtained with the pure and composite schemes are
+shown in figures~\ref{fig:Vs} and~\ref{fig:Vscompo}, respectively. These slip
+velocities were measured at the first fluid node next to one of the walls of
+the flow\footnote{The velocity fields for different values of the Knudsen
+  number are shown in figure~\ref{fig:Ux1}, page~\pageref{fig:Ux1}.}.
+
+The curves obtained with the pure schemes (Fig.~\ref{fig:Vs}) lead us to the same
+conclusions as for the flow rates. Indeed, the slip velocities given by all the
+schemes tend to the same values, given by equation~(\ref{eq:glissement}), for
+$K_{n}\lesssim 0.1$. For larger Knudsen numbers, we again observe an
+alternating convergence of schemes of successive orders, with a systematic
+overestimation of the slip velocity by the odd schemes and an underestimation
+by the even schemes.
+
+Here again, introducing composite schemes accelerates convergence to the
+solution (Eq.~\ref{eq:glissement}), as figure~\ref{fig:Vscompo} shows. Note also
+that the composite schemes $\ch_{n|n+1}$ have converged, over the range of
+Knudsen numbers of interest, for $n=4$.
+
+
+%\clearpage
+\subsection{Velocity and temperature profiles}
+
+From the systematic studies carried out in the previous sections of this
+chapter, we concluded that the composite scheme $\ch_{4|5}$ was the best
+compromise between computation time and quality of the results. We therefore now
+restrict ourselves to this scheme and look at the velocity and temperature
+profiles of Poiseuille flow obtained for different values of the Knudsen number.
+Since the Knudsen number alone is not enough to parameterize a simulation, the
+Mach number is set\footnote{This value of the Mach number, $M_{a} = 0.0001$,
+  corresponds to a velocity $U_{0}$ of the order of $3\,cm/s$ for air at STP.}
+to $M_{a} = 0.0001$.
+
+Figure~\ref{fig:Ux1} shows the velocity profiles normalized by the maximum
+velocity of the flow in the hydrodynamic regime ($4\,U_{0}$), for Knudsen
+numbers in the interval $0.005 < K_{n} < 0.64$. This plot shows that the
+velocity profile in the flow is the superposition of a parabolic profile and a
+flat profile. Note that, of the curves shown, those for which
+$K_{n}\le 0.16$ are simply parabolic profiles of amplitude $4\,U_{0}$
+(hydrodynamic solutions) shifted by the slip velocity. In contrast, the
+parabolic parts of the profiles for $K_{n} = 0.32$ and $K_{n} = 0.64$ have a
+larger amplitude than in the hydrodynamic regime (of the order of
+$1.2\times 4\,U_{0}$ and $1.5\times 4\,U_{0}$, respectively). This limit at
+$K_{n} \sim 0.1$, beyond which the velocity field is no longer just the linear
+superposition of the no-slip hydrodynamic profile and a flat profile,
+corresponds to the entry into the transition regime. Figure~\ref{fig:Ux2} plots,
+for Knudsen numbers in the interval $0.005 < K_{n} < 2.56$, the velocity
+profiles normalized by $4\,U_{0}$, both numerical (with $\ch_{4|5}$) and
+semi-analytical (Eq.~(\ref{eq:sol-pois-glissement2})). This plot clearly shows
+that the profiles are not simply the hydrodynamic profiles increased by the slip
+velocity.
+
+\begin{figure}[h] \centering \input{images/applications/profilsUx1.pdf_t}
+  \caption{Velocity profiles normalized by the maximum velocity of the flow in
+    the hydrodynamic regime ($4\,U_{0}$). Results obtained with the scheme based
+    on $\ch_{4|5}$, for different values of the Knudsen number and a Mach number
+    $M_{a}= 0.0001$.}
+  \label{fig:Ux1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/profilsUx2.pdf_t}
+  \caption{Velocity profiles normalized by the maximum velocity of the flow in
+    the hydrodynamic regime ($4\,U_{0}$). For comparison, the semi-analytical
+    profiles (Eq.~(\ref{eq:sol-pois-glissement2})) are shown as dotted lines.
+    Results obtained with the scheme based on $\ch_{4|5}$, for different values
+    of the Knudsen number and a Mach number $M_{a}= 0.0001$.}
+  \label{fig:Ux2}
+\end{figure}
+
+Figure~\ref{fig:theta0} shows the temperature profiles normalized by the
+reference temperature $\theta_{0}$, minus 1. Figure~\ref{fig:theta0}(d) gives
+these profiles for Knudsen numbers in the interval $0.005 < K_{n} < 5.12$, with a
+logarithmic scale on the vertical axis. Figures~\ref{fig:theta0}(a)-(c), for
+their part, give the profiles on linear scales for Knudsen numbers
+$K_{n}=0.005$, $K_{n}=0.16$, and $K_{n}=1.28$, corresponding to the
+hydrodynamic, slip, and transition regimes, respectively. The temperature
+profile shown in~\ref{fig:theta0}(b) can be compared with the one given by Zheng
+\andal~\cite{Zheng2002}. Zheng's article shows that, for a flow with a Knudsen
+number of $0.1$, the temperature profile must have a bimodal shape, a shape that
+is indeed recovered here. The curves~\ref{fig:theta0}(a)-(c) thus show that this
+bimodal shape of the temperature profile disappears at large Knudsen numbers,
+giving way to a parabolic profile.
+
+The last figure,~\ref{fig:theta0}(d), shows an increase in the temperature jump
+with the Knudsen number.
+
+\begin{figure}[h]
+  \subfigure[]{\input{images/applications/profilesTheta1.pdf_t}}\quad
+  \subfigure[]{\input{images/applications/profilesTheta2.pdf_t}}
+
+  \subfigure[]{\input{images/applications/profilesTheta3.pdf_t}}\quad
+  \subfigure[]{\input{images/applications/profilesTheta4.pdf_t}}
+  \caption{Temperature fields for different Knudsen numbers and a Mach number
+    $M_{a}= 0.0001$. Results obtained with the scheme based on $\ch_{4|5}$. In
+    figure (d), the vertical axis is on a logarithmic scale.}
+  \label{fig:theta0}
+\end{figure}
+
+%% \begin{figure}[h]
+%%   \subfigure[]{\input{images/applications/profilesQ1.pdf_t}}\quad
+%%   \subfigure[]{\input{images/applications/profilesQ4.pdf_t}}
+%%   \caption{.}
+%%   \label{fig:q}
+%% \end{figure}
+
+%% \clearpage
+%% \section{Klinkenberg effect}
+%% \label{sec:effet-klinkenberg}
+
+\clearpage
+\section{Computational cost of the different schemes}
+\label{sec:cout-calcul}
+
+This section deals with the computational costs of the different lattice
+Boltzmann schemes discussed above. This assessment is important, because the
+quality of the solutions produced by a numerical method is not the only
+criterion to consider. The choice of a method also depends on the time needed to
+obtain the solution\footnote{The amount of data handled by a method should also
+  be considered; however, the memory capacity of modern computers makes
+  computation time the primary criterion.}. Since LBM are regarded as efficient
+methods, we propose to compare the computational costs of the different schemes
+with that of the $D_{2}Q_{9}$ model (equivalent to the scheme based on
+$\ch_{3}$). Figure~\ref{fig:runtime} shows the computation times, normalized by
+that of the scheme based on $\ch_{3}$, as a function of the number of beams.
+
+The problem used for these timing measurements is a plane Poiseuille flow
+driven by an external force, with a Knudsen number of $0.1$. The problem is
+initialized with uniform density, velocity, and temperature fields, with values
+$\rho=1$, $\vu=\V 0$, and $\theta=\theta_{0}$, respectively. The computation time
+for each scheme is then taken as the time needed for the velocity field to reach
+a steady state.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/time.pdf_t}
+  \caption{Computation time as a function of the number of beams (log-log
+    scales) for the schemes based on the pure quadratures $\ch_{n}$ and the
+    composite quadratures $\ch_{n|n+1}$. These computation times are normalized
+    by the computation time of the scheme based on $\ch_{3}$.}
+  \label{fig:runtime}
+\end{figure}
+
+Figure~\ref{fig:runtime} shows that, for all the schemes, the computation times
+as a function of the number of beams $N$ follow a power law with exponent
+$1.31$, except for the scheme based on $\ch_{3}$, which benefits from
+cellular-automaton-type streaming. We also note that, for the same number of
+beams, the composite schemes are more efficient than the pure schemes.
+
+Finally, we see that the composite scheme $\ch_{4|5}$, whose quality was shown in
+the previous sections, has computational costs about 10 times higher than the
+scheme based on $\ch_{3}$, \ie than LBM. This is, however, the price to pay for
+being able to handle fluid flows outside the hydrodynamic regime, involving the
+slip and temperature-jump phenomena discussed above.
+
+
+%\clearpage
+\section[Flow in a long straight channel]{Flow in a long straight channel}
+\label{sec:ecoulements-sous-pression}
+
+The last application example presented here is a flow through a long channel,
+driven by a density gradient. This problem has also been treated analytically by
+Arkilic \andal~\cite{Arkilic1997} and by Dongari \andal~\cite{Dongari20073411}.
+These authors use the compressible Navier-Stokes equations with slip boundary
+conditions to first order in the Knudsen number.
+
+%% This approach is therefore valid only in the slip regime. It makes it
+%% possible, in particular, to write the pressure $p(y)$ along the channel:
+%% \begin{equation}
+%%   \label{eq:pr-long-canal}
+%%   p(y)/p_{0} = -6\,K_{n} + \sqrt{(6\,K_{n})^{2} + (1+12\,K_{n})\,y + (P^{2}+12\,K_{n}\,P)(1-y)},
+%% \end{equation}
+%% where $p_{0} = \rho_{0}\theta_{0}$ is the reference pressure and $P$ is the
+%% ratio of the inlet and outlet pressures of the channel. This equation shows
+%% that the pressure profile along the channel is not linear but has a negative
+%% curvature, which is larger when the pressure gradient is large (\ie when $P$
+%% is large) and when $K_{n}$ is small.
+
+This long channel is beginning to be used to test numerical schemes (see, for
+example, Verhaeghe \andal~\cite{Verhaeghe2009147}, Guo \andal~\cite{Guo2006},
+or Lee \andal~\cite{Taehun2005}). We refer to the results of these authors to
+analyze our own results. Experimental results are also available (Arkilic
+\andal~\cite{Arkilic1997}, for example). They show, in particular, that
+compressibility effects are significant in microchannel flows.
+
+The problem is illustrated in figure~\ref{fig:poiseuille-pr}. The goal is to
+simulate, in two dimensions, the flow of a gas between two parallel plates of
+length $L_{y}$ separated by a distance $L_{x} \ll L_{y}$. These walls, of the
+kinetic type with full accommodation, are held at the reference temperature
+$\theta_{0}$. The flow is driven by a density gradient
+$(\rho_{s} - \rho_{e})/L_{y}$, with $\rho_{e}$ the density at the inlet and
+$\rho_{s}<\rho_{e}$ the density at the outlet of the channel. The values of
+$\rho_{e}$ and $\rho_{s}$ are kept constant.
+
+
+%% the inlet and outlet of the channel are virtually connected to particle
+%% reservoirs with infinite capacity\footnote{Removing particles from or adding
+%%   particles to one of these reservoirs does not change the particle density it
+%%   contains.}.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/poiseuille-pr.pdf_t}
+  \caption{Illustration of the problem.}
+  \label{fig:poiseuille-pr}
+\end{figure}
+
+In practice (\cf code in appendix~\ref{sec:maBLB-pois-pr}), the boundary
+conditions used at the inlet and outlet consist in imposing the densities
+$\rho_{e}$ and $\rho_{s}$ and then interpolating the velocities $\vu_{e}$ and
+$\vu_{s}$ and the temperatures $\theta_{e}$ and $\theta_{s}$ (these boundary
+conditions were discussed in section~\ref{sec:conditions-bords-pression}).
+Moreover, for a hard-sphere gas, the local Knudsen number is:
+\begin{equation}
+  \label{eq:kn-tau-app}
+  K_{n} =  \frac{\sqrt{2.5\,\theta_{0}}}{L_{x}} \,\tau_{0} \frac{\rho_{0}}{\rho},
+\end{equation}
+with
+\begin{equation}
+  \label{eq:tau0-kn0-app}
+ \tau_{0} =  K_{n0}  \frac{L_{x}}{\sqrt{2.5 \,\theta_{0}}}.
+\end{equation}
+
+We take $\rho_{0} = \rho_{s} = 1$ as the reference density. The local Knudsen
+number $K_{n}$ is thus defined relative to the reference Knudsen number
+$K_{n0}$, at the outlet of the channel, by:
+\begin{equation}
+  \label{eq:kn-local-app}
+  K_{n} = \frac{K_{n0}}{\rho}.
+\end{equation}
+
+Since the inlet density is fixed at $\rho_{e}$, it follows that if
+$K_{n0} = K_{n\,s}$, the outlet Knudsen number, then the inlet Knudsen number is
+also fixed: $K_{n\,e} = K_{n\,s}/\rho_{e}$.
+
+The steady-state results of four simulations are shown in
+figures~\ref{fig:rho} to~\ref{fig:theta}. The dimensions of the integration
+domain are $L_{x}=25$ and $L_{y}=1000$, so we do have $L_{x}\ll L_{y}$. The four
+simulations correspond to the combinations of $\rho_{e} = \{3;10\}$ and
+$K_{n0}= \{0.1;1\}$.
+
+The evolution of the fluid as it flows along the channel involves two main
+physical phenomena. As it travels through the channel, a volume of gas sees its
+density decrease; it therefore undergoes an expansion. This expansion has two
+consequences: it cools the gas, and it increases the mean free path of its
+constituent particles, and hence the value of the Knudsen
+number\footnote{In this case, the Knudsen number can be called the \emph{local
+    rarefaction number}.}.
+
+Figures~\ref{fig:rho}(a)-(d) show the density fields for the different cases
+treated. These density fields are associated with Knudsen-number fields,
+computed with relation~(\ref{eq:kn-local-app}) and shown in
+figures~\ref{fig:kn-loc}(a)-(d). As stated above, the rarefaction of the gas
+causes the Knudsen number to vary; as figure~\ref{fig:kn-loc} shows, it
+increases between the inlet and the outlet of the channel. This increase in the
+Knudsen number is associated with an increase in slip at the channel walls. This
+increase in slip can be seen in figure~\ref{fig:uy}, which shows the velocity
+field in the flow direction.
+
+The increase in slip velocity along the channel tends to increase the mass flow
+rate $\int \rho\,u_{y}\,dx$, yet this flow rate must remain constant all along
+the channel. To maintain this mass flow rate, particles must migrate from the
+walls toward the center of the channel (the local momentum along $x$ is
+populated at the expense of the momentum along $y$), as shown in
+figures~\ref{fig:ux-in} and~\ref{fig:ux-out}, which show the velocities
+transverse to the flow (along $x$) on a section in the middle of the channel and
+at the channel outlet, respectively. Note that the amplitude of the velocity
+along $x$, relative to $u_{max}$, the maximum flow velocity along $y$, is larger
+(by an order of magnitude) at small Knudsen numbers than at large ones. This
+effect seems to have repercussions on the density distribution in the direction
+transverse to the flow. Indeed (\cf figure~\ref{fig:drho}), we observe a density
+depletion near the walls and an enrichment at the center of the channel, in
+particular for the cases where $K_{n0} = 0.1$. One of the cases treated is
+special: the one for which $\rho_{e} =10$ and $K_{n0}=0.1$. This case shows a
+very marked nonuniformity of the Knudsen number in the direction transverse to
+the flow ($x$). The Knudsen number there is larger near the channel walls than at
+its center. This variation of the local Knudsen number along $x$ is due to a
+large deviation of the density along the channel from the linear density
+gradient, as shown in figures~\ref{fig:rho}(c) and~\ref{fig:drho}(c). This
+migration from the walls toward the center of the channel can also be seen in
+figure~\ref{fig:rhou}, which shows the total momentum fields $\rho\,|\vu|$
+normalized by the momentum $\rho_{0} u_{max}$, with $u_{max}$ the maximum flow
+velocity (at the channel outlet) and $\rho_{0}$ the density imposed at the
+outlet.
+
+Finally, figure~\ref{fig:theta} shows the temperature fields normalized by
+$\theta_{0}$.
+
+The results obtained for a Knudsen number of $0.1$ and an inlet density
+$\rho_{e}=3$ (subfigures (a)) are very similar to the analytical solutions
+obtained by Arkilic \andal~\cite{Arkilic1997}, in particular for the
+characteristic shape of the transverse velocity at the channel outlet.
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rho-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rho-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rho-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rho-lc-c2-2}}
+  \caption{Density field $\rho/\rho_{0}$ normalized by the reference density
+    $\rho_{0}$.}
+  \label{fig:rho}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{kn-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{kn-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{kn-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{kn-lc-c2-2}}
+  \caption{Local Knudsen number.}
+  \label{fig:kn-loc}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{ux-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{ux-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{ux-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{ux-lc-c2-2}}
+
+  \caption{Velocity field along $y$ ($u_{y}/u_{max}$) normalized by the maximum
+    velocity along $y$, $u_{max}$.}
+  \label{fig:uy}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{drho-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{drho-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{drho-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{drho-lc-c2-2}}
+
+  \caption{Deviation from the linear density gradient.}
+  \label{fig:drho}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c2-2}}
+
+  \caption{Velocity field along $x$ ($u_{x}/u_{max}$) normalized by the maximum
+    velocity along $y$, $u_{max}$. A section taken at the center of the
+    channel.}
+  \label{fig:ux-in}
+\end{figure}
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c2-2}}
+
+  \caption{Velocity field along $x$ ($u_{x}/u_{max}$) normalized by the maximum
+    velocity along $y$, $u_{max}$. Here, at the channel outlet.}
+  \label{fig:ux-out}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c2-2}}
+  \caption{Normalized momentum field along $y$ ($\rho
+    u_{y}/(\rho_{0}\,u_{max})$).}
+  \label{fig:rhou}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{theta-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{theta-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{theta-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{theta-lc-c2-2}}
+  \caption{Temperature field $\theta/\theta_{0}$ normalized by the reference
+    temperature $\theta_{0}$.}
+  \label{fig:theta}
+\end{figure}
+
+%% \clearpage
+
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

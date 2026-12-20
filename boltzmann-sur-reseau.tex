@@ -1,0 +1,1649 @@
+\chapter[The Lattice Boltzmann Equation]{The Lattice Boltzmann \\
+  Equation}
+\label{chap:boltzmann-sur-reseau}
+
+This chapter is the core of this thesis. It concerns the development of a
+method for solving the Boltzmann-BGK equation that is suited to flows in regimes
+ranging from hydrodynamic to transition, where these different regimes may
+coexist within the same integration domain.
+
+To address this problem, we extend LBM, which are known to be valid in the
+hydrodynamic regime, in a particular way so as to carry them into the
+transition regime. The procedure we follow is the one proposed by Shan and He in
+reference~\cite{ShanHe1998}. That article shows that LBM can be constructed from
+the Boltzmann-BGK equation by, on the one hand, expanding the distribution
+function on the basis of Hermite polynomials, as Grad~\cite{GradMoments1949} did
+in his moment theory, and, on the other hand, computing the moments of this
+distribution function with a Gauss-Hermite quadrature. In particular, it shows
+that the classical $D_{2}Q_{9}$ and $D_{3}Q_{27}$ LBM are obtained by expanding
+the equilibrium distribution function to second order on the basis of Hermite
+polynomials and computing its moments with a three-point-per-direction
+Gauss-Hermite quadrature, which we will denote $\ch_{3}$ in what follows. As we
+will see, the order of the quadrature determines, in this context, the
+highest-order moment of the distribution function that can be computed. For
+example, a three-point-per-direction quadrature cannot compute the heat flux,
+which explains why classical LBM do not support thermal effects. Given this
+observation, it is tempting to increase the order of the quadrature so as to
+represent (make computable) the high-order moments of the distribution
+function, whose importance grows with the degree of rarefaction/confinement of
+a flow.
+
+Before presenting this particular procedure, let us start with a brief review
+of the state of the art regarding the different routes explored to extend LBM to
+non-hydrodynamic regimes.
+
+\section[Lattice Boltzmann schemes for non-hydrodynamic flows]{Lattice Boltzmann
+  schemes for non-hydrodynamic flows}
+\label{sec:LBM-non-hydro}
+
+\emph{Lattice Boltzmann methods} (LBM) are a class of computational fluid
+dynamics (CFD) methods built on the \emph{lattice Boltzmann-BGK equation}
+(LBE), to which support has been added for physical
+phenomena\footnote{LBM are now a viable and competitive alternative to
+  classical CFD techniques. They make it possible to simulate, for example,
+  turbulent flows, multiphase flows, and capillary phenomena, among others. It
+  should be noted, however, that none of the LBM supports thermal effects
+  intrinsically, as the Boltzmann-BGK equation should allow. Non-isothermal LBM
+  are built by coupling the (isothermal) lattice Boltzmann-BGK equation with the
+  heat equation.} not originally governed by the Boltzmann-BGK equation. Indeed,
+by its very definition, the Boltzmann-BGK equation represents a dilute ideal
+gas. The construction of LBM starts by assuming that the Boltzmann-BGK equation
+is valid not only for dilute ideal gases but also for liquids. The stated aim of
+LBM is not to simulate liquids with the Boltzmann-BGK equation, which would make
+no sense, but to build schemes for solving the Navier-Stokes
+equations\footnote{The analogy between gases and liquids may seem abusive at
+  first, all the more so as it is common with LBM to deliberately modify the
+  density of the liquid, in particular to impose a pressure value on a boundary,
+  as is done with the Zou and He boundary conditions~\cite{ZouHe1997}. In fact,
+  this approach is acceptable within the ``limited'' scope of application of
+  LBM. These methods apply to isothermal flows, for which the pressure of the
+  liquid, given by the gas law $p=\rho\theta_{0}$, depends only on the density
+  $\rho$. Solving the Boltzmann-BGK equation for the distribution function
+  makes it possible to solve the equations for pressure (density) and momentum
+  simultaneously, unlike classical methods for solving the Navier-Stokes
+  equations, in which these fields are solved separately before being
+  coupled.}. This ``Navier-Stokes solver'' view of the Boltzmann-BGK equation
+has led LBM to drift away from their kinetic foundations. Many things commonly
+used in these methods, such as the so-called ``bounce-back'' boundary
+conditions, make no sense in the framework of kinetic theory. These boundary
+conditions are nevertheless very effective at imposing the \emph{no-slip}
+condition on the walls bounding the fluid, even beyond the hydrodynamic regime,
+as shown in figure~\ref{fig:QBounce}. Note in particular that these boundary
+conditions artificially extend the hydrodynamic behavior of the Boltzmann-BGK
+equation up to Knudsen numbers on the order of $0.1$. Indeed, for
+$K_{n}\lesssim 0.1$, the flow rates obtained with the $D_{2}Q_{9}$ scheme match
+those given by the no-slip Navier-Stokes equations.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/boltzmann-sur-reseau/QBounce.pdf_t}
+  \caption{Poiseuille flow rates as a function of the Knudsen number according
+    to different approaches: experimental, analytical, and numerical. For more
+    details on the flow rate curves shown, the reader may refer to
+    section~\ref{sec:ecoulement-poiseuille-avec-glissement},
+    page~\pageref{sec:ecoulement-poiseuille-avec-glissement}.}
+  \label{fig:QBounce}
+\end{figure}
+
+Note that using kinetic boundary conditions with a standard lattice Boltzmann
+scheme makes it possible to capture the flow rate with slip for
+$K_{n}\lesssim 0.1$.
+
+This simple example shows that LBM, in their classical formulation, are designed
+for hydrodynamics and specifically for it. It also shows that using kinetic
+boundary conditions makes it possible to capture, to some extent
+($K_{n}\lesssim 0.1$), a rarefaction effect: slip. However, the improvement
+brought by this choice of boundary conditions is not enough to extend these
+methods to the transition regime.
+
+Several approaches to extending LBM toward the transition regime are currently
+being pursued. None of the methods developed in this direction abandons
+bounce-back boundary conditions; instead, they combine them with reflective
+boundary conditions so as to build conditions similar to Maxwell's (see, for
+example, Tang \andal~\cite{Tang2005}, where gas flow through a porous medium is
+studied, again with the $D_{2}Q_{9}$ scheme).
+
+A second approach consists in using kinetic boundary conditions while keeping a
+simple discretization of velocity space (typically $D_{2}Q_{9}$). The idea is
+then to try to limit wall slip, which the scheme overestimates at large Knudsen
+numbers. Such an approach is presented in the article by Toschi and
+Succi~\cite{Toschi2005}. These authors attribute the excessive slip to a lack of
+isotropy of velocity space\footnote{The distribution function can only propagate
+  in too limited a number of directions.}. In particular, beams whose velocity
+is parallel to the walls (in the case of Poiseuille flow) never meet the wall.
+When the relaxation time is large, these beams accelerate almost freely and
+produce an overestimate of the flow rate (\cf figure \ref{fig:QBounce}). To
+correct this defect, which they call the ``\emph{run-away pathology},'' Toschi
+and Succi propose adding virtual collisions with the channel walls to the
+particle-particle collisions (BGK operator). These virtual collisions introduce
+an effective relaxation time that depends on the distance to the wall and on the
+propagation direction of the beam considered. Other approaches of the same kind
+use effective relaxation times~\cite{Kim200826704,Zhang2006b} or so-called
+regularization methods~\cite{Dong2007}.
+
+We also mention another method for solving the Boltzmann-BGK equation, known as
+the \emph{discrete velocity method}~\cite{Mieussens2000}. It differs from LBM in
+its use of a Newton-Cotes quadrature to compute the moments and in its
+derivation of the equilibrium function from Boltzmann's H-theorem.
+
+Finally, the approach proposed by Shan and He~\cite{ShanHe1998} is based on
+expanding the distribution function on Hermite polynomials, combined with the
+use of Gauss-Hermite quadrature to compute its moments. We will see that the
+moment quadrature induces the discretization of velocity space, because the
+discrete velocities are the roots of the Hermite polynomial associated with the
+quadrature. Since the roots of these polynomials are generally in irrational
+ratios, we will have to use a more sophisticated streaming scheme than that of
+LBM\footnote{These schemes, in which some of the beams do not land on the lattice
+  nodes, have been called ``\emph{multispeed off-lattice Boltzmann models}'' by
+  Bardow and Karlin~\cite{Bardow2008}.}. Finally, special Gauss-Hermite
+quadratures, whose associated polynomial roots can fit a regular mesh of
+configuration space, have been proposed by Shan \andal~\cite{Shan2006} and Nie
+\andal~\cite{Nie2008}, but we will not use this method, preferring to apply the
+quadratures according to their original definition.
+
+\section{General scheme for solving the Boltzmann-BGK equation}
+\label{sec:schema-general-r{\'e}solution-Boltzmann-BGK}
+
+Let us return to the Boltzmann-BGK equation~\eqref{eq:Boltzmann-BGK}, assuming
+for now that the external force term is zero:
+\begin{equation}
+  \label{eq:Boltz-BGK}
+  \drt f +  \vv \cdot  \nablax f  = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+where $\feq$ is the Maxwell-Boltzmann distribution:
+\begin{equation}
+  \label{eq:dist-MB}
+  f^{eq} = \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2}
+  \exp{\left(-\frac{m(\vv - \vu)^{2}}{2 k_B T}\right)}.
+\end{equation}
+
+To solve the Boltzmann-BGK equation numerically, we must discretize it in
+configuration space, in velocity space, and in time. Let us carry out this
+discretization step by step, starting with time: $dt \rightarrow \delta t$, with
+$\delta t$ finite and constant. Equation~(\ref{eq:Boltz-BGK}) then becomes:
+\begin{equation} \frac{\delta f}{\delta t} + \vv \cdot \nablax f =
+  -\frac{1}{\tau}(f - \feq).
+\end{equation}
+This equation is solved by \emph{splitting}, that is, by first solving the
+equation without the right-hand side:
+\begin{equation}
+   \frac{\delta f}{\delta t} +  \vv \cdot \nablax f = 0,
+\end{equation}
+whose solution is:
+\begin{equation}
+  \label{eq:transport}
+  f(\vx, \vv, t + \delta t)  =  f(\vx - \vv\,\delta t,\vv ,t),
+\end{equation}
+which corresponds to a pure transport of the distribution function $f$ at
+velocity $\vv$ in configuration space. Then, in a second step, the collisions
+are carried out:
+\begin{equation}
+   \frac{\delta f}{\delta t} = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+as it were instantaneously, at time $t+\delta t$. We will nevertheless have to
+account for all the collisions that occur during the time interval $\delta t$,
+which we do in section~\ref{sec:Collisions}.
+
+Algorithm~\ref{algo:fonda} summarizes the procedure.
+
+\begin{algorithm}
+  \emph{Initialization}: \\
+  $\feq_{t=0} \leftarrow \feq(\rho_{t=0},\vu_{t=0},\theta_{t=0})$\\
+  $f_{{t=0}} \leftarrow \feq_{t=0}$\\
+
+  \emph{Main time loop}: \\
+  \For{t $\leftarrow $ 0 \KwTo $T_{final}$}{
+    $f_{t+1} \leftarrow transport(f_{t})$ \\
+    $[\rho_{t+1},\vu_{t+1},\theta_{t+1}] \leftarrow quadrature(\vv^{0,1,2}f_{t+1})$\\
+    $\feq_{t+1} \leftarrow \feq(\rho_{t+1},\vu_{t+1},\theta_{t+1})$\\
+    $f^*_{t+1} \leftarrow collisions(f_{t+1},\feq_{t+1})$\\
+    $f_{t} \leftarrow f^{*}_{t+1}$: initialization of the next time step }
+  \caption{Basic algorithm for solving the Boltzmann equation. The time step is
+    $\delta t = 1$ here. Note that the distribution function $f$ is initialized
+    at equilibrium $\feq$ for the initial macroscopic fields
+    $\rho_{t=0},\vu_{t=0},\theta_{t=0}$. We have no other choice, because the
+    equilibrium distribution function is the only one for which there is a
+    one-to-one correspondence between macroscopic and microscopic quantities. It
+    acts, so to speak, as a pivot between these two scales.}
+  \label{algo:fonda}
+\end{algorithm}
+
+
+We are thus led to solve two numerical problems, which we will see are coupled.
+The first is a numerical integration problem and lies in the collision step.
+Indeed, the collision step requires computing the equilibrium distribution
+function $\feq$~\eqref{eq:dist-MB}, and therefore the first three moments of the
+distribution function $f$ itself. Since these moments are computed by
+integrating the function ${\vv}^n f \, (\text{for } n = 0, 1, 2)$ over velocity
+space, we will induce the discretization of velocity space through the choice
+of a method for discretizing these integrals, \ie a
+\emph{quadrature}\footnote{Quadrature methods transform continuous sums
+  (integrals) into discrete sums. There are two main families of quadrature
+  methods: the so-called Newton-Cotes methods (rectangle rule, trapezoidal
+  rule, etc.) and the so-called Gauss methods. The former are the most commonly
+  used because they can integrate a large number of functions with good
+  accuracy, whereas the latter are dedicated to particular functions. The
+  quadrature method best suited to our problem is Gauss-Hermite quadrature,
+  which is recommended for integrating Gaussian functions (a brief description
+  of this method and a set of formulas are given in
+  appendix~\ref{sec:quadrature-hermite}). Beyond the numerical qualities of
+  this quadrature, we will see that its use, and the resulting use of Hermite
+  polynomials, fits well with H.~Grad's moment theory.}. We will see that the
+quadrature best suited to this problem is Gauss-Hermite quadrature. However,
+using it will require us, as soon as the quadrature uses more than three points,
+to interpolate the distribution function in configuration space in order to
+carry out the streaming step. Moreover, we will see that for quadratures with
+three points or fewer, we recover LB methods, for which it is not necessary to
+interpolate the distribution function between lattice nodes---their main
+advantage.
+
+\section[Projection of the Boltzmann-BGK equation ...]{Projection of the
+  Boltzmann-BGK equation on the basis of Hermite polynomials}
+\label{sec:projection-quation-Boltzmann}
+
+The theoretical framework used here is similar to the one used by
+H.~Grad~\cite{GradMoments1949,GradHermite1949} in his moment theory. We will not
+go into the details of this theory, but will only use the idea that the
+Boltzmann equation can be expressed as the projection of its solutions (the
+moments) onto the functional basis of Hermite polynomials. This new theoretical
+framework currently seems to be giving fresh impetus to the development of LBM,
+as well as a better-defined foundation in kinetic theory~\cite{Shan2006}. From
+methods for solving the Navier-Stokes equations, they become kinetic methods
+capable of going beyond continuum hydrodynamics.
+
+Let us start again from the local thermodynamic equilibrium
+distribution~(\ref{eq:dist-max-bolt}):
+\begin{equation}
+  \label{eq:Ad_MB1}
+  \feq (\vx,\vv,t,\theta) = \frac{\rho (\vx,t)}{(2\pi\theta)^{D/2}}
+  \exp{\left(-\frac{(\vv - \vu (\vx,t))^{2}}{2\,\theta}\right)}.
+\end{equation}
+Expanding the argument of the exponential, we factor out
+$$w^{[\theta]}(\vv) = 1/ (2 \pi \theta)^{D/2} \, \exp{\left(-\vv^{2}/2
+    \theta\right)}$$ in this expression, which gives:
+\begin{equation}
+  \label{eq:Ad_MB2}
+  \feq = \rho \,w^{[\theta]}(\vv) \,
+  \exp{\left(\frac{\vv \cdot \vu}{\theta} - \frac{\vu^{2}}{2
+        \theta} \right)}.
+\end{equation}
+In this expression, we recognize the generating function of the generalized
+Hermite polynomials\footnote{The procedure that follows is Grad's, except that
+  Grad renormalizes the problem with respect to the reference temperature
+  $\theta_{0}$. In particular, he takes as the normalized reference temperature
+  $\hat \theta_{0} = \theta_{0}/\theta_{0} = 1$, which leads to a projection on
+  the basis of standard Hermite polynomials but has the drawback of removing a
+  degree of freedom from the problem. We will see, however, that this
+  temperature $\theta_{0}$ is important for the construction of the numerical
+  scheme.} $\bm\ch_n^{[\theta]}$ (cf.~appendix~\ref{sec:tenseurs-grad-hermite}):
+\begin{equation}
+  \label{eq:Generatrice}
+  \exp{\left(\frac{\vv \cdot \vu}{\theta} - \frac{\vu^{2}}{2
+        \theta} \right)} =  \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\bigotimes^{n}\vu :  \bm\ch_n^{[\theta]}(\vv).
+\end{equation}
+Let us now rewrite equation~(\ref{eq:Ad_MB2}) using
+equation~(\ref{eq:Generatrice}):
+\begin{equation}
+  \label{eq:Ad_MB3}
+  \feq = \, w^{[\theta]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\bigotimes^{n} \rho \vu :  \bm\ch_n^{[\theta]}(\vv).
+\end{equation}
+This form of the Maxwell-Boltzmann distribution function is fully equivalent to
+the original one~\eqref{eq:Ad_MB1}, except that it is now projected onto a basis
+of orthogonal functions (the $\bm\ch_n^{[\theta]}$), whose mathematical
+properties we can exploit. In this expression, the expansion coefficients are
+the $\bigotimes^{n} \rho \vu$, and they involve only the first two moments of
+$\feq$, $\rho$ and $\vu$. The third moment, $\theta$, is now contained in the
+basis of Hermite polynomials, which raises a difficulty. Indeed, at a point
+$\vx$ of configuration space where the temperature is $\theta$, information
+(distribution function) will arrive from other points $\vx'$ where the
+temperature is $\theta'$. We would therefore need to know how to go from one
+projection to another, \ie to express a distribution function projected onto
+$\bm\ch_n^{[\theta']}$ on the basis of the $\bm\ch_n^{[\theta]}$ with
+$\theta \ne \theta'$. We will not explore this route and will instead consider
+for $\feq$ an expansion of the form:
+\begin{equation}
+  \label{eq:dev-feq}
+  \feq(\vx,\vv,t,\theta) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\, \aneq(\vx,t,\theta) \bm\ch_n^{[\theta_{0}]}(\vv),
+\end{equation}
+where the $\aneq(\vx,t,\theta)$ are the coefficients of the expansion of
+$\feq(\vx,t,\theta)$ projected onto the basis of polynomials
+$\bm\ch_n^{[\theta_{0}]}$, with $\theta_{0}$ the reference temperature, which is
+uniform. Note that the reference temperature $\theta_{0}$ (fixed and uniform) is
+not the temperature ($\theta$) of the distribution function, which is free to
+vary in space and time.
+
+These coefficients can then be computed using the orthogonality relation of the
+Hermite polynomials~(\ref{orth_relat-multi}); indeed:
+\begin{align}
+  \left\langle \feq(\vx,\vv,t,\theta) \middle| \bm\ch_n^{[\theta_{0}]}(\vv)
+  \right\rangle & = \left\langle w^{[\theta_{0}]}(\vv) \, \sum_{n =
+      0}^{\infty} \frac{1}{n!} \aneq(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv)
+    \middle| \bm\ch_m^{[\theta_{0}]}(\vv) \right\rangle \\
+  & = \sum_{n=0}^{\infty}\frac{\aneq(\vx,t)}{n!} \int
+  \bm\ch_n^{[\theta_{0}]}(\vv)\bm\ch_m^{[\theta_{0}]}(\vv)
+  w^{[\theta_{0}]}(\vv)\, d\vv\\
+  & = \frac{\bm{a}_{n}^{eq}}{n!}\, \frac{n!}{\theta_0^{n}}\,\delta_{nm}\\
+  & =  \frac{\bm{a}_{m}^{eq}}{\theta_{0}^{m}}.
+\end{align}
+
+We therefore have:
+\begin{align}
+  \label{eq:am-orth-relat}
+  \bm{a}_{m}^{eq}(\vx,t,\theta) &=
+  \theta_{0}^{m} \left\langle \feq(\vx,\vv,t,\theta) \middle| \bm\ch_m^{[\theta_{0}]}(\vv)
+  \right\rangle,
+\end{align}
+or equivalently:
+\begin{align}
+  \label{eq:ameq}
+  \bm{a}_{m}^{eq}(\vx,t,\theta) &= \theta_{0}^{m} \int
+  \feq(\vx,\vv,t,\theta) \bm\ch_m^{[\theta_{0}]}(\vv) d\vv.
+\end{align}
+
+For the Maxwell-Boltzmann distribution, the coefficients $\bm{a}_{n}^{eq}$ can be
+computed explicitly using the expressions of the Hermite polynomials given in
+appendix~\ref{sec:tenseurs-grad-hermite}. For $n=0\ldots 4$, they
+are\footnote{A one-dimensional example:
+  \begin{align*}
+    a^{eq}_2  & = \theta_0^2 \int_{- \infty}^{\infty} \feq
+    \,\mathcal{H}_2^{[\theta_0]}(v)\,d v = \theta_0^2  \int_{- \infty}^{\infty} \feq \,
+        \left( \frac{v^2}{\theta_0^2} - \frac{1}{\theta_0}\right)d v\\
+    & = \rho\,u^2 + \rho\,\theta - \rho\,\theta_0 = \rho\,u^2 + (\theta - c_0^2)\,\rho.\\
+   \end{align*} }:
+ \begin{align}
+   \label{eq:aneq-0}
+   \aneqind[0] &= \rho,\\
+   \aneqind[1\; \alpha]&= \rho\, u_\alpha,\\
+   \aneqind[2\; \alpha\beta] &= \rho\, u_\alpha\,u_\beta +
+   \rho\,(\theta - \theta_0)\,\delta_{\alpha\beta},\\
+   \aneqind[3\; \alpha\beta\gamma] &= \rho\, u_\alpha\,u_\beta\,u_\gamma +
+   \rho\,(\theta - \theta_0) (u_\alpha \, \delta_{\beta \, \gamma} + u_\beta \,
+   \delta_{\alpha \, \gamma} + u_\gamma \delta_{\alpha \, \beta}),\\\nonumber
+   \label{eq:aneq-4}
+   \aneqind[4\; \alpha\beta\gamma\delta] &= \rho\,u_{\alpha} u_{\beta}
+   u_{\gamma} u_{\delta} +  \rho(\theta-\theta_{0})^{2}(\delta_{\alpha\beta}\delta_{\gamma\delta}
+   +\delta_{\alpha\gamma} \delta_{\beta\delta} +\delta_{\alpha\delta} \delta_{\beta\gamma})\\\nonumber
+   &\quad + \rho(\theta-\theta_{0})(\delta_{\alpha\beta} u_{\gamma} u_{\delta} +
+   \delta_{\alpha\gamma}u_{\beta}u_{\delta} + \delta_{\alpha\delta}u_{\beta}
+   u_{\gamma} + \delta_{\beta\gamma}u_{\alpha}u_{\delta}\\
+   &\quad + \delta_{\beta\delta}u_{\alpha}u_{\gamma} + \delta_{\gamma\delta} u_{\alpha}
+   u_{\beta}).
+\end{align}
+
+Note that the temperature $\theta$ has indeed been reintroduced here. The
+$\bm{a}_{n}^{eq}$ are of the form
+$\bm{a}_{n}^{eq} = \bigotimes^{n} \rho \vu + \V G_{n} (\rho, \vu,(\theta -
+\theta_{0}))$, where $\V G_{n}$ is a tensor function of order $n$ that
+represents the deviation from the reference temperature $\theta_{0}$. In what
+follows, to simplify notation, we will omit the dependence of the Hermite
+coefficients on temperature.
+
+Let us now turn to the distribution function $f$ itself. Since the fluid is not
+at thermodynamic equilibrium (but is close to it, \ie $f \sim \feq$), the
+function $f$ does not \textit{a priori} have the same coefficients as $\feq$;
+we expand it as follows:
+\begin{equation}
+  \label{eq:dev-f}
+  f(\vx,\vv,t) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\, \an(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv).
+\end{equation}
+Its coefficients $\an(\vx,t)$ are computed in the same way as those of $\feq$,
+with:
+\begin{align}
+  \label{eq:am} \bm{a}_{m}(\vx,t,\theta) &= \theta_{0}^{m} \int
+  f(\vx,\vv,t,\theta) \bm\ch_m^{[\theta_{0}]}(\vv) d\vv,
+\end{align}
+but this time using the expressions of the moments of $f$
+(Eqs.~(\ref{eq:moment-rho}),~(\ref{eq:moment-u}),
+and~(\ref{eq:moment-tenseur-visc})). For $n=0\ldots 4$, they read:
+\begin{align}
+  \anind[0] &= \rho,\\
+  \anind[1\; \alpha]&= \rho\, u_\alpha,\\\nonumber
+  \anind[2\; \alpha\beta] &= P_{\alpha\beta}
+  + \rho (u_\alpha\,u_\beta  - \theta_0\delta_{\alpha\beta}),\\
+  & = \Pi_{\alpha\beta} +
+  \rho\, u_\alpha\,u_\beta + \rho\,(\theta - \theta_0)\,\delta_{\alpha\beta},\\
+  \anind[3\; \alpha\beta\gamma] &= Q_{\alpha\beta\gamma}
+  + u_{\alpha}\anind[2\; \beta\gamma]
+  + u_{\beta}\anind[2\; \alpha\gamma]
+  + u_{\gamma}\anind[2\; \alpha\beta]
+  + (1-D)\,\rho\, u_\alpha\,u_\beta\,u_\gamma,\\\nonumber
+  \anind[4\; \alpha\beta\gamma\delta] &= R_{\alpha\beta\gamma\delta} -
+  (P_{\alpha\beta} \delta_{\gamma\delta} +
+  P_{\alpha\gamma}\delta_{\beta\delta} + P_{\alpha\delta}\delta_{\beta\gamma} +
+  P_{\beta\gamma}\delta_{\alpha\delta} + P_{\beta\delta} \delta_{\alpha\gamma} +
+  P_{\gamma\delta}\delta_{\alpha\beta})\\
+  &\quad + (\delta_{\alpha\beta} \delta_{\gamma\delta} +
+  \delta_{\alpha\gamma}\delta_{\beta\delta} +
+  \delta_{\alpha\delta} \delta_{\beta\gamma}).
+\end{align}
+where we recall that
+\begin{equation}
+ \V P = \int \vxi\vxi\, f\, d \vxi,\quad \V Q = \int \vxi\vxi\vxi\, f\, d \vxi,
+\end{equation}
+and where
+\begin{equation}
+ \V R = \int \vxi\vxi\vxi\vxi \, f\, d \vxi.
+\end{equation}
+
+Note here that the $\an$ of successive orders bring out the moments of $f$ one
+after the other, just as the $\aneq$ bring out the moments of $\feq$ one after
+the other. Moreover, a coefficient of a given order $n$ only contains quantities
+computable at lower ranks. In other words, the $\an$ form a hierarchy equivalent
+to that of the moments of $f$. To convince ourselves of this, we will repeat in
+this chapter (section~\ref{sec:hierarchie-coefficients-hermite}) the procedure
+of section~\ref{sec:hierarchie-des-moments-sans-force} of
+chapter~\ref{chap:limite-hydrodynamique-boltzmann}, for the Boltzmann-BGK
+equation without external force.
+
+Furthermore, the first two coefficients of $f$ and $\feq$ are equal, as are the
+traces of $\V a_{2}$ and $\V a^{eq}_{2}$, which correspond to the collisional
+invariance constraints.
+
+\section{Quadrature and truncation of the distribution function}
+\label{sec:troncature-quadrature-moments}
+
+As stated in section~\ref{sec:schema-general-r{\'e}solution-Boltzmann-BGK}, to
+apply the collisions we must be able to compute the equilibrium distribution
+function $\feq$, and therefore the first three moments of the distribution
+function $f$ itself. In the formalism of the previous section, this amounts to
+being able to compute the coefficients $a_{0}$, $a_{1\,\alpha}$, and the
+elements of the trace of $\V a_{2}$, the $a_{2\,\alpha\alpha}$.
+
+We will thus have:
+\begin{align}
+  \rho &= a_{0},\\
+  u_{\alpha} &= \frac{a_{1\,\alpha}}{a_{0}} = \frac{a_{1\,\alpha}}{\rho}, \\\nonumber
+  \theta &= \frac{a_{2\,\alpha\alpha}}{a_{0}} - \left(
+    \frac{a_{1\,\alpha}}{a_{0}} \right)^{2} + \theta_{0}\\
+  &= \frac{a_{2\,\alpha\alpha}}{\rho} - u_{\alpha}u_{\alpha} + \theta_{0},
+\end{align}
+and we can then compute all the coefficients $\aneq(\rho,\vu,\theta)$, and hence
+$\feq$. But let us set the equilibrium distribution function aside for now and
+turn to the distribution function $f$.
+
+Since the coefficients $\an$ of $f$ are computed by an integral, the
+orthogonality relation~\eqref{eq:am}, and since $f$ has the Gaussian
+$w^{[\theta_{0}]}(\vv)$ as a factor, it seems natural to use Gauss-Hermite
+quadrature to compute them.
+
+Thus, for a quadrature with $q$ points per direction, \ie $q^{D}$ points in
+dimension $D$, we have:
+\begin{align}
+\label{eq:quad-an1}
+  \nonumber
+  \bm{a}_{m}(\vx,t) &= \theta_{0}^{m} \int
+  f(\vx,\vv,t) \,\bm\ch_m^{[\theta_{0}]}(\vv) d\vv\\\nonumber
+  &= \theta_{0}^{m} \int w^{[\theta_{0}]}(\vv)
+  \frac{f(\vx,\vv,t) \,\bm\ch_m^{[\theta_{0}]}(\vv)}{w^{[\theta_{0}]}(\vv)} d\vv\\
+  & \approx \theta_{0}^{m} \sum_{i=1}^{q^{D}} \omega_{i} \frac{f(\vx,\vv_{i},t)
+    \,\bm\ch_m^{[\theta_{0}]}(\vv_{i})}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align} where the $\vv_{i}$ are the quadrature nodes, \ie the zeros of
+$\bm\ch_q^{[\theta_{0}]}$, and the $\omega_{i}$ their weights (\cf
+appendix~\ref{sec:quadrature-hermite}).
+
+We immediately note that evaluating $\bm{a}_{q}$ with a $q$-point quadrature
+gives $\bm{a}_{q}=0$, because the $\vv_{i}$ are the roots of
+$\bm\ch_q^{[\theta_{0}]}$. Moreover, we know that a Gauss quadrature with $q$
+points per direction integrates exactly any polynomial of degree $N \le 2q$.
+When the expansion of $f$ is truncated at order $q$:
+\begin{equation}
+  \label{eq:dev-f-tronc}
+  \tilde f(\vx,\vv,t) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{q}
+  \frac{1}{n!}\, \an(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv),
+\end{equation}
+obtaining the $q+1$ coefficients $\an$ of this truncated function $\tilde f$
+through relation~\eqref{eq:quad-an1} corresponds to quadratures of such
+polynomials, and the quadratures:
+\begin{align}
+  \label{eq:quad-an2}
+  \bm{a}_{m}(\vx,t) &= \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} \omega_{i} \frac{\tilde f(\vx,\vv_{i},t)
+    \,\bm\ch_m^{[\theta_{0}]}(\vv_{i})}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align}
+are exact.
+
+Nevertheless, since the coefficient $\bm{a}_{q}$ is zero by construction,
+$\tilde f$ can only be \emph{expanded explicitly}\footnote{It is important to
+  understand that, although in practice only the first two coefficients of $f$
+  and the trace of the third are computed in order to build $\feq$, the other
+  coefficients of $f$ are very important. Indeed, they account for the
+  representation of non-equilibrium and must therefore be computable exactly.
+  We will see, when simulating a collisionless gas
+  (section~\ref{sec:gaz-kn-1D}), that the higher the order of the quadrature,
+  the further from equilibrium we can follow the gas, because the more
+  coefficients of $f$ we implicitly represent.} and exactly up to order $q-1$.
+
+Finally, we set:
+\begin{align}
+  \label{eq:dev-fi}
+  \nonumber
+  f_{i}(\vx,t) &=  \omega_{i} \sum_{n = 0}^{q-1} \frac{1}{n!}\, \an(\vx,t)
+  \bm\ch_n^{[\theta_{0}]}(\vv_{i}),\\
+  &= \omega_{i} \frac{\tilde f(\vx,\vv_{i},t)}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align}
+with
+\begin{equation}
+  \label{eq:quad-an-fi}
+  \bm{a}_{m}(\vx,t) = \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} f_{i}(\vx,t)\,\bm\ch_m^{[\theta_{0}]}(\vv_{i}).
+\end{equation}
+
+In particular, the first three moments are:
+\begin{align}
+  \rho =& \sum_{i=1}^{q^D} f_i, \\
+  \rho\,\V{u} =& \sum_{i=1}^{q^D} \V{v_i}\, f_i, \\
+  D\,\rho\,\theta + \rho\, \V{u}^2 =& \sum_{i=1}^{q^D} \V{v_i}^2\, f_i.
+\end{align}
+
+The discretized distribution function $f_{i}$ is now characterized by its
+discrete velocity $\vv_{i}$. We will therefore sometimes speak of a
+monokinetic particle beam, or simply a beam. Each beam has its own weight
+$\omega_{i}$ and its own population, which depends on the $\bm{a}_{n}(\vx,t)$
+projected onto the $\bm\ch_n^{[\theta_{0}]}(\vv_{i})$.
+
+\section{Discrete equilibrium function}
+\label{sec:fonction-quilibre-discrete}
+
+As for the distribution function $f$ (\cf Eq.~(\ref{eq:dev-f-tronc})), let us
+truncate the expansion of the equilibrium distribution function at an
+order\footnote{The order of the expansion of $\feq$ is not necessarily the same
+  as that of $f$, as we will see.} $N \le q-1$:
+\begin{equation}
+  \tilde \feq(\V{x},\vv,t)  = w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{N} \frac{1}{n!}\,
+ \bm{a}_{n}^{eq}(\V{x},t)\bm\ch_m^{[\theta_{0}]}(\vv),
+\end{equation}
+where the first five coefficients $\bm{a}_{n}^{eq}$ are given by equations
+(\ref{eq:aneq-0})-(\ref{eq:aneq-4}).
+
+We discretize it in the same way:
+\begin{equation}
+  \label{eq:dev-feqi}
+  \feq_{i}(\vx,t) =  \omega_{i} \sum_{n = 0}^{N} \frac{1}{n!}\, \an^{eq}(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv_{i}),
+\end{equation}
+with
+\begin{equation}
+  \label{eq:quad-aneq2}
+  \bm{a}^{eq}_{m}(\vx,t) = \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} \feq_{i}(\vx,t)\,\bm\ch_m^{[\theta_{0}]}(\vv_{i}).
+\end{equation}
+
+
+The first four terms $\an^{eq}(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv_{i})$ of
+$\feq_{i}$ can be computed explicitly:
+\begin{align}
+  a_{0}^{eq}\times \ch_0^{[\theta_{0}]}(\vv_{i}) & = \rho, \\
+  \bm a_{1}^{eq}\cdot \bm\ch_{1}^{[\theta_{0}]}(\vv_{i}) & = \rho\,\frac{\V{u}\cdot\vv_{i}}{\theta_{0}},\\
+  \bm a_{2}^{eq} : \bm\ch_{2}^{[\theta_{0}]}(\vv_{i})
+  &= \rho\,\frac{( \V{u}\cdot\vv_{i} )^2}{\theta_{0}^{2}} + \rho\left(\theta -
+    \theta_{0}\right)\left(\frac{\vv_{i}^2}{\theta_{0}^{2}}
+    - \frac{D}{\theta_{0}}\right)  - \rho\frac{\V{u}^2}{\theta_{0}},\\\nonumber
+  \bm a_{3}^{eq} : \bm\ch_{3}^{[\theta_{0}]}(\vv_{i})& =
+  \rho\frac{( \V{u}\cdot\vv_{i} )^3}{\theta_{0}^{3}}  + 3\,\rho \left(\theta -
+    \theta_{0}\right)\left(\frac{\vv_{i}^2}{\theta_{0}^{2}} -
+    \frac{(D+2)}{\theta_{0}}\right)\,\frac{\V{u} \cdot \vv_{i}}{\theta_{0}}\\
+   & \quad - 3\,\rho\frac{(
+    \V{u}\cdot\vv_{i} )\V{u}^2}{\theta_{0}^{2}}.
+\end{align}
+
+An important expansion of $\feq$ is the one for which $N=2$:
+\begin{align}
+  \label{eq:feq-i-N2}
+  \feq_{i} = \omega_i\,\rho\,\left(1 + \frac{\V{u}\cdot\vv_i}{\theta_{0}} +
+    \frac{( \V{u}\cdot\vv_i )^2}{2\,\theta_{0}^{2}} + \frac{\left(\theta -
+        \theta_{0}\right)}{2\,\theta_{0}}\left(\frac{\vv_i^2}{\theta_{0}} -
+      D\right) - \frac{\V{u}^2}{2\,\theta_{0}}\right),
+\end{align}
+which is the first to bring in the temperature $\theta$, and therefore the one
+with which we can tackle non-isothermal problems.
+
+A remarkable feature of the expansion just carried out, compared to the one
+originally used to derive LBM (see~\cite{Wolf-Gladrow}), is the presence of the
+temperature $\theta$ in the equilibrium distribution function; when $\theta$ is
+equal to the reference temperature $\theta_{0}$, we recover, for $N=2$, the LBM
+equilibrium function. We will see later that this is no coincidence, since the
+most elementary LBM are built on three-point-per-direction quadratures. These
+LBM, called $D2Q9$ in two dimensions and $D3Q27$ in three dimensions, are indeed
+isothermal, because they do not have enough degrees of freedom (beams) for the
+heat flux to be represented. Indeed, for these schemes, $\bm a_{3} = 0$ by
+construction (quadrature), and only the off-diagonal elements of the pressure
+tensor (the coefficient $\bm a_{2}$) represent non-equilibrium in $f$, owing to
+its truncation (at order $q-1=2$) by the quadrature (with $q=3$ points per
+direction).
+
+\section{Collision operator}
+\label{sec:Collisions}
+
+In the two previous sections, we discretized velocity space by choosing a moment
+quadrature and thus obtained discrete forms for $f$ (Eq.~\eqref{eq:dev-fi}) and
+$\feq$ (Eq.~\eqref{eq:dev-feqi}). We now move on to the discretization of time
+by discretizing the collision operator for the function $f_{i}$, with
+configuration space remaining continuous for now.
+
+We therefore seek here to solve an ordinary differential equation for $f_{i}$:
+\begin{equation}
+  \label{eq:diff-coll}
+  \Dt f_{i} + \frac{f_{i}}{\tau} = \frac{\feq_{i}}{\tau},
+\end{equation}
+where $\Dt = \drt + \vv\cdot\nablax$.
+
+
+Two distinct methods can be used for this task~\cite{Xu2003100}. The first,
+called \emph{operator splitting} of streaming and collisions, is well known and
+frequently used, in particular in DSMC; it is the method that has been used most
+in the context of LBM~\cite{Wolf-Gladrow,Chen_Doolen_1998}. As we will see, it
+requires a number of assumptions, in particular that the integration time step
+$\delta t$ be small compared to the relaxation time $\tau$, and it requires a
+multiscale expansion of the Chapman-Enskog type to recover consistency with the
+hydrodynamic regime. The second method consists in averaging the collisions over
+each time step.
+
+\subsection{Operator splitting}
+\label{sec:Splitting}
+
+Formally\footnote{The method of variation of constants must be used here.
+  Indeed, during the integration time $\delta t$, the equilibrium distribution
+  function may vary, so we solve an equation of the form $a y'(t) + y(t) =
+  g(t)$, with $a\equiv\tau$, $y\equiv f_{i}$, and $g\equiv \feq_{i}$. The
+  general solution of this differential equation is:
+  \begin{equation}
+    y(t) = e^{F(t)}\left( K + \int \frac{g(t)}{a}e^{-F(t)} dt \right),
+  \end{equation}
+  with $F(t) = - \int a^{-1} dt$. For equation~\eqref{eq:diff-coll}, this
+  integral is taken along the characteristic trajectory $(\vx,t)
+  \rightarrow (\vx + \vv_{i}\delta t,t + \delta t)$, hence:
+  \begin{equation}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = Ke^{-\frac{\delta t}{\tau}}
+     + \frac{e^{-\frac{\delta t}{\tau}}}{\tau}\int_{0}^{\delta t}
+     e^{\frac{t'}{\tau}} \feq_{i}(\V{x} + \vv_{i}t', t + t') dt'.
+  \end{equation}
+  Finally, the initial condition, for $\delta t =0$, gives
+  $K = f_{i}(\vx,0)$. Hence expression~\equref{eq:int-coll1}.
+
+}, equation (\ref{eq:diff-coll}) can be integrated over a time interval
+$\delta t$, which gives:
+\begin{equation}
+  \label{eq:int-coll1}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = e^{-\frac{\delta t}{\tau}}f_{i}(\vx,t)
+     + \frac{e^{-\frac{\delta t}{\tau}}}{\tau}\int_{0}^{\delta t}
+     e^{\frac{t'}{\tau}} \feq_{i}(\V{x} + \vv_{i}t', t + t') dt'.
+\end{equation}
+
+We must now evaluate the integral term in this equation. For small
+$\delta t$\footnote{Or by assuming that $\feq_{i}$ varies linearly.}, we can
+approximate $\feq_{i}$ by its first-order expansion:
+\begin{equation}
+  \feq_{i}(\V{x} + \vv_{i}t', t + t') = \feq_{i}(\V{x}, t) +
+  t'\frac{\feq_{i}(\V{x} + \vv_{i} \delta t, t + \delta t) -
+    \feq_{i}(\V{x},t)}{\delta t} + \co (\delta t^{2}).
+\end{equation}
+Likewise for $\exp{(-\delta t/\tau)} = 1 - \delta t /\tau + \co (\delta t^{2})$
+and for $\exp{(t'/\tau)} = 1 + t' /\tau + \co (\delta t^{2})$.
+
+Finally, evaluating equation~\equref{eq:int-coll1} under these assumptions,
+after eliminating all terms in $\co (\delta t^{2})$, gives:
+\begin{equation}
+  \label{eq:splitting}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = f_{i}(\vx,t)
+     - \frac{\delta t}{\tau}(f_{i}(\vx,t) - \feq_{i}(\vx,t)),
+\end{equation}
+which is now discretized in velocity and time.
+
+
+We must now determine, however, the transport coefficients (viscosity and
+thermal conductivity) associated with this discrete equation. To do so, we must
+carry out a Chapman-Enskog expansion similar to the one presented in
+section~\ref{sec:equations-hydrodynamiques}, but different because of the
+discrete nature of equation~\eqref{eq:splitting}.
+
+Let us start by expressing the left-hand side of equation~\eqref{eq:splitting}
+as a Taylor expansion:
+\begin{equation}
+  \label{eq:taylor}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = \sum_{n=0}^{\infty}
+     \frac{\delta t^{n}}{n!}\Dt^{n} f_{i}(\V{x}, t),
+\end{equation}
+and then substitute this expansion, truncated at second order, into
+expression~\eqref{eq:splitting}, which gives:
+\begin{equation}
+  \label{eq:splitting-taylor}
+   \Dt f_{i}(\vx,t) +  \frac{\delta t}{2}\Dt^{2} f_{i}(\V{x}, t) =
+   - \frac{1}{\tau}(f_{i}(\vx,t) - \feq_{i}(\vx,t)).
+\end{equation}
+
+When studying the macroscopic behavior of a flow, at characteristic time and
+length scales $\tau_{M}$ and $L$, with $\tau \ll \tau_{M}$,
+equation~\eqref{eq:splitting-taylor} can be rewritten in the following
+dimensionless form:
+\begin{equation}
+  \label{eq:splitting-taylor-ad}
+   D_{\hat t} f(\vx,t) +  \frac{\epsilon_{0}}{2}D_{\hat t}^{2} f_{i}(\V{x}, t) =
+   - \frac{1}{\epsilon}(f_{i}(\vx,t) - \feq_{i}(\vx,t)),
+\end{equation}
+where $D_{\hat t} = \tau_{M} \Dt$, $\epsilon = \tau/\tau_{M}$, and
+$\epsilon_{0} = \delta t /\tau_{M} \ll \epsilon$.
+
+Let us now write $f$ as its perturbative expansion around equilibrium:
+\begin{equation}
+  \label{eq:dev-perturbatif-fi}
+  f(\vx,t) =\sum_{m=0}^{\infty} \epsilon^{m}f_{i}^{m} = \feq_{i} +
+  \sum_{m=1}^{\infty} \epsilon^{m}f_{i}^{m} = \feq_{i} + f_{i}^{neq},
+\end{equation}
+with $f_{i}^{neq} = \epsilon f_{i}^{(1)} + \epsilon^{2} f_{i}^{(2)} + \ldots$
+
+Then, by substituting this expression into
+equation~(\ref{eq:splitting-taylor-ad}), we obtain:
+\begin{align}
+  \epsilon^{0} : \quad & D_{\hat t} \feq_{i} = -f_{i}^{(1)}, \\
+  \epsilon^{1} : \quad & D_{\hat t} f_{i}^{(1)}  +
+  \frac{\epsilon_{0}}{2\epsilon} D^{2}_{\hat t} \feq_{i} = -f_{i}^{(2)}, \\
+  \epsilon^{2} : \quad & D_{\hat t}f_{i}^{(2)} +
+  \frac{\epsilon_{0}}{2\epsilon} D^{2}_{\hat t} f_{i}^{(1)}= -f_{i}^{(3)}, \\ \nonumber
+  \vdots \quad &
+\end{align}
+to which we must add the following constraints:
+\begin{equation}
+  \sum_{i=1}^{q^{D}}
+  \left(
+  \begin{array}{c}
+  1\\
+  \vv_{i}\\
+  \vv_{i}\cdot \vv_{i}
+  \end{array}
+  \right)
+  f_{i}^{(m)} = 0,\quad \text{for} \quad m=1,2,3,\ldots,
+\end{equation}
+since the non-equilibrium components of $f_{i}$ do not contribute to the first
+three moments.
+
+Here again, computing the hydrodynamic equations associated with the different
+orders in $\epsilon$ yields the relationships between the relaxation time $\tau$
+and the transport coefficients $\nu$ and $\alpha$. However, the time
+discretization introduced by operator splitting modifies the macroscopic
+transport coefficients. In particular, the viscosity $\nu$ and the thermal
+diffusivity $\alpha$ are no longer those of the original continuous equation.
+This difference, however, affects both coefficients in the same way, through
+the addition of the quantity $\delta t /2$ to the continuous relaxation time. We
+have:
+\begin{equation}
+  \nu_{\delta t} = \theta (\tau - \delta t/2)
+\end{equation}
+and
+\begin{equation}
+  \alpha_{\delta t} = \theta (\tau - \delta t/2).
+\end{equation}
+
+\subsection{Collision averaging}
+\label{sec:moyenne-des-collisions}
+
+Here, instead of assuming that no collisions occur during the streaming step, as
+in the previous section, we assume that the effect of collisions over a given
+time interval corresponds to the average of the collisions at the beginning and
+at the end of this interval. This amounts to integrating the right-hand side of
+the Boltzmann-BGK equation, the left-hand side being given by the
+characteristic solution:
+\begin{equation}
+  \label{eq:Boltz-BGK-integree}
+  f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t)- f_{i}(\vx,t)  =
+  -\frac{1}{\tau}\int_{t}^{t+\delta t}(f_{i}(\vx,t') - \feq_{i}(\vx,t'))dt',
+\end{equation}
+with the trapezoidal rule:
+\begin{equation}
+  \label{eq:trapezes}
+  f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) - f_{i}(\vx,t) =
+  - \frac{1}{\tau}\frac{\delta t}{2}(f^{neq}_{i}(\V{x} + \vv_{i}\delta t, t +
+  \delta t) + f^{neq}_{i}(\vx,t)) + \co (\delta t^{2}),
+\end{equation}
+where $f_{i}^{neq} = f_{i}-\feq_{i}$.
+
+Here, unlike the splitting method, no assumption has been made about
+$\delta t/\tau$ being small. And although the resulting scheme is
+\emph{implicit in time}, it can be made \emph{explicit} by introducing the
+following change of variable:
+\begin{align}
+  \label{eq:fbar}
+  \bar f_{i} &= f_{i} + \frac{\delta t}{2\tau}f_{i}^{neq},\\
+  \bar f_{i}^{eq} &= \feq_{i},
+\end{align}
+which does not modify the constraints on the collisional invariants, hence:
+\begin{align}
+  \rho =& \sum_{i=1}^{q^D} \bar f_i, \\
+  \rho\,\V{u} =& \sum_{i=1}^{q^D} \V{v_i}\, \bar f_i, \\
+  D\,\rho\,\theta + \rho\, \V{u}^2 =& \sum_{i=1}^{q^D} \V{v_i}^2\, \bar f_i,
+\end{align}
+and allows us to write:
+\begin{equation}
+  \label{eq:trapezes-final}
+  \bar f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) - \bar f_{i}(\vx,t) =
+  - \frac{\delta t}{\tau + \delta t /2}(\bar f_{i}(\vx,t) - \feq_{i}(\vx,t)).
+\end{equation}
+
+This Boltzmann-BGK equation differs from equation~\eqref{eq:splitting} in its
+relaxation time $\bar \tau = \tau +\delta t/2$, which directly incorporates the
+change in transport coefficients due to time discretization. In the present
+case, the viscosity $\nu$ and the thermal diffusivity $\alpha$ are the same as
+for the continuous equation, \ie $\nu=\alpha = \theta\tau$; however, since
+$\tau = \bar \tau - \delta t/2$, equation~\eqref{eq:trapezes-final} is indeed
+equivalent to equation~\eqref{eq:splitting} with
+$\nu_{\delta t}=\alpha_{\delta t} = \theta(\bar \tau-\delta t /2)$.
+
+This derivation is discussed and generalized by Bardow
+\andal~\cite{Bardow2006,Bardow2008}.
+
+\section{Hierarchy of Hermite coefficients}
+\label{sec:hierarchie-coefficients-hermite}
+
+In the continuous case (\cf section~\ref{sec:hierarchie-des-moments-sans-force}),
+we saw that the Boltzmann-BGK equation corresponds to a hierarchy of balance
+equations for the moments $\V \cm_{k}$ of the distribution function $f$. We will
+see here that the same holds for the Hermite coefficients of the expansion of
+$f$ given in section~\ref{sec:projection-quation-Boltzmann}. After writing this
+hierarchy of equations for the coefficients $\an$ in the general case, we will
+look at the effect of a Gauss-Hermite quadrature on it. The fact that a
+quadrature of order $q$, applied to the distribution function expanded on the
+basis of Hermite polynomials, cancels its coefficient of rank $q$ ($\V a_{q}$)
+suggests that the effect of the quadrature on the hierarchy is to truncate it at
+that order. We will now check this property.
+
+Let us return to the Boltzmann-BGK equation without external force:
+\begin{equation}
+  \label{eq:Boltzmann-BGK-noFext}
+  \drt f + \vv\cdot\nablax f = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+where we now consider the functions $f$ and $\feq$ in their
+forms~(\ref{eq:dev-f}) and (\ref{eq:dev-feq}).
+
+Taking the Hermitian product of~\eqref{eq:Boltzmann-BGK-noFext} with
+$\bm\ch_n^{[\theta_{0}]}(\vv)$, we obtain:
+\begin{equation}
+  \label{eq:hierarchie-an-a}
+  \theta_{0}^{-n} \drt \bm{a}_{n} + \nablax  \int \vv\, \bm\ch_n^{[\theta_{0}]} f d\vv
+  = -\frac{\theta_{0}^{-n}}{\tau}(\bm{a}_{n} -\bm{a}_{n}^{eq}),
+\end{equation}
+with
+\begin{equation}
+  \bm{a}_{n} = \theta_{0}^{n} \int
+  f\, \bm\ch_n^{[\theta_{0}]} d\vv, \quad \bm{a}_{n}^{eq} = \theta_{0}^{n} \int
+  \feq\, \bm\ch_n^{[\theta_{0}]} d\vv.
+\end{equation}
+
+Now, $\vv\, \bm\ch_n^{[\theta_{0}]} = \theta_{0}^{n}\,\bm\ch_{n+1}^{[\theta_{0}]}
++ \bm\ch_{n-1}^{[\theta_{0}]}$ (\cf \ref{sec:tenseurs-grad-hermite}), an
+expression with which we can evaluate the remaining integral term in
+equation~\eqref{eq:hierarchie-an-a}.
+
+We finally obtain:
+\begin{equation}
+  \label{eq:hierarchie-an-b}
+  \drt \bm{a}_{n} + \nablax \cdot \bm{a}_{n+1} + \theta_{0} \nablax \otimes
+  \bm{a}_{n-1} = -\frac{1}{\tau}(\bm{a}_{n} -\bm{a}_{n}^{eq}),
+\end{equation}
+with $\bm{a}_{-1} \equiv 0$. Here $\displaystyle \nablax \cdot$ is a divergence
+and $\displaystyle \nablax \otimes$ is a gradient.
+
+We know (\cf \ref{sec:troncature-quadrature-moments}) that evaluating
+$\bm{a}_{q}$ with a $q$-point quadrature gives $\bm{a}_{q}=0$, because the
+$\vv_{i}$ are the roots of $\bm\ch_q^{[\theta_{0}]}$. Let us then look at the
+consequences of this for the hierarchy of
+coefficients~(\ref{eq:hierarchie-an-b}), at rank $q$, assuming that the
+$\bm{a}_{n}^{eq}$ are computed in the same way as the $\bm{a}_{n}$
+(Eq.~(\ref{eq:quad-an1})). We obtain:
+\begin{align}
+\label{herarchie-an-q}
+  \nonumber
+q-1:&\quad   \drt \bm{a}_{q-1} + \theta_{0} \nablax \otimes
+  \bm{a}_{q-2} = -\frac{1}{\tau}(\bm{a}_{q-1} -\bm{a}_{q-1}^{eq}) \\
+q:  &\quad   \nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+  \bm{a}_{q-1} = 0 \\ \nonumber
+q+1:&\quad   \drt \bm{a}_{q+1} + \nablax \cdot \bm{a}_{q+2}
+= -\frac{1}{\tau}(\bm{a}_{q+1} -\bm{a}_{q+1}^{eq})
+\end{align}
+We can therefore see here a coupling at order $q$ between orders $q-1$ and
+$q+1$, through the relation $\nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax
+\otimes \bm{a}_{q-1} = 0$.
+
+We know that a $q$-point quadrature cannot compute exactly the coefficients
+$\bm{a}_{n}$ of order $n\ge q$. Information passing through the hierarchy from
+order $q+1$ to order $q-1$ would therefore introduce errors into the restriction
+of the hierarchy that we want to represent. This coupling at order $q$, however,
+has no effect on the equations of order lower and higher than $q$, and only
+represents a property of the method.
+
+
+%% Moreover, in the particular case where the distribution function is
+%% symmetric with respect to $\vv = \V 0$\footnote{This case is very restrictive and
+%%   corresponds to equilibrium. It requires all odd-order moments of
+%%   $f$ to vanish, except the density.}, \ie at equilibrium. Given the
+%% symmetry of the roots of the Hermite polynomials, if $q$ is even we have
+%% $\bm{a}_{q+1} = 0$, and if $q$ is odd we have $\bm{a}_{q+1} \ne 0$ \textit{a
+%%   priori}. Let us then look at the consequences of this for the hierarchy of
+%% coefficients~(\ref{eq:hierarchie-an-b}), at rank $q$, assuming that the
+%% $\bm{a}_{n}^{eq}$ are computed in the same way as the
+%% $\bm{a}_{n}$ (Eq.~(\ref{eq:quad-an1})). We have, for even $q$:
+%% \begin{align}
+%% q-1:&\quad   \drt \bm{a}_{q-1} +  \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-2} = 0\\
+%% q:  &\quad  \theta_{0} \nablax \otimes \bm{a}_{q-1} = 0 \\
+%% q+1:&\quad  \nablax \cdot \bm{a}_{q+2}  = 0
+%% \end{align}
+%% For odd $q$:
+%% \begin{align}
+%% q-1:&\quad   \drt \bm{a}_{q-1} + \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-2} = 0\\
+%% q:  &\quad   \nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-1} = 0 \\
+%% q+1:&\quad   \drt \bm{a}_{q+1} + \nablax \cdot \bm{a}_{q+2} = 0
+%% \end{align}
+
+%% We then note that \emph{at equilibrium}, when $q$ is even, the effect of the
+%% quadrature is to cut the flow of information between ranks $q-1$ and
+%% $q+1$ through the hierarchy~(\ref{eq:hierarchie-an-b}) and to impose $\nablax
+%% \otimes \bm{a}_{q-1} = 0$ at rank $q$. The odd-order quadrature case
+%% is different: ranks $q-1$ and $q+1$ are coupled at rank $q$ through
+%% the relation $\nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+%% \bm{a}_{q-1} = 0$.
+
+
+%% We will also see in the next chapter, when applying the
+%% method, that the results obtained for various problems show
+%% notable differences depending on the parity of the quadrature used. These
+%% differences in behavior will lead us to combine quadratures of successive orders,
+%% hence of different parities.
+
+%% \section{Associated hydrodynamic equations}
+%% \label{sec:}
+
+\section{External forces}
+\label{sec:forces-exterieurs}
+
+So far, we have left aside external forces $\V F = m\V g$, which correspond to
+the term $\V g \cdot\nablav f$ in the Boltzmann-BGK equation. As stated in
+section~\ref{sec:equation-liouville}, applying an external force corresponds to
+a transport of the distribution function in velocity space at ``velocity''
+$\V g$. Although a streaming procedure could be applied in velocity space, we
+will not proceed in this way and will instead apply external forces through an
+appropriate modification of the equilibrium distribution function.
+
+Recall that the BGK operator makes the distribution function $f(\vx,\vv,t)$
+relax toward the equilibrium distribution function $\feq(\vx,\vv,t)$, whose
+expression is:
+\begin{equation}
+  \feq = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - \vu)^{2}}{2 \theta}\right)}.
+\end{equation}
+
+Consider then the fundamental law of dynamics, $ \V g = d \vu/d t$, which allows
+us to write the velocity increment $\delta \vu$ over a time interval $\delta t$
+in the presence of the force $m\V g$:
+\begin{equation}
+  \label{eq:6}
+  \delta \vu = \V g \delta t,
+\end{equation}
+hence, to a first approximation:
+\begin{equation}
+  \label{eq:du}
+\vu(\vx,t + \delta t) = \vu(\vx,t) + \V g \delta t.
+\end{equation}
+
+Consider then a new equilibrium distribution function:
+\begin{equation}
+ f^{eq^*} = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - [\vu + A])^{2}}{2 \theta}\right)},
+\end{equation}
+whose mean velocity has been increased by some quantity $A$, and let us compute
+the velocity increment during the collision step.
+
+Since the change in $f$ due to collisions is:
+\begin{equation}
+  \left. \frac{\delta f}{\delta t}\right|_{coll} =
+  - \frac{1}{\tau}(f(\vx,t) - \feq(\vx,t)),
+\end{equation}
+we have for the velocity:
+\begin{equation}
+  \left. \frac{\delta u}{\delta t}\right|_{coll} =
+  - \frac{1}{\tau}\int \vv (f(\vx,t) - \feq(\vx,t))d\vv = \frac{\rho A}{\tau},
+\end{equation}
+that is:
+\begin{equation}
+ \vu(\vx,t + \delta t) = \vu(\vx,t) +  \frac{\rho A}{\tau}\delta t.
+\end{equation}
+Finally, by identification with equation~\eqref{eq:du}, we obtain
+$A = \V g\rho/\tau$.
+
+Thus, an external force is applied by defining an equilibrium distribution
+function shifted by $\V g\rho/\tau$ in velocity space:
+\begin{equation}
+ f^{eq^*} = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - [\vu + \V g\rho/\tau])^{2}}{2 \theta}\right)}.
+\end{equation}
+
+\clearpage
+\section{Boundary conditions}
+\label{sec:Conditions-bords}
+
+Two types of boundary conditions are presented in this section. The first type
+corresponds to the discretization, by Gauss-Hermite quadrature, of the Maxwell
+boundary conditions with full accommodation, presented in
+section~\ref{sec:modele-mawxell} for the continuous case. These boundary
+conditions will allow us to impose, in the simulations, the velocity $\V U_{W}$
+and the temperature $\theta_{W}$ on the solid walls bounding the flowing gas.
+The second type consists of pressure boundary conditions.
+
+\begin{figure}
+  \centering
+  \input{images/boltzmann-sur-reseau/geom.pdf_t}
+  \caption{Example of a geometry generated from an image using the programs
+    given in appendix~\ref{sec:maBLB-Geometrie}. Kinetic boundary conditions
+    require knowledge of the boundary normals, shown here as vectors. Note that
+    for walls along the diagonals, the distance between boundary nodes is
+    stretched by a factor $\sqrt{2}$ compared to that of walls along the main
+    directions.}
+  \label{fig:geom}
+\end{figure}
+
+\subsection{Discretization of the kinetic boundary conditions}
+\label{sec:Discretisation-des-conditions-bords-cin{\'e}tique}
+
+The goal here is to discretize the Maxwell boundary conditions with full
+accommodation stated in section~\ref{sec:modele-mawxell}. We had obtained the
+following expression for the distribution function emerging from the surface of
+a solid wall:
+\begin{equation}
+  f(\vx_{W},\vxi,t) = \feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi'
+      \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi }
+  {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t),
+    d \vxi'},\quad (\vxi\cdot\V n > 0),
+\end{equation}
+where $\V n$ is the normal pointing into the fluid, $\vxi= \vv - \V U_{W}$ and
+$\vxi'= \vv' - \V U_{W}$ are the velocities of the particles leaving and
+entering the wall, respectively, and $\feq_{W}$ is the Maxwell-Boltzmann
+distribution at the velocity $\V U_{W}$ and temperature $T_{W}$ of the wall.
+
+Like the moments $\bm{a}_{n}$, the integrals are computed numerically with a
+Gauss-Hermite quadrature. Let $\vxi_{i}= \vv_{i} - \V U_{W}$ and
+$\vxi_{i}'= \vv_{i}' - \V U_{W}$ be the discrete velocities (the quadrature
+nodes) expressed in the frame of the wall; we obtain:
+\begin{equation}
+  f_{i} = \feq_{i\,W} \frac{\sum_{\vxi_{i}' \cdot \V n < 0} |
+    \vxi_{i} \cdot \V n | \, f_{i}} {\sum_{\vxi_{i}' \cdot \V n < 0} | \vxi_{i}' \cdot
+    \V n | \, \feq_{i\,W}},\quad (\vv_{i} - \V U_{W})\cdot\V n > 0,
+\end{equation}
+with:
+\begin{align}
+  %    \label{eq:feq1}
+  \feq_{i\, W} = \omega_i\,\rho_{W}\,\left(1 + \frac{\V{U}_{W}\cdot\vv_i}{\theta_{0}} +
+    \frac{( \V{U}_{W}\cdot\vv_i )^2}{2\,\theta_{0}^{2}} + \frac{\left(\theta_{W} -
+        \theta_{0}\right)}{2\,\theta_{0}}\left(\frac{\vv_i^2}{\theta_{0}} -
+      D\right) - \frac{\V{U}_{W}^2}{2\,\theta_{0}}\right),
+\end{align}
+if we choose to expand the equilibrium function to second order.
+
+
+To be applied, these boundary conditions require knowledge of the wall normal.
+In this thesis, as in most lattice Boltzmann methods, configuration space is
+meshed uniformly. The lattice nodes can then belong either to a part of the
+domain containing fluid or to a part containing solid. At the interface between
+these two types of nodes lie boundaries, on which the normals $\V n$ must be
+defined. Finding the boundaries and defining their normals is a problem in
+itself. This problem depends partly on the choices made when implementing the
+method. Consider, for example, two parallel channels separated by a solid
+membrane: if we choose boundary nodes to carry only one normal, this membrane
+must be made of at least two layers of boundary nodes, one layer carrying the
+wall normals for one channel and the other layer for the second. Conversely, if
+we choose to implement boundary nodes that can carry, for example, two normals
+pointing in opposite directions, then a single layer of nodes would suffice to
+define such a membrane. The implementation given in the appendix of this thesis
+(appendix~\ref{sec:maBLB}) uses the first option: a single normal is defined for
+boundary nodes, so the geometry must be checked to ensure that no node is
+isolated. Other problems must also be taken into account, in particular when a
+wall is not aligned with a main direction of space. In that case, the
+discretization of space produces a staircase-shaped discretization of the
+boundary, with two types of corners, which can be described as either concave
+or convex. Here again, an implementation choice must be made. The choice made
+here is to consider only convex corners as part of the boundary, concave corners
+being considered part of the solid. The consequence of this choice is simply
+that the nodes of a diagonal boundary are separated by a distance of
+$\sqrt{2}\delta x$, with $\delta x$ the lattice spacing. An illustration of a
+geometry generated from an image is shown in figure~\ref{fig:geom}. This
+geometry was obtained using the programs given in
+appendix~\ref{sec:maBLB-Geometrie}. Note that the approach used here (\cf the
+code in appendix~\ref{sec:maBLB-Geometrie}) is independent of the dimension of
+the problem, because all the operations can be ``split.''
+
+The most delicate point regarding boundaries is that of corner boundaries,
+especially since these are essential for simulating flows in complex
+geometries. To check that the choices stated above do not affect the validity
+of the results, consider Poiseuille flow in a diagonal channel. This problem may
+not be the worst case, but it has the advantage of having an analytical
+solution, unlike flow around a disk, for example. Let us therefore consider the
+geometry shown in figure~\ref{fig:diag-geom}.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/diag-geom.pdf_t}
+  \caption{Geometry used to validate ``corner'' boundaries. The system is
+  periodic in $x$ and $y$, and the flow is driven by an external force parallel
+  to the wall. This is therefore a single flow wrapped around the surface of a
+  torus.}
+  \label{fig:diag-geom}
+\end{figure}
+
+The simulation of this flow with the maBLB code (given in
+appendix~\ref{sec:maBLB}), for a Knudsen number $K_{n} = 0.1$, is shown in
+figure~\ref{fig:diag-flow}. The analytical solution shows that the numerical
+solution obtained is in very good agreement with theory.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/diag.pdf_t}
+  \caption{Velocity field obtained for the diagonal Poiseuille flow.}
+  \label{fig:diag-flow}
+\end{figure}
+
+These discrete boundary conditions were introduced by Ansumali \andal~in the
+context of entropic LBM (ELBM). It is shown (\cf \cite{Ansumali200266}) that the
+error made by the quadrature at the boundaries is the same as the error made in
+the fluid. This analysis is important because, unlike the distribution function
+of the fluid, the distribution function at the boundaries is not Gaussian, but
+is made of two Gaussians: one for the wall, at temperature $\theta_{W}$ and
+velocity $\V U_{W}$, and one for the fluid adjacent to the wall, whose
+temperature is $\theta(\vx_{W}) \ne \theta_{W}$ and whose velocity is
+$\vu(\vx_{W}) \ne \V U_{W}$. The distribution function therefore \textit{a
+  priori} has a discontinuity at the walls, and it is not obvious that a
+Gauss-Hermite quadrature is as well suited there as it is within the fluid.
+
+%\clearpage
+\subsection{Pressure boundary conditions}
+\label{sec:conditions-bords-pression}
+
+The boundary conditions presented here will be used for the simulations
+presented in section~\ref{sec:ecoulements-sous-pression}, where a gas flow
+through a long channel is driven by prescribed densities at the inlet and outlet
+of the channel.
+
+Recall that, in kinetic theory, the pressure of a dilute ideal gas is given by
+the relation $p = \rho \theta$, where $\rho$ is the density and
+$\theta = k_{B}T/m$. The pressure therefore depends on both the local density
+and the local temperature. Imposing a pressure on the boundary of the
+integration domain thus essentially amounts to imposing $\rho$ and $\theta$ on
+that boundary. However, doing only this is not enough. On the one hand, knowing
+the pressure being imposed tells us nothing about the value to give the
+macroscopic velocity on the boundary, so we will need to define a strategy for
+determining it. On the other hand, we must construct, from the values of the
+macroscopic fields, the distribution function associated with them. This task
+is not as simple as it seems. Indeed, the only distribution function that can
+be built unambiguously from a macroscopic state $(\rho,\vu,\theta)$ is the
+Maxwell-Boltzmann equilibrium distribution function, and nothing allows us to
+say \textit{a priori} that the distribution function is at equilibrium on the
+boundaries where a pressure value is imposed. These boundaries are not of the
+same type as those defined in the previous section: they are not walls, but
+mathematical limits imposed by the finite size of the integration domain. In
+other words, fluid is implicitly present beyond these boundaries, outside the
+domain. We must therefore account for its presence by correctly defining the
+distribution function on these boundaries.
+
+
+Let us start with the macroscopic fields $(\rho,\vu,\theta)$, leaving aside the
+kinetic aspect. As just stated, a boundary of the domain on which we seek to
+impose a pressure must be virtually open. The variation of the velocity field
+$\vu$ must therefore be zero, to a first approximation, across this boundary. If
+we call $\partial \Omega$ the boundary of the domain $\Omega$ on which we want to
+impose the pressure, then we must have:
+\begin{equation}
+  \label{eq:flux-nul}
+  \V n \cdot \left. \V \nabla u_{\alpha} \right|_{\partial \Omega} = 0,
+\end{equation}
+where $\V n$ is the vector normal to the boundary $\partial \Omega$.
+
+Consider then the discrete case shown in figure~\ref{fig:richardson}, where a
+boundary is placed on one of the nodes of a regular mesh with spacing
+$\delta x$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/richardson.pdf_t}
+  \caption{Mesh near a boundary. The boundary is at $x$. Two nodes must be
+    defined inside the wall, at $x+\delta x$ and $x+2\delta x$, to apply the
+    extrapolation.}
+  \label{fig:richardson}
+\end{figure}
+
+The solution to problem~(\ref{eq:flux-nul}) on this mesh is given by the
+so-called Richardson extrapolation procedure, whose principle is described
+below. For simplicity, we only consider the 1D case; the generalization to
+higher dimensions is straightforward and consists in applying the procedure to
+each component of the vector or tensor fields. Let us start by writing
+$u(x+\delta x)$ and $u(x+2\delta x)$ as third-order Taylor expansions:
+\begin{align}
+  \label{eq:ric1}
+  u(x+\delta x)  = & u(x) + \delta x\,u'(x) + \frac{\delta x^{2}}{2}u''(x) +
+  \co(\delta x^{3}),\\
+  \label{eq:ric2}
+  u(x+2\delta x) = & u(x) + 2\delta x\,u'(x) + \frac{4\delta
+    x^{2}}{2}u''(x) + \co(\delta x^{3}).
+\end{align}
+
+The condition that the field does not vary across the boundary
+(Eq.~\ref{eq:flux-nul}) imposes $u'(x)=0$. Hence, taking
+$4\times$(\ref{eq:ric1}) $-$ (\ref{eq:ric2}):
+\begin{equation}
+  \label{eq:rich}
+  u(x) = \frac{4}{3} u(x+\delta x) - \frac{1}{3} u(x+2\delta x).
+\end{equation}
+
+Knowing $u(x+\delta x)$ and $u(x+2\delta x)$, this expression allows us to
+impose $u(x)$ such that equation~(\ref{eq:flux-nul}) is satisfied.
+
+This expression, however, is not exactly the one we need, because we do not
+know the value of $u$ outside the domain, at $x+\delta x$ and $x+2\delta x$. This
+is why we will take the problem the other way around, assuming that the field
+$u$ is known inside the domain and seeking the value to impose on the boundary.
+We therefore place the boundary at $x+2\delta x$, as illustrated in
+figure~\ref{fig:richardson2}, where $u$ is known everywhere except on the
+boundary.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/richardson2.pdf_t}
+  \caption{Mesh near a boundary. The boundary is now at $x+2\delta x$.}
+  \label{fig:richardson2}
+\end{figure}
+
+Then, inverting equation~(\ref{eq:rich}), we have:
+\begin{equation}
+  \label{eq:rich-finale}
+  u(x+2\delta x) = 4\,u(x+\delta x) - 3\,u(x).
+\end{equation}
+
+This expression is used to extrapolate the velocity field from the fluid to the
+boundary on which the pressure is imposed.
+
+Note that this treatment is not restricted to the velocity field $\vu$: it is
+also possible to impose only the density on the boundary and to extrapolate the
+temperature field using relation~(\ref{eq:rich-finale}), in which case the
+pressure on the boundary will depend on the temperature imposed by the flow.
+
+Let us now turn to the kinetic part of the problem. The goal is to define the
+distribution function on a boundary of the domain where the macroscopic fields
+have been either imposed or extrapolated by the Richardson method described
+above. As briefly mentioned at the beginning of this section, from the
+macroscopic density, velocity, and temperature fields, we only know how to define
+unambiguously a single distribution function: the equilibrium one, $\feq$.
+However, imposing this distribution function on the boundaries considered here
+would destroy the non-equilibrium part ($f^{neq}$) of $f$, which, recall, has the
+form $f = \feq + f^{neq}$. The solution proposed here is to impose the
+equilibrium $\feq$ on the boundary and then to reintroduce the non-equilibrium
+component of the distribution function by extrapolating it, with the Richardson
+method, from the fluid to the boundary. Using the mesh shown in
+figure~\ref{fig:richardson2}, this procedure reads:
+\begin{equation}
+  \label{eq:rich-fneq}
+  f^{neq}(x+2\delta x) = 4\,f^{neq}(x+\delta x) - 3\,f^{neq}(x),
+\end{equation}
+with $f^{neq} = f - \feq$.
+
+The implementation of these boundary conditions is given in
+appendix~\ref{sec:maBLB-pois-pr}.
+
+\section{Quadratures and hybrid schemes}
+\label{sec:quadratures-et-sch{\'e}mas-de-transport}
+
+To complete the method, we must now determine a streaming scheme for the
+distribution function.
+
+Recall that the method presented here can be seen as a generalization of LBM, in
+the sense that we seek to compute the moments of the distribution function with
+Gauss-Hermite quadratures of arbitrary order, whereas LBM are built on
+third-order quadratures. For these LBM, there are thus 3 beams per direction,
+whose discrete velocities are the roots of the polynomial $\ch_{3}$, \ie
+$\{-\sqrt{3},0,\sqrt{3}\}$ in one dimension. This feature makes LBM particularly
+simple because, in this case, it is always possible to define space and time
+steps $\delta x$ and $\delta t$ such that the distance traveled by the beams in
+one time step equals the lattice spacing. Or, equivalently, to choose
+$\delta x = \delta t =1$ and to rescale the discrete velocities by the
+largest-magnitude velocity $v_{max}$\footnote{Doing so rescales the temperature
+  by $v_{max}^{2}$. In particular, the reference temperature becomes
+  $\hat \theta_{0} = \theta_{0}/v_{max}^{2}$.}. The streaming scheme is then
+simplified and consists of copying the distribution function from the current
+node to the node pointed to by the discrete velocity at which the beam
+propagates (streaming is then said to be of the \emph{cellular automaton}
+type). Unfortunately, such a streaming scheme no longer applies once the degree
+of the Gauss-Hermite quadrature exceeds 3. The reason is that the roots of the
+Hermite polynomials $\ch_{n}$ are irrational for $n>3$. Before turning to the
+streaming scheme, we begin by describing the Gauss-Hermite quadratures.
+
+\subsection{Pure quadratures}
+\label{sec:quadratures}
+
+Figures~\ref{fig:quad-pures-1D} and~\ref{fig:quad-pures-2D} show velocity sets in
+one and two dimensions, respectively. Figure~\ref{fig:quad-pures-1D} also shows,
+on the ordinate, the weights associated with each velocity. Note that increasing
+the order of the quadrature makes it possible, on the one hand, to better
+represent the ``bulk'' of the Maxwell-Boltzmann distribution (see
+figure~\ref{fig:quad-pures-1D}) and, on the other hand, in dimensions greater
+than 1, to increase the number of directions pointed to by the beams.
+
+\begin{figure}[h]
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H3.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H4.pdf_t}}
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H5.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H6.pdf_t}}
+
+    \caption{Examples of quadratures. The discrete velocities, roots of the
+      Hermite polynomials $\ch_{n}$, have been rescaled by the maximum velocity
+      $v_{max}(\ch_{n})$ so that the CFL criterion is satisfied by all beams for
+      $\delta x = \delta t = 1$. The Maxwell-Boltzmann distribution shown in
+      each graph has the rescaled temperature
+      $\hat \theta_{0} =  \theta_{0}/v^{2}_{max}(\ch_{n})$, $\theta_{0}$ being
+      the reference temperature of the system. Note that odd-order quadratures,
+      unlike even-order ones, have a zero-velocity beam with the largest weight.
+      As we will see, this feature influences the results produced by the
+      schemes generated by these different quadratures.}
+    \label{fig:quad-pures-1D}
+\end{figure}
+
+\begin{figure}[h]
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H3-2D.pdf_t}}\hfill
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H4-2D.pdf_t}}
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H5-2D.pdf_t}}\hfill
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H6-2D.pdf_t}}
+
+  \caption{Examples of velocity-space meshes in two dimensions. The discrete
+    velocities, roots of the Grad-Hermite polynomials $\V \ch_{n}$, have been
+    rescaled by the maximum velocity $v_{max}(\ch_{n})$ so that the CFL
+    criterion is satisfied by all beams for $\delta x = \delta t = 1$. They are
+    generated by taking all pairwise combinations of the one-dimensional
+    velocities. As in the one-dimensional case, odd-order quadratures include a
+    zero-velocity beam with the largest weight. Note that the velocity set built
+    on $\ch_{3}$ is identical to the $D_{2}Q_{9}$ of LBM.}
+  \label{fig:quad-pures-2D}
+\end{figure}
+
+It appears, however, that increasing the order of the quadrature quickly adds
+beams with very small weights; they will therefore carry very few particles, and
+one may wonder whether they really improve things. For example, the quadrature
+associated with $\ch_{6}$ (Fig.~\ref{fig:quad-pures-1D}(d)) has only 4 beams with
+truly significant weights (just like $\ch_{4}$ (Fig.~\ref{fig:quad-pures-1D}(b))),
+the two fastest beams of $\ch_{6}$ carrying very few particles. Since, in
+dimensions greater than one, the weights associated with the velocities are equal
+to the products of the weights of the 1D velocities combined to generate the 2D
+velocity, the weight of the beam with coordinates $(1,1)$ of $\ch_{6}$
+(Fig.~\ref{fig:quad-pures-2D}(d)), for example, will be even smaller.
+
+\subsection{Composite quadratures}
+\label{sec:quadratures-composites}
+
+
+To avoid introducing beams with weights that are too small, we propose to use a
+combination of low-order quadratures, for example $\ch_{3}$ and $\ch_{4}$, rather
+than a single high-order quadrature with an equivalent number of beams. Such
+\emph{composite quadratures} are shown in figure~\ref{fig:quad-compos}. Other
+combinations are possible, but here we restrict ourselves to those whose
+construction seemed most natural to us. These quadratures are made of two
+``pure'' quadratures of successive orders $n$ and $n+1$ and are denoted
+$\ch_{n|n+1}$.
+
+The construction of the composite quadrature $\ch_{n|n+1}$ is relatively simple.
+It consists in building the quadratures $\ch_{n}$ and $\ch_{n+1}$ in the desired
+dimension, rescaling the velocities of each by the largest-magnitude velocity
+$v_{max}(\ch_{n+1})$, and finally dividing the weights $\omega_{i}$ of each by 2.
+The weights of the resulting composite quadrature therefore always sum to one,
+just as for the original quadratures. The discrete velocities are thus those of
+the two quadratures taken independently. All the beams interact when the
+collisions are applied.
+
+Figure~\ref{fig:quad-compos} shows the composite quadratures $\ch_{3|4}$ and
+$\ch_{4|5}$ in one and two dimensions. Comparing them with the pure quadratures
+shown in figures~\ref{fig:quad-pures-1D} and~\ref{fig:quad-pures-2D} shows that,
+for an equivalent number of beams, this combination procedure provides a much
+better sampling of the Maxwell-Boltzmann distribution. Note that, with the
+construction defined here, all composite quadratures have a zero-velocity beam,
+unlike pure quadratures, for which the existence of this beam depends on their
+parity.
+
+In the applications part (\cf chapter~\ref{chap:applications}), we will
+systematically analyze the results obtained with pure and composite
+quadratures. We will then see that the $\ch_{4|5}$ quadrature appears to be
+nearly optimal within the framework we have set ourselves, \ie for simulating
+flows with Knudsen numbers in the range $0.0001 < K_{n} < 10$. Composite
+quadratures indeed give much better results than pure quadratures; however, the
+improvements brought by the composite quadratures $\ch_{n|n+1}$ for $n>4$ are
+only minor.
+
+\begin{figure}[h]
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H3-4.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H34-2D.pdf_t}}
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H4-5.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H45-2D.pdf_t}}
+
+    \caption{Examples of composite quadratures. The discrete velocities, roots of
+      the Hermite polynomials $\ch_{n}$ and $\ch_{n+1}$, have been rescaled by
+      the maximum velocity $v_{max}(\ch_{n+1})$ so that the CFL criterion is
+      satisfied by all beams for $\delta x = \delta t = 1$. Note that, for an
+      equivalent number of beams, composite quadratures discretize the ``bulk''
+      of the Maxwell-Boltzmann distribution function more finely (compare, for
+      example, $\ch_{3|4}$ in Fig.~(a) with $\ch_{6}$ in
+      Fig.~\ref{fig:quad-pures-1D}(d)).}
+    \label{fig:quad-compos}
+\end{figure}
+
+\clearpage
+\section{Streaming scheme}
+\label{sec:transport}
+
+Since the discrete velocities introduced by Gauss-Hermite quadratures are not
+rational, we have to consider a more complex streaming scheme than the one
+adopted for LBM-type schemes, in which the distribution function moves from one
+lattice node to another in one time step.
+
+The problem addressed here is that of solving the streaming part of the
+Boltzmann-BGK equation:
+\begin{equation}
+  \label{equ:boltzmann-transp}
+  \drt f_{i} + \hat v_{i} \,\partial_{x} f_{i} = 0.
+\end{equation}
+Collisions are not considered here because streaming and collisions are
+decoupled and can therefore be treated separately.
+
+Time and configuration space are divided uniformly, with steps $\delta t$ and
+$\delta x$, respectively. Velocity space, for its part, is discretized according
+to the velocities $\vv_{i}$ imposed by the quadratures presented in the previous
+section. We have set $\hat v_{i} = v_{i}/v_{max}$, where $v_{max}$ is the
+largest-magnitude velocity. Since the quadrature nodes are the roots of the
+Hermite polynomials, whose values are irrational, we cannot perform streaming
+with a cellular-automaton-type scheme, and we will have to interpolate the
+distribution function between lattice nodes. Many schemes can do
+this\footnote{The codes given in appendix~\ref{chap:Codes} implement two
+  streaming schemes. The maBLB library (appendix~\ref{sec:maBLB}) implements the
+  different flux limiters presented here. In the 1D codes
+  (appendix~\ref{sec:Mise-en-oeuvre-1D}), streaming is performed by a spectral
+  method (using the Fourier transform). Streaming by Fourier transform is not
+  developed in this thesis.}.
+
+Let us begin by presenting the simplest of these schemes, called
+\emph{upwind}, which is illustrated in figure~\ref{fig:upwind}. It simply
+consists in interpolating the field to be transported (here, the distribution
+function) with an affine function. It is therefore a first-order streaming
+scheme. In figure~\ref{fig:upwind}, the discrete distribution function $f_{i}$
+is transported at velocity $C_{O} = (|v_{i}|/v_{max})\times (\delta x/\delta t)$
+over one time step $\delta t$. The goal is to determine the value to assign to
+the distribution function at point $x$ after streaming. When
+$C_{O}\delta t \ne \delta x$, this value is not known, so the upwind scheme
+evaluates the function at $x - C_{O}\delta t$ through its first-order
+interpolation, represented by the straight line in figure~\ref{fig:upwind}. To
+simplify notation, we set $\delta x = \delta t = 1$ from now on; since
+$|\hat v_{i}| =|v_{i}|/v_{max} \le 1$, this choice ensures that the CFL criterion
+is satisfied for all beams. The upwind scheme then reads:
+\begin{equation}
+  \label{eq:upwind}
+  \begin{cases}
+    f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x, t) - f_{i}(x-1, t)\right]
+    & \mathrm{if\ }\hat v_{i} \ge 0\\
+    f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x, t) - f_{i}(x+1, t)\right]
+    & \mathrm{if\ }\hat v_{i} \le 0
+  \end{cases}
+\end{equation}
+This scheme is not symmetric, and the rule to apply depends on the sign of the
+velocity.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/boltzmann-sur-reseau/upwind.pdf_t}
+  \caption{The upwind streaming scheme. The discrete velocity $v_{i}$ is one of
+    the roots of the Hermite polynomial associated with the quadrature (\cf
+    previous subsection) and $v_{max}$ is the discrete velocity of largest
+    magnitude, so $|v_{i}|/v_{max} \le 1$. The ratio $\delta x/\delta t$ is the
+    lattice velocity. The product $(|v_{i}|/v_{max})\times (\delta x/\delta t)$,
+    denoted $C_{O}$, is the \emph{Courant} number; it defines a stability
+    criterion for the schemes, the CFL criterion: $C_{O}\le 1$. }
+  \label{fig:upwind}
+\end{figure}
+
+The same procedure with interpolation by a second-degree polynomial, which
+therefore requires three points, yields a second-order streaming scheme called
+the \emph{Lax-Wendroff scheme}. Unlike the upwind scheme, it is symmetric and
+reads:
+\begin{align}
+  \label{eq:lax}
+  \nonumber
+    f_{i}(x, t + 1)= f_{i}(x, t) &+ \frac{|\hat v_{i}|}{2}\left[f_{i}(x-1, t) - f_{i}(x+1,
+      t)\right]\\
+    &+ \frac{\hat v^{2}_{i}}{2}\left[f_{i}(x-1, t) - 2\,f_{i}(x, t) +
+    f_{i}(x+1, t) \right].
+\end{align}
+
+Although this is not shown in this thesis, neither the upwind scheme
+(Eq.~(\ref{eq:upwind})) nor the Lax-Wendroff scheme (Eq.~(\ref{eq:lax})) is
+good enough for the problems we seek to solve. The upwind scheme has significant
+numerical diffusion, whereas the Lax-Wendroff scheme is very dispersive (it
+produces waves). These characteristics have different effects depending on the
+Knudsen number of the simulated flow. At small Knudsen numbers, typically for
+$K_{n}<0.01$, the Lax-Wendroff scheme is very stable and gives very good
+results, compared, for example, to the analytical solution for Poiseuille flow.
+The upwind scheme, on the other hand, is very unstable at small Knudsen numbers,
+and the reason for this instability is unfortunately poorly understood. At large
+Knudsen numbers, typically for $K_{n} > 0.3$, the trend reverses: the
+Lax-Wendroff scheme becomes very unstable, whereas the upwind scheme stabilizes
+and gives good results. This observation has a simple explanation. At large
+Knudsen numbers, collisions are infrequent, and the evolution of the
+distribution function becomes essentially pure streaming. The defects of the
+streaming schemes are therefore free to manifest themselves; in particular, the
+oscillations produced by the Lax-Wendroff scheme can grow, making the simulation
+unstable. Conversely, the numerical diffusion introduced by the upwind scheme
+tends to stabilize the simulation by introducing, in a sense, collisions.
+Starting from the observations at large Knudsen numbers, whose interpretation is
+simple, we can propose explanations for the behavior observed at small Knudsen
+numbers. We can indeed assume that the stability of the Lax-Wendroff scheme is
+improved there by collisions, which tend to destroy the oscillations produced by
+dispersion. Finally, we can assume that the diffusion introduced by the upwind
+scheme, which acts like collisions, makes the simulation unstable by driving the
+effective viscosity of the simulated fluid to zero, or even to negative values,
+since the viscosity depends on the relaxation time to equilibrium.
+
+Given the strengths and weaknesses of the two streaming schemes discussed above,
+we turn to a class of streaming schemes that combines them judiciously:
+\emph{flux limiters}. We will not go into the details of how these schemes are
+derived and will only give their expression:
+\begin{align}
+  \label{eq:flux-lim}
+  \nonumber
+  &f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x-1, t) - f_{i}(x+1, t)\right]\\
+  &- \frac{|\hat v_{i}|}{2}(1-|\hat v_{i}|)\left\{ \psi(r_{a})\left[f_{i}(x+1,
+      t) - f_{i}(x, t) \right] - \psi(r_{b})\left[f_{i}(x,
+      t)- f_{i}(x-1, t) \right]\right\},
+\end{align}
+where
+\begin{align}
+  \label{eq:ra}
+  r_{a} &= \frac{f_{i}(x, t) - f_{i}(x-1, t)}{f_{i}(x+1, t) - f_{i}(x, t)},\\
+  \label{eq:rb}
+  r_{b} &= \frac{f_{i}(x-1, t) - f_{i}(x+2, t)}{f_{i}(x, t) - f_{i}(x-1, t)}
+\end{align}
+and where the function $\psi$ is called the flux limiter.
+
+In the following subsection, we use a few tests to determine which function
+$\psi$, and hence which flux-limiter scheme, performs best for our problem. For
+more details on streaming schemes, see, for example,~\cite{Toro1999}.
+
+\subsubsection{Choice of flux limiter}
+\label{sec:transport-choix-limiteur-flux}
+
+Three flux limiters are tested here. The chosen test case is plane Poiseuille
+flow driven by an external force, a problem also studied in the next chapter
+(section~\ref{sec:paradoxe-de-knudsen}). The idea is to compare the results
+obtained with the lattice Boltzmann method based on the $\ch_{4|5}$ quadrature,
+for different spatial discretizations (finer or coarser mesh) and for different
+Knudsen numbers.
+
+The flux limiters tested are the following:
+\begin{itemize}
+\item Superbee: $\psi(r) = max(0,\,max(min(2\,r,1),\,min(r,\,2))$,
+\item Koren: $\psi(r) = max(0,\,min(min(2\,r,(2+r)/3),\,2)$,
+\item Minmod: $\psi(r) = max(0,\,min(r,1))$.\\
+\end{itemize}
+
+The results obtained, for Knudsen numbers between $0.001$ and $8.192$, are shown
+in figures~\ref{fig:limiteur-de-flux-a} and~\ref{fig:limiteur-de-flux-b}. The
+number of discretization points $L$ is 15 for the left column and 40 for the
+right column.
+
+These results show that, at large Knudsen numbers
+(Fig.~\ref{fig:limiteur-de-flux-b}), the three flux limiters give almost
+identical results for both discretizations, $L=15$ and $L=40$.
+
+For a smaller Knudsen number, corresponding to the slip regime
+(Fig.~\ref{fig:limiteur-de-flux-a}(e)-(f)), a slight difference appears between
+the flux limiters, but only for the coarsest discretization.
+
+Marked differences only appear in the hydrodynamic regime
+(Fig.~\ref{fig:limiteur-de-flux-a}(a)-(d)). In particular, for the finest
+discretization, $L=40$, the Koren limiter performs best, especially for
+$K_{n}=0.001$. For the coarse discretization, with $L=15$ and $K_{n}=0.001$, none
+of the limiters is good, and Superbee is unstable (which is why the solution is
+not shown in figure~\ref{fig:limiteur-de-flux-a}(a) for this limiter). These
+observations lead us to conclude that the Koren limiter is the best suited to
+our problem.
+
+When designing a simulation, one must therefore simply make sure that the
+discretization of the smallest confining structure is fine enough, given the
+local Knudsen number. Since the mesh of configuration space is uniform, the large
+structures, in which the Knudsen number is smaller, will naturally be
+discretized with a larger number of points.
+
+\begin{figure}[h]
+    \subfigure[$K_{n} = 0.001$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn001.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0.001$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn001.pdf_t}}}
+
+    \subfigure[$K_{n} = 0.008$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn008.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0.008$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn008.pdf_t}}}
+
+    \subfigure[$K_{n} = 0.128$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn0128.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0.128$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn0128.pdf_t}}}
+
+    \caption{Comparison of the velocity fields obtained with the superbee,
+      Koren, and minmod flux limiters for plane Poiseuille flow. Each row of
+      graphs corresponds to one value of the Knudsen number, with
+      discretizations of $15\times 4$ and $40\times 4$ for the left and right
+      columns, respectively. \quad (\textbf{Continued in
+        figure~\ref{fig:limiteur-de-flux-b}.})}
+  \label{fig:limiteur-de-flux-a}
+\end{figure}
+
+\begin{figure}[h]
+    \subfigure[$K_{n} = 1.024$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn1024.pdf_t}}}\quad
+    \subfigure[$K_{n} = 1.024$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn1024.pdf_t}}}
+
+    \subfigure[$K_{n} = 8.192$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn8192.pdf_t}}}\quad
+    \subfigure[$K_{n} = 8.192$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn8192.pdf_t}}}
+
+    \caption{(\textbf{Continued from figure~\ref{fig:limiteur-de-flux-a}}) \quad}
+  \label{fig:limiteur-de-flux-b}
+\end{figure}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

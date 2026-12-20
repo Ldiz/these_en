@@ -1,0 +1,18 @@
+# LaTeX : fichiers générés
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.toc
+*.out
+*.log
+*.synctex.gz
+build/
+these.pdf
+these.ps
+
+# Compilation C++
+*.o

@@ -1,0 +1,428 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{///\ $\backslash$file}\hlstd{\ \ \ }\hlslc{lattice.hpp}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{///\ $\backslash$author\ Léonard\ de\ Izarra\ $<$leonardizarra@gmail.com$>$}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{///\ $\backslash$date}\hlstd{\ \ \ }\hlslc{Tue\ Jun\ 22\ 18:47:01\ 2010}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\\
+\hllin{\ \ \ \ 5\ }\hlppc{\#ifndef\ \textunderscore LATTICE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlppc{\#define\ \textunderscore LATTICE\textunderscore H\textunderscore }\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\\
+\hllin{\ \ \ \ 8\ }\hlppc{\#include\ }\hlpps{"globals.hpp"}\hlppc{}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\hlppc{\#include\ }\hlpps{"node.hpp"}\hlppc{}\\
+\hllin{\ \ \ 10\ }\hlstd{}\hlppc{\#include\ }\hlpps{"vspace.hpp"}\hlppc{}\\
+\hllin{\ \ \ 11\ }\hlstd{}\\
+\hllin{\ \ \ 12\ }\hlslc{///\ $\backslash$class\ Lattice\ }\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlslc{///\ Structurally,\ it's\ an\ array\ of\ nodes.}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore D\ the\ dimension\ of\ the\ simulation.}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlslc{///\ $\backslash$param\ T\textunderscore N\ Total\ number\ of\ beams.}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlkwc{template}\hlstd{}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{T\textunderscore N}\hlopt{$>$\ }\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlkwc{class\ }\hlstd{Lattice\ }\hlopt{\{}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlkwc{public}\hlstd{}\hlopt{:}\\
+\hllin{\ \ \ 19\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ Ctor.}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwd{Lattice\ }\hlstd{}\hlopt{()\ :\ }\hlstd{}\hlkwd{m\textunderscore cbuf\ }\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{),\ }\hlstd{}\hlkwd{m\textunderscore obuf\ }\hlstd{}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ \{\ \}}\\
+\hllin{\ \ \ 21\ }\hlstd{\\
+\hllin{\ \ \ 22\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dtor.}\\
+\hllin{\ \ \ 23\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{$\sim$}\hlstd{}\hlkwd{Lattice\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 27\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{delete\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]};\ }\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{delete\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]};}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ \ 31\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX}\\
+\hllin{\ \ \ 32\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ $\sim$Lattice()}\\
+\hllin{\ \ \ 33\ }\hlstd{\\
+\hllin{\ \ \ 34\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Dimensionality\ of\ the\ simulation.}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{}\hlkwd{dimension\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{T\textunderscore D}\hlopt{;\ }\\
+\hllin{\ \ \ 37\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 38\ }\hlstd{\\
+\hllin{\ \ \ 39\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Total\ number\ of\ beams.}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{}\hlkwd{nbeams\ }\hlstd{}\hlopt{()\ \{\ }\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{T\textunderscore N}\hlopt{;\ }\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 43\ }\hlstd{\\
+\hllin{\ \ \ 44\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Size\ accessor.}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ $\backslash$pre\ 0\ $<$\ $\backslash$a\ axis\ $<$\ T\textunderscore D}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{}\hlkwd{size\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{axis}\hlopt{{]};}\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 49\ }\hlstd{\\
+\hllin{\ \ \ 50\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Total\ number\ of\ nodes\ in\ the\ simulation.}\\
+\hllin{\ \ \ 51\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{}\hlkwd{population\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}.}\hlstd{}\hlkwd{num\textunderscore elements}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ \ 54\ }\hlstd{\\
+\hllin{\ \ \ 55\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Node\ type\ accessor.}\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlstd{\ \ }\hlstd{node\textunderscore type\ }\hlkwd{type}\hlstd{\ \ }\hlkwd{}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return}\hlstd{\ \ }\hlkwa{}\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ \ 58\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ type\ ()}\\
+\hllin{\ \ \ 59\ }\hlstd{\\
+\hllin{\ \ \ 60\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Load\ the\ velocity\ space\ discretisation\ created\ with\ the\ "vsforge"\ tool.}\\
+\hllin{\ \ \ 61\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{load\textunderscore velocity\textunderscore space\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{inputFile}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 62\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ \ 63\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ \ 64\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{load}\hlstd{}\hlopt{(}\hlstd{inputFile}\hlopt{);}\\
+\hllin{\ \ \ 66\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{load}\hlstd{}\hlopt{(}\hlstd{inputFile}\hlopt{);\ }\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX}\\
+\hllin{\ \ \ 70\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ load\textunderscore velocity\textunderscore space()}\\
+\hllin{\ \ \ 71\ }\hlstd{\\
+\hllin{\ \ \ 72\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Load\ the\ geometry\ created\ with\ the\ the\ Geom\ class,\ cf.\ geometry.hpp.}\\
+\hllin{\ \ \ 73\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{load\textunderscore geometry\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{const\ char}\hlstd{}\hlopt{{*}\ }\hlstd{inputFile}\hlopt{)\ \{\ }\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{stringstream\ fileName}\hlopt{;\ }\hlstd{fileName\ }\hlopt{$<$$<$\ }\hlstd{inputFile}\hlopt{;}\\
+\hllin{\ \ \ 75\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{fstream\ in}\hlopt{;\ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{open}\hlstd{}\hlopt{(}\hlstd{fileName}\hlopt{.}\hlstd{}\hlkwd{str}\hlstd{}\hlopt{().}\hlstd{}\hlkwd{c\textunderscore str}\hlstd{}\hlopt{(),\ }\hlstd{std}\hlopt{::}\hlstd{fstream}\hlopt{::}\hlstd{in}\hlopt{);}\\
+\hllin{\ \ \ 76\ }\hlstd{\\
+\hllin{\ \ \ 77\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ Read\ sizes\ of\ the\ simulation.}\\
+\hllin{\ \ \ 78\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}}\hlstd{\ \ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}}\hlstd{\ \ }\hlopt{$>$$>$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ \ 79\ }\hlstd{\\
+\hllin{\ \ \ 80\ }}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{]}{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{]}{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}{]});}\\
+\hllin{\ \ \ 81\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}.}\hlstd{}\hlkwd{resize}\hlstd{}\hlopt{(}\hlstd{boost}\hlopt{::}\hlstd{extents}\hlopt{{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{]}{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{]}{[}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]}{]});}\\
+\hllin{\ \ \ 82\ }\hlstd{\\
+\hllin{\ \ \ 83\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Nodes\ differentiation\ {-}{-}\ cf.\ node\textunderscore type\ in\ globals.hpp.}\\
+\hllin{\ \ \ 84\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ \ 85\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ \ 86\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{!=\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ \ 87\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{value}\hlopt{;\ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{value}\hlopt{;}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{switch\ }\hlstd{}\hlopt{(}\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ \ 89\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{case\ }\hlstd{Solid\ }\hlopt{:\ \{}\\
+\hllin{\ \ \ 90\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Solid\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\\
+\hllin{\ \ \ 91\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Solid\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\\
+\hllin{\ \ \ 92\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{break}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 93\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ case\ Solid}\\
+\hllin{\ \ \ 94\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{case\ }\hlstd{Fluid\ }\hlopt{:\ \{}\\
+\hllin{\ \ \ 95\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Fluid\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\\
+\hllin{\ \ \ 96\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Fluid\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ \ 97\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{break}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 98\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ case\ Fluid}\\
+\hllin{\ \ \ 99\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{case\ }\hlstd{Bound\ }\hlopt{:\ \{}\\
+\hllin{\ \ 100\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Bound\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\\
+\hllin{\ \ 101\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}\ =\ }\hlstd{}\hlkwa{new\ }\hlstd{Bound\textunderscore Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,}\hlstd{T\textunderscore N}\hlopt{$>$;}\\
+\hllin{\ \ 102\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlslc{///\ If\ the\ node\ is\ a\ boundary\ node,\ then\ we\ read\ }\\
+\hllin{\ \ 103\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlslc{///\ his\ normal\ vector\ from\ the\ file.}\\
+\hllin{\ \ 104\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{axis\ }\hlopt{$<$\ }\hlstd{T\textunderscore D}\hlopt{;\ ++}\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 105\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{normal}\hlopt{;\ }\hlstd{in\ }\hlopt{$>$$>$\ }\hlstd{normal}\hlopt{;}\\
+\hllin{\ \ 106\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore normal}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{normal}\hlopt{);}\\
+\hllin{\ \ 107\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore normal}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{normal}\hlopt{);}\\
+\hllin{\ \ 108\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 109\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{break}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 110\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ case\ Bound}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 111\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{default\ }\hlstd{}\hlopt{:\ \{}\\
+\hllin{\ \ 112\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{std}\hlopt{::}\hlstd{cout\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"Erreur:\ Node\ type\ "}\hlstd{\ }\hlopt{$<$$<$\ }\hlstd{value\ }\hlopt{$<$$<$\ }\hlstd{}\hlstr{"\ don't\ exist}\hlesc{$\backslash$n}\hlstr{"}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 113\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwd{exit}\hlstd{}\hlopt{(}\hlstd{}\hlnum{8}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 114\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ default}\\
+\hllin{\ \ 115\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ switch}\\
+\hllin{\ \ 116\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ 117\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 118\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX}\\
+\hllin{\ \ 119\ }\hlstd{\\
+\hllin{\ \ 120\ }}\hlstd{\ \ \ \ }\hlstd{in}\hlopt{.}\hlstd{}\hlkwd{close}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 121\ }\hlstd{\\
+\hllin{\ \ 122\ }}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ load\textunderscore geometry\ ()}\\
+\hllin{\ \ 123\ }\hlstd{\\
+\hllin{\ \ 124\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Sets\ f\ to\ equilibrium\ on\ each\ nodes\ of\ the\ two\ buffers.}\\
+\hllin{\ \ 125\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f2feq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{\ }\\
+\hllin{\ \ 126\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 127\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore feq\ }\hlopt{=\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 128\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq}\hlopt{);\ }\\
+\hllin{\ \ 129\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq}\hlopt{);}\\
+\hllin{\ \ 130\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 131\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore f2feq\ (x,y,z)}\\
+\hllin{\ \ 132\ }\hlstd{\\
+\hllin{\ \ 133\ }}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore fInPrX\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{\ }\\
+\hllin{\ \ 134\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 135\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore feq\ }\hlopt{=\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 136\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore fneq1\ }\hlopt{=\ }\hlstd{}\hlnum{4}\hlstd{}\hlopt{.{*}(}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{+}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{)\ {-}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{+}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{))\ {-}}\\
+\hllin{\ \ 137\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{.{*}(}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{+}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{)\ {-}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{+}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{))\ ;}\\
+\hllin{\ \ 138\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq\ }\hlopt{+\ }\hlstd{a\textunderscore fneq1}\hlopt{);\ }\\
+\hllin{\ \ 139\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq\ }\hlopt{+\ }\hlstd{a\textunderscore fneq1}\hlopt{);}\\
+\hllin{\ \ 140\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 141\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore fInPrX\ (x,y,z)}\\
+\hllin{\ \ 142\ }\hlstd{\\
+\hllin{\ \ 143\ }}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore fOutPrX\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 144\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 145\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore feq\ }\hlopt{=\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{);\ }\\
+\hllin{\ \ 146\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a\textunderscore fneq1\ }\hlopt{=\ }\hlstd{}\hlnum{4}\hlstd{}\hlopt{.{*}(}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{)\ {-}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{))\ {-}\ }\\
+\hllin{\ \ 147\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{.{*}(}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{)\ {-}\ }\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{iX}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,\ }\hlstd{iY}\hlopt{,\ }\hlstd{iZ}\hlopt{,\ }\hlstd{index}\hlopt{));}\\
+\hllin{\ \ 148\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq\ }\hlopt{+\ }\hlstd{a\textunderscore fneq1}\hlopt{);\ }\\
+\hllin{\ \ 149\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{a\textunderscore feq\ }\hlopt{+\ }\hlstd{a\textunderscore fneq1}\hlopt{);}\\
+\hllin{\ \ 150\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 151\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore fOutPrX\ (x,y,z)}\\
+\hllin{\ \ 152\ }\hlstd{\\
+\hllin{\ \ 153\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ accessor.\ }\\
+\hllin{\ \ 154\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 155\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 156\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ f\ ()}\\
+\hllin{\ \ 157\ }\hlstd{\\
+\hllin{\ \ 158\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Distribution\ function\ setter.\ }\\
+\hllin{\ \ 159\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore f\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 160\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,\ }\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 161\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore f\ ()}\\
+\hllin{\ \ 162\ }\hlstd{\\
+\hllin{\ \ 163\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ accessor.}\\
+\hllin{\ \ 164\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 165\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{rho0}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 166\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho0\ ()}\\
+\hllin{\ \ 167\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 168\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ density\ setter.}\\
+\hllin{\ \ 169\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 170\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore rho0}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 171\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore rho0}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 172\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$}\hlstd{\ \ }\hlslc{set\textunderscore rho0\ ()}\\
+\hllin{\ \ 173\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 174\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 175\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 176\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{rho}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 177\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ rho\ ()}\\
+\hllin{\ \ 178\ }\hlstd{\\
+\hllin{\ \ 179\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Density\ setter.}\\
+\hllin{\ \ 180\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore rho\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 181\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore rho}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 182\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore rho}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 183\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore rho\ ()}\\
+\hllin{\ \ 184\ }\hlstd{\\
+\hllin{\ \ 185\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 186\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 187\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{u}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{);}\\
+\hllin{\ \ 188\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ u\ ()}\\
+\hllin{\ \ 189\ }\hlstd{\\
+\hllin{\ \ 190\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Macroscopic\ velocity\ setter.}\\
+\hllin{\ \ 191\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore u\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{\ }\\
+\hllin{\ \ 192\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore u}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 193\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore u}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 194\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore u\ ()}\\
+\hllin{\ \ 195\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 196\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ accessor.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 197\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 198\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{theta}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 199\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta\ ()}\\
+\hllin{\ \ 200\ }\hlstd{\\
+\hllin{\ \ 201\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Temperature\ setter.}\\
+\hllin{\ \ 202\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore theta\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 203\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore theta}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 204\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore theta}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 205\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta\ ()}\\
+\hllin{\ \ 206\ }\hlstd{\\
+\hllin{\ \ 207\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Reference\ temperature\ accessor.}\\
+\hllin{\ \ 208\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{theta0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 209\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{theta0}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 210\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ theta0\ ()}\\
+\hllin{\ \ 211\ }\hlstd{\\
+\hllin{\ \ 212\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ accessor.}\\
+\hllin{\ \ 213\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{)\ \{}\\
+\hllin{\ \ 214\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{Fext}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{);}\\
+\hllin{\ \ 215\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ Fext\ ()}\\
+\hllin{\ \ 216\ }\hlstd{\\
+\hllin{\ \ 217\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ External\ force\ setter.}\\
+\hllin{\ \ 218\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore Fext\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{axis}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 219\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore Fext}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 220\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore Fext}\hlstd{}\hlopt{(}\hlstd{axis}\hlopt{,\ }\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 221\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore Fext\ ()}\\
+\hllin{\ \ 222\ }\hlstd{\\
+\hllin{\ \ 223\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ frequency\ accessor.}\\
+\hllin{\ \ 224\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{omega\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 225\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{omega}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 226\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ omega\ ()}\\
+\hllin{\ \ 227\ }\hlstd{\\
+\hllin{\ \ 228\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collision\ frequency\ setter.}\\
+\hllin{\ \ 229\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{set\textunderscore omega0\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{double\ }\hlstd{value}\hlopt{)\ \{}\\
+\hllin{\ \ 230\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore omega0}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 231\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{set\textunderscore omega0}\hlstd{}\hlopt{(}\hlstd{value}\hlopt{);}\\
+\hllin{\ \ 232\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ set\textunderscore omega\ ()}\\
+\hllin{\ \ 233\ }\hlstd{\\
+\hllin{\ \ 234\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ macroscopic\ fields\ from\ distribution\ function\ }\\
+\hllin{\ \ 235\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ on\ every\ nodes\ of\ the\ current\ buffer.}\\
+\hllin{\ \ 236\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{)\ \{}\\
+\hllin{\ \ 237\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{compute\textunderscore macros}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 238\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore macros\ ()}\\
+\hllin{\ \ 239\ }\hlstd{\\
+\hllin{\ \ 240\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ equilibrium\ distribution\ function\ from\ macroscopic\ fields\ (Momenta).}\\
+\hllin{\ \ 241\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{compute\textunderscore eq\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{,\ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{)\ \{\ }\\
+\hllin{\ \ 242\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{compute\textunderscore eq}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 243\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ compute\textunderscore eq\ ()}\\
+\hllin{\ \ 244\ }\hlstd{\\
+\hllin{\ \ 245\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Compute\ macroscopic\ fields\ on\ every\ nodes\ of\ the\ current\ buffer.}\\
+\hllin{\ \ 246\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{compute\textunderscore macros\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 247\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ 248\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ 249\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{}\hlstd{\ \ \ }\hlopt{}\\
+\hllin{\ \ 250\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{compute\textunderscore macros}\hlstd{}\hlopt{();\ }\\
+\hllin{\ \ 251\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ 252\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 253\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX\ }\\
+\hllin{\ \ 254\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$}\hlstd{\ \ }\hlslc{compute\textunderscore macros\ ()}\\
+\hllin{\ \ 255\ }\hlstd{\\
+\hllin{\ \ 256\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Simulation\ step\ procedure.}\\
+\hllin{\ \ 257\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{propagate\textunderscore and\textunderscore collide\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 258\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{propagate}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 259\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{compute\textunderscore macros}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 260\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{collide}\hlstd{}\hlopt{();\ }\\
+\hllin{\ \ 261\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ propagate\textunderscore and\textunderscore collide\ ()}\\
+\hllin{\ \ 262\ }\hlstd{\\
+\hllin{\ \ 263\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Collisions.}\\
+\hllin{\ \ 264\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{collide\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 265\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ 266\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ 267\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{}\hlstd{\ \ \ }\hlopt{}\\
+\hllin{\ \ 268\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{collide}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 269\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ 270\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 271\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX\ }\\
+\hllin{\ \ 272\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ collide\ ()}\\
+\hllin{\ \ 273\ }\hlstd{\\
+\hllin{\ \ 274\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Buffer\ swapping\ {-}{-}\ double\ buffering.}\\
+\hllin{\ \ 275\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{swap\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 276\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore cbuf\ }\hlopt{+=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{;\ }\hlstd{m\textunderscore cbuf\ }\hlopt{\%=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 277\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{m\textunderscore obuf\ }\hlopt{+=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{;\ }\hlstd{m\textunderscore obuf\ }\hlopt{\%=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 278\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ swap()}\\
+\hllin{\ \ 279\ }\hlstd{\\
+\hllin{\ \ 280\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Flux\ limiter's\ Psi\ function.}\\
+\hllin{\ \ 281\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{double\ }\hlstd{}\hlkwd{psi}\hlstd{}\hlopt{(}\hlstd{}\hlkwb{double\ }\hlstd{r}\hlopt{)\ \{}\\
+\hllin{\ \ 282\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ Minmod\ }\\
+\hllin{\ \ 283\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//return\ std::max(0.,std::min(1.,r));}\\
+\hllin{\ \ 284\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ Superbee}\\
+\hllin{\ \ 285\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//return\ std::max(0.,std::max(std::min(2.{*}r,1.),std::min(r,2.)));}\\
+\hllin{\ \ 286\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ Koren}\\
+\hllin{\ \ 287\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{return\ }\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{max}\hlstd{}\hlopt{(}\hlstd{}\hlnum{0}\hlstd{}\hlopt{.,}\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{min}\hlstd{}\hlopt{(}\hlstd{std}\hlopt{::}\hlstd{}\hlkwd{min}\hlstd{}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.{*}}\hlstd{r}\hlopt{,(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.+}\hlstd{r}\hlopt{)/}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.),}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.));}\\
+\hllin{\ \ 288\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ MC}\\
+\hllin{\ \ 289\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//return\ std::max(0.,std::min(std::min(2.{*}r,.5{*}(1.+r)),2.));}\\
+\hllin{\ \ 290\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ psi()}\\
+\hllin{\ \ 291\ }\hlstd{\\
+\hllin{\ \ 292\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Propagation.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 293\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{void\ }\hlstd{}\hlkwd{propagate\ }\hlstd{}\hlopt{()\ \{}\\
+\hllin{\ \ 294\ }\hlstd{\\
+\hllin{\ \ 295\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Transport\ along\ X.}\\
+\hllin{\ \ 296\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ 297\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ 298\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{}\hlstd{\ \ \ \ \ }\hlopt{}\\
+\hllin{\ \ 299\ }\hlstd{\\
+\hllin{\ \ 300\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ currentNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 301\ }\hlstd{\\
+\hllin{\ \ 302\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{currentNode\ }\hlopt{!=\ }\hlstd{Solid}\hlopt{)\ \{}\\
+\hllin{\ \ 303\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 304\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index\ }\hlopt{=\ }\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 305\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 306\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{vu\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{vunit}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 307\ }\hlstd{\\
+\hllin{\ \ 308\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{next}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{iX\ }\hlopt{+\ }\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ 309\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ nextNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{next}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 310\ }\hlstd{\\
+\hllin{\ \ 311\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{pre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{iX\ }\hlopt{{-}\ }\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};}\hlstd{\ \ \ }\hlopt{}\\
+\hllin{\ \ 312\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ preNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{pre}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 313\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 314\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{pre2}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{iX\ }\hlopt{{-}\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ 315\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ pre2Node\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{pre2}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 316\ }\hlstd{\\
+\hllin{\ \ 317\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fnext\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{next}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);\ }\\
+\hllin{\ \ 318\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{f\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 319\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fpre\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{pre}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);\ }\\
+\hllin{\ \ 320\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fpre2\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{pre2}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 321\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 322\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{preNode\ }\hlopt{==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ (}\hlstd{preNode\ }\hlopt{==\ }\hlstd{Bound\ }\hlopt{\&\&\ (}\hlstd{iX\ }\hlopt{==\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{\textbar \textbar \ }\hlstd{iX\ }\hlopt{==\ (}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]}{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{))))\ \{}\\
+\hllin{\ \ 323\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fnext}\hlopt{;}\\
+\hllin{\ \ 324\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre2\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fpre\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 325\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 326\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ if\ }\hlstd{}\hlopt{(}\hlstd{pre2Node\ }\hlopt{==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{pre2Node\ }\hlopt{==\ }\hlstd{Bound}\hlopt{)\ }\\
+\hllin{\ \ 327\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre2\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fpre\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 328\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 329\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{f\ }\hlopt{{-}\ }\hlstd{fpre}\hlopt{;}\\
+\hllin{\ \ 330\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{b}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{fnext\ }\hlopt{{-}\ }\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 331\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{rb\ }\hlopt{=\ (}\hlstd{fpre\ }\hlopt{{-}\ }\hlstd{fpre2}\hlopt{)/(}\hlstd{f\ }\hlopt{{-}\ }\hlstd{fpre}\hlopt{);}\\
+\hllin{\ \ 332\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 333\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{absv}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{vabs}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{}\hlnum{0}\hlstd{}\hlopt{);}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 334\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{absv2\ }\hlopt{=\ }\hlstd{absv}\hlopt{{*}(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.{-}}\hlstd{absv}\hlopt{)/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 335\ }\hlstd{\\
+\hllin{\ \ 336\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\\
+\hllin{\ \ 337\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{f\ }\hlopt{{-}\ }\hlstd{absv}\hlopt{{*}}\hlstd{a\ }\hlopt{{-}\ }\hlstd{absv2}\hlopt{{*}(}\hlstd{}\hlkwd{psi}\hlstd{}\hlopt{(}\hlstd{a}\hlopt{/}\hlstd{b}\hlopt{){*}}\hlstd{b\ }\hlopt{{-}\ }\hlstd{}\hlkwd{psi}\hlstd{}\hlopt{(}\hlstd{rb}\hlopt{){*}}\hlstd{a}\hlopt{));}\\
+\hllin{\ \ 338\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 339\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 340\ }\hlstd{\\
+\hllin{\ \ 341\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ if\ !=\ Solid}\\
+\hllin{\ \ 342\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ 343\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 344\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX\ }\\
+\hllin{\ \ 345\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwd{swap}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 346\ }\hlstd{\\
+\hllin{\ \ 347\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Transport\ along\ Y.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ 348\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{T\textunderscore D\ }\hlopt{$>$=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)\ \{\ }\hlstd{}\hlslc{//\ i.e.\ if\ we\ run\ a\ D$>$1\ simulation.}\\
+\hllin{\ \ 349\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iX}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iX\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{0}\hlstd{}\hlopt{{]};\ ++}\hlstd{iX}\hlopt{)\ \{}\\
+\hllin{\ \ 350\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iY}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iY\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};\ ++}\hlstd{iY}\hlopt{)\ \{}\\
+\hllin{\ \ 351\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{iZ}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{iZ\ }\hlopt{$<$\ }\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{]};\ ++}\hlstd{iZ}\hlopt{)\ \{}\hlstd{\ \ \ \ }\hlopt{}\\
+\hllin{\ \ 352\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{\\
+\hllin{\ \ 353\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ currentNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 354\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 355\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{currentNode\ }\hlopt{!=\ }\hlstd{Solid}\hlopt{)\ \{}\\
+\hllin{\ \ 356\ }\hlstd{\\
+\hllin{\ \ 357\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{}\hlopt{(}\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{index}\hlopt{=}\hlstd{}\hlnum{0}\hlstd{}\hlopt{;\ }\hlstd{index\ }\hlopt{$<$\ }\hlstd{T\textunderscore N}\hlopt{;\ ++}\hlstd{index}\hlopt{)\ \{}\\
+\hllin{\ \ 358\ }\hlstd{\\
+\hllin{\ \ 359\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{int\ }\hlstd{vu\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{vunit}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 360\ }\hlstd{\\
+\hllin{\ \ 361\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{next}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{iY\ }\hlopt{+}\hlstd{\ \ \ }\hlopt{}\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ 362\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ nextNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{next}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 363\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 364\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{pre}\hlstd{\ \ \ }\hlstd{}\hlopt{=\ (}\hlstd{iY\ }\hlopt{{-}}\hlstd{\ \ \ }\hlopt{}\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ 365\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ preNode\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{pre}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 366\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 367\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{size\textunderscore t\ }\hlstd{pre2}\hlstd{\ \ }\hlstd{}\hlopt{=\ (}\hlstd{iY\ }\hlopt{{-}\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{vu\ }\hlopt{+\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]})\%}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ 368\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{node\textunderscore type\ pre2Node\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{pre2}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{type}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 369\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 370\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fnext\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{next}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 371\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{f}\hlstd{\ \ \ \ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 372\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fpre}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{pre}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 373\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{fpre2\ }\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{pre2}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{}\hlkwd{f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{);}\\
+\hllin{\ \ 374\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 375\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{if\ }\hlstd{}\hlopt{(}\hlstd{preNode\ }\hlopt{==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ (}\hlstd{preNode\ }\hlopt{==\ }\hlstd{Bound\ }\hlopt{\&\&\ (}\hlstd{iY\ }\hlopt{==\ }\hlstd{}\hlnum{0\ }\hlstd{}\hlopt{\textbar \textbar \ }\hlstd{iY\ }\hlopt{==\ (}\hlstd{m\textunderscore size}\hlopt{{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{{]}{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{))))\ \{}\\
+\hllin{\ \ 376\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fnext}\hlopt{;}\\
+\hllin{\ \ 377\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre2\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fpre\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 378\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}}\\
+\hllin{\ \ 379\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwa{else\ if\ }\hlstd{}\hlopt{(}\hlstd{pre2Node\ }\hlopt{==\ }\hlstd{Solid\ }\hlopt{\textbar \textbar \ }\hlstd{pre2Node\ }\hlopt{==\ }\hlstd{Bound}\hlopt{)\ }\\
+\hllin{\ \ 380\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{fpre2\ }\hlopt{=\ (}\hlstd{}\hlnum{4}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{fpre\ }\hlopt{{-}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{./}\hlstd{}\hlnum{3}\hlstd{}\hlopt{.){*}}\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 381\ }\hlstd{\\
+\hllin{\ \ 382\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{a}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{f\ }\hlopt{{-}\ }\hlstd{fpre}\hlopt{;}\\
+\hllin{\ \ 383\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{b}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{fnext\ }\hlopt{{-}\ }\hlstd{f}\hlopt{;}\\
+\hllin{\ \ 384\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{rb\ }\hlopt{=\ (}\hlstd{fpre\ }\hlopt{{-}\ }\hlstd{fpre2}\hlopt{)/(}\hlstd{f\ }\hlopt{{-}\ }\hlstd{fpre}\hlopt{);}\\
+\hllin{\ \ 385\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 386\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{absv}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore cbuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\hlstd{vspace}\hlopt{.}\hlstd{}\hlkwd{vabs}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 387\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwb{double\ }\hlstd{absv2\ }\hlopt{=\ }\hlstd{absv}\hlopt{{*}(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.{-}}\hlstd{absv}\hlopt{)/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 388\ }\hlstd{\\
+\hllin{\ \ 389\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{m\textunderscore buffer}\hlopt{{[}}\hlstd{m\textunderscore obuf}\hlopt{{]}{[}}\hlstd{iX}\hlopt{{]}{[}}\hlstd{iY}\hlopt{{]}{[}}\hlstd{iZ}\hlopt{{]}{-}$>$}\\
+\hllin{\ \ 390\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlkwd{set\textunderscore f}\hlstd{}\hlopt{(}\hlstd{index}\hlopt{,}\hlstd{f\ }\hlopt{{-}\ }\hlstd{absv}\hlopt{{*}}\hlstd{a\ }\hlopt{{-}\ }\hlstd{absv2}\hlopt{{*}(}\hlstd{}\hlkwd{psi}\hlstd{}\hlopt{(}\hlstd{a}\hlopt{/}\hlstd{b}\hlopt{){*}}\hlstd{b\ }\hlopt{{-}\ }\hlstd{}\hlkwd{psi}\hlstd{}\hlopt{(}\hlstd{rb}\hlopt{){*}}\hlstd{a}\hlopt{));}\\
+\hllin{\ \ 391\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{\\
+\hllin{\ \ 392\ }}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ index}\\
+\hllin{\ \ 393\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ if\ !=\ Solid}\\
+\hllin{\ \ 394\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iZ}\\
+\hllin{\ \ 395\ }\hlstd{}\hlstd{\ \ \ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iY}\\
+\hllin{\ \ 396\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ for\ iX\ }\\
+\hllin{\ \ 397\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{}\hlkwd{swap}\hlstd{}\hlopt{();}\\
+\hllin{\ \ 398\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ if\ (T\textunderscore D\ $>$=\ 2)}\\
+\hllin{\ \ 399\ }\hlstd{\\
+\hllin{\ \ 400\ }}\hlstd{\ \ \ \ }\hlstd{}\hlslc{///\ Transport\ in\ direction\ Z.}\\
+\hllin{\ \ 401\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ if\ (T\textunderscore D\ ==\ 3)\ \{\ //\ i.e.\ if\ we\ run\ a\ 3D\ simulation.}\\
+\hllin{\ \ 402\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ }\\
+\hllin{\ \ 403\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlslc{//\ \}\ //$\sim$\ if\ (T\textunderscore D\ ==\ 3)}\\
+\hllin{\ \ 404\ }\hlstd{}\hlstd{\ \ \ }\hlstd{\\
+\hllin{\ \ 405\ }}\hlstd{\ \ }\hlstd{}\hlopt{\}\ }\hlstd{}\hlslc{//$\sim$\ propagate\ ()}\\
+\hllin{\ \ 406\ }\hlstd{}\\
+\hllin{\ \ 407\ }\hlkwc{private}\hlstd{}\hlopt{:}\\
+\hllin{\ \ 408\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ main\ simulation\ container.}\\
+\hllin{\ \ 409\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ m\textunderscore buffer\ contain\ 2\ buffers\ (boost::array$<${-},2$>$).}\\
+\hllin{\ \ 410\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Each\ one\ is\ a\ 3{-}dimensional\ array\ boost::multi\textunderscore array$<${-},3$>$\ }\\
+\hllin{\ \ 411\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ of\ pointers\ on\ nodes}\hlstd{\ \ }\hlslc{Node$<$T\textunderscore D,\ T\textunderscore N$>${*}.}\\
+\hllin{\ \ 412\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{boost}\hlopt{::}\hlstd{multi\textunderscore array}\hlopt{$<$}\hlstd{Node}\hlopt{$<$}\hlstd{T\textunderscore D}\hlopt{,\ }\hlstd{T\textunderscore N}\hlopt{$>${*},}\hlstd{}\hlnum{3}\hlstd{}\hlopt{$>$,}\hlstd{}\hlnum{2}\hlstd{}\hlopt{$>$\ }\hlstd{m\textunderscore buffer}\hlopt{;}\\
+\hllin{\ \ 413\ }\hlstd{\ \\
+\hllin{\ \ 414\ }}\hlstd{\ \ }\hlstd{}\hlslc{///\ Size\ of\ the\ simulation.}\\
+\hllin{\ \ 415\ }\hlstd{}\hlstd{\ \ }\hlstd{boost}\hlopt{::}\hlstd{array}\hlopt{$<$}\hlstd{}\hlkwb{size\textunderscore t}\hlstd{}\hlopt{,}\hlstd{}\hlnum{3}\hlstd{}\hlopt{$>$\ }\hlstd{m\textunderscore size}\hlopt{;}\\
+\hllin{\ \ 416\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ current\ buffer.}\\
+\hllin{\ \ 417\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{unsigned\ short\ int\ }\hlstd{m\textunderscore cbuf}\hlopt{;}\\
+\hllin{\ \ 418\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{///\ The\ other\ buffer.}\\
+\hllin{\ \ 419\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwb{unsigned\ short\ int\ }\hlstd{m\textunderscore obuf}\hlopt{;}\\
+\hllin{\ \ 420\ }\hlstd{}\\
+\hllin{\ \ 421\ }\hlopt{\};\ }\hlstd{}\hlslc{//$\sim$\ class\ Lattice\ }\\
+\hllin{\ \ 422\ }\hlstd{}\\
+\hllin{\ \ 423\ }\hlppc{\#endif\ }\hlcom{/{*}\ \textunderscore LATTICE\textunderscore H\textunderscore \ {*}/}\hlppc{}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

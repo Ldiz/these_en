@@ -1,0 +1,73 @@
+\chapter{Conclusion}
+\label{chap:conclusion}
+
+In this thesis, we have proposed a method for simulating non-isothermal flows
+that is valid over a wide range of Knudsen numbers, typically
+$10^{-4} \lesssim K_{n}\lesssim 3$. This method was developed by placing
+lattice Boltzmann methods (LBM) back into the context of kinetic theory,
+building on the one hand on the systematic construction procedure for LBM
+recently proposed by Shan and He, and on the other hand on the use of Maxwell
+boundary conditions.
+
+A systematic comparison of the solutions obtained with a family of schemes
+built according to the Shan and He procedure against reference solutions
+showed us that this procedure converges slowly.
+
+The alternating convergence of the solutions obtained for the Knudsen gas
+relaxation problem and for the flow rate of Poiseuille flow led us to combine
+schemes of successive orders, which we have called composite schemes. One of
+the composite models thus produced ($\ch_{4|5}$) proved to be a good
+compromise, making it possible to solve non-isothermal flows in regimes ranging
+from hydrodynamic to transition, at a reasonable computational cost. In this
+work, the composite schemes considered were built by combining two successive
+Gauss-Hermite quadratures whose weights were simply divided by two. The two
+constituent quadratures were thus given the same weights. This choice seemed
+to us the most natural way to introduce these schemes. It is, however,
+possible to consider other weightings (under the constraint that the weights
+sum to one), or to combine more than two quadratures, which need not be
+successive.
+
+New boundary conditions have been introduced. They make it possible to impose
+the density, temperature, or pressure on the boundaries of a domain. These
+boundary conditions allowed us to simulate a flow driven by a density
+gradient through a long channel. This problem is interesting because it shows
+that the Knudsen number can vary not only for geometric reasons but also for
+thermodynamic ones---in this case, the local density along the channel.
+Furthermore, this example demonstrated the importance of thermal effects,
+which are essential to follow the temperature variations involved in the
+expansion of the gas.
+
+A C++ library implementing the method in 2D and 3D is provided in the appendix
+of this thesis. The two Poiseuille flow problems, driven by an external force
+and by a density gradient, are given as examples. These two problems will
+provide a good basis for building simulations of flows in geometries more
+complex than simple channels, in particular porous media. A study of this kind
+was carried out by Rouet \andal~\cite{Rouet2011}. It highlights the
+Klinkenberg effect in a model porous medium. This effect is related to the
+geometry of the medium (the size of the confining structures): wall slip
+produces a change (an increase) in the permeability of a porous medium with
+the Knudsen number.
+
+We also note that this method is of interest for the study of MEMS involving
+gas flows, since these systems are designed to take advantage of the
+rarefaction (confinement) effects captured by our method. One aspect not
+addressed numerically in this thesis is of particular interest to the MEMS
+community: thermal transpiration, which is the setting in motion of a fluid at
+the surface of a wall that has a tangential temperature gradient (\cf
+section~\ref{sec:transpiration-thermique}). Suffice it to say that this effect
+is captured by our method, but we do not know how quantitatively accurate it
+is, and it would be worthwhile to carry out such a study.
+
+Finally, recall that the method can only simulate fluids with a unit Prandtl
+number. This limitation is imposed by the BGK collision operator (with a single
+relaxation time) that we used. Several avenues could make it possible to choose
+the value of the Prandtl number. These include the multiple-relaxation-time
+models introduced by d'Humi{\`e}res \andal~\cite{DHumieres2002}, and
+quasi-equilibrium models (see, for example, Ansumali
+\andal~\cite{Ansumali200756} or Xu \andal~\cite{Xu2008}).
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

@@ -1,0 +1,660 @@
+\chapter[Slip and Transition Flows]{Slip and \\ Transition Flows}
+\label{chap:ecoulements-glissants}
+
+This chapter deals with non-hydrodynamic regimes, characterized by finite
+Knudsen numbers in the range $0.01 \lesssim K_{n} \lesssim 10$.
+
+The slip regime corresponds to flows whose Knudsen number typically lies
+between $0.01$ and $0.1$. The particular feature of this regime is that the
+fluid can still be represented by continuum mechanics. However, some
+assumptions are no longer valid, in particular the no-slip assumption applied
+as a boundary condition at the surface of the solid bodies bounding the flow.
+This is not the only assumption that no longer applies: in this regime, all
+fields \textit{a priori} exhibit a discontinuity (or at least a variation over a
+very short distance) at gas-solid interfaces. The thickness over which this
+abrupt variation of the fields occurs is called the \emph{Knudsen layer}. Inside
+this layer, whose thickness is on the order of the mean free path, the molecules
+hardly collide with one another and therefore fly almost freely. Beyond the
+Knudsen layer lies the \emph{Prandtl layer}, in which the fluid molecules
+collide often enough for the hydrodynamic regime to be reached, so that the
+Navier-Stokes equations apply.
+
+The transition regime, for its part, corresponds to flows whose Knudsen number
+lies between $0.1$ and $10$. It appears when the thickness of the Knudsen layer
+becomes non-negligible compared to the characteristic size $L$ of the flow,
+typically when it is on the order of $L/10$, given that the thickness of the
+Knudsen layer is on the order of the mean free path. Beyond this limit
+($K_{n}\approx 0.1$), the Knudsen layer begins to invade the whole flow, and
+collisions are no longer sufficient there for the hydrodynamic regime to be
+reached.
+
+Finally, when the characteristic size $L$ of the flow becomes of the order of
+the thickness of the Knudsen layer, the molecules of the flow hardly collide
+with one another anymore, and the flow is a free molecular flow, also called a
+Knudsen gas. In this limiting case, the only collisions the gas molecules
+undergo are those with the walls.
+
+These last two regimes, transition and Knudsen, thus have in common the Knudsen
+layer, which is a boundary effect whose influence on the flow grows with the
+Knudsen number. The study of these two regimes therefore naturally begins with
+the study of boundary conditions on solid surfaces. We will then look at the
+effect of slip on plane Poiseuille flow; however, we will restrict ourselves to
+the slip regime, because no analytical solution exists beyond this regime. For
+the transition regime, we will therefore rely on experimental flow rate
+measurements to check the numerical results. Finally, some thermal effects will
+be introduced and discussed.
+
+\section{Boundary conditions}
+\label{sec:conditions-bords}
+
+This section concerns the conditions that the distribution function $f$ must
+satisfy on a solid surface. For a gas flowing around or inside a region bounded
+by one or more solid objects, these boundary conditions must account for the
+interaction of the gas particles with the walls. The theoretical difficulty of
+this problem lies mainly in the lack of information on the structure of the
+surfaces and on the interaction potential between the molecules and the
+surfaces. Indeed, a molecule arriving at the surface of the solid may, for
+example, be adsorbed, react chemically, or strike another gas molecule that has
+already been adsorbed. Moreover, the surface of the solid may exhibit some
+porosity (at a smaller scale than the one considered), in which molecules can be
+trapped. To model all these phenomena, we introduce the simplified interaction
+model proposed by Maxwell~\cite{Kogan,Cercignani,bird94} and assume that the
+walls are non-porous and non-adsorbing.
+
+\subsection{Kinetic boundary conditions}
+\label{sec:bords-cinetiques}
+
+\begin{figure}[h]
+  \centering
+  \input{images/ecoulements-glissants/bords.pdf_t}
+  \caption{Scattering by a wall of a beam of particles incident with velocity
+    $\vxi'$. The velocity of the re-emitted particles is denoted $\vxi$. The
+    vector $\V n$ is the wall normal, pointing into the fluid.}
+  \label{fig:bords}
+\end{figure}
+
+Consider a wall $\partial R$ (\cf\figref{fig:bords}), defined at each of its
+points $\vx_{W} \in \partial R$ by its velocity $\V U_{W}$, its temperature
+$T_{W}$, and its normal $\V n$. In what follows, we express the distribution
+function in the frame of the wall, \ie $f(\vxi)$, with $\vxi = \vv - \V U_{W}$;
+moreover, we denote by $\vxi'$ (with $\vxi'\cdot \V n < 0$) the velocity of the
+incident particles and by $\vxi$ (with $\vxi\cdot \V n >0$) that of the
+re-emitted particles. Finally, the distribution function of particles in
+equilibrium with the wall, in the frame of the wall, is denoted
+$\feq_{W}\equiv \feq(\rho_{W}, 0,T_{W})$.
+
+Let us now define an operator $\cb(\vxi' \rightarrow \vxi)$ representing the
+probability density that a molecule with velocity between $\vxi'$ and
+$\vxi' + \delta \vxi'$ strikes the wall at $\vx_{W}$ and leaves it with a
+velocity between $\vxi$ and $\vxi + \delta \vxi$. If the wall is non-porous and
+non-adsorbing, we can write:
+\begin{equation}
+  \label{eq:fluxf}
+  | \vxi \cdot \V n | \, f(\vxi) =
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \,
+  f(\vxi') \cb(\vxi' \rightarrow \vxi) d \vxi', \qquad  (\vxi \cdot \V n > 0),
+\end{equation}
+with the following property of $\cb(\vxi' \rightarrow \vxi)$:
+\begin{equation}
+  \label{eq:intB}
+  \int_{\vxi \cdot \V n > 0} \cb(\vxi' \rightarrow \vxi) d \vxi = 1,
+\end{equation}
+meaning that an incident molecule is certain to be re-emitted. Indeed, these
+two equations \eqref{eq:fluxf} and \eqref{eq:intB} allow us to show that the
+normal component of the hydrodynamic momentum vanishes at the wall:
+\begin{align}
+  \label{eq:nru0}
+  \V n \cdot \rho\vu_{W} & = \int \V n \cdot \vxi f(\vxi) \, d \vxi \\ \nonumber
+  & = \int_{\vxi \cdot \V n > 0} | \vxi \cdot \V n | \, f(\vxi) \, d \vxi -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi'\\\nonumber
+  & = \int_{\vxi \cdot \V n > 0} d \vxi\left[ \int_{\vxi' \cdot \V n < 0} \cb(\vxi'
+  \rightarrow \vxi) | \vxi' \cdot \V n | \, f(\vxi') \, d \vxi' \right] -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi'\\\nonumber
+  & = \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi' -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi' = 0,
+\end{align}
+where we have used equations \eqref{eq:fluxf} and \eqref{eq:intB}.
+
+Another important property of the collision kernel $\cb$ is:
+\begin{equation}
+  \label{eq:bilantdetaille}
+  | \vxi' \cdot \V n | \, \feq_{W}(\vxi')\, \cb(\vxi' \rightarrow
+  \vxi) =  | \vxi \cdot \V n | \, \feq_{W}(\vxi)\, \cb(-\vxi \rightarrow
+  -\vxi'),
+\end{equation}
+
+which is called the \emph{detailed balance} or \emph{reciprocity}
+condition~\cite{Cercignani}. A physical interpretation of
+equation~\eqref{eq:bilantdetaille} is that if the fluid bounded by the wall is
+at equilibrium $\feq_{W}$ at velocity $\V U_{W}$ and temperature $T_{W}$, then
+the system is invariant in time; consequently, it is invariant under time
+reversal, whose effect is to reverse the velocities $\vxi$ and $\vxi'$. The flux
+of particles with velocity $\vxi'$ that feeds the velocity $\vxi$ of the
+distribution function is therefore equal, at equilibrium, to the flux of
+particles with velocity $-\vxi$ that populates the velocity $-\vxi'$ of the
+distribution function.
+
+A consequence of equation~\eqref{eq:bilantdetaille} is that if the incident
+distribution function is a wall Maxwellian, then the emerging distribution
+function will also be a wall Maxwellian. Hence the following property:
+\begin{equation}
+  \label{eq:fluxfeq}
+  | \vxi \cdot \V n | \,  \feq_{W}(\vxi)  =
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \,
+  \feq_{W}(\vxi')\, \cb(\vxi' \rightarrow \vxi) d \vxi',
+\end{equation}
+which is equivalent to equation \eqref{eq:fluxf}, but for the equilibrium
+function.
+
+
+\subsection{Maxwell model}
+\label{sec:modele-mawxell}
+
+Strictly speaking, it is impossible to construct the collision kernel
+$\cb(\vxi' \rightarrow \vxi)$ because of the complexity of the underlying
+interactions between the fluid and the wall. The Maxwell model consists in
+assuming that the interaction of the fluid with the wall is a mixture of two
+types of elementary interactions. Molecules can either be specularly reflected
+from the surface, in which case:
+\begin{equation}
+  f(\vx_{W},\vxi,t) = f(\vx_{W},\underbrace{\vxi - 2\V n (\V n \cdot \vxi)}_{\vxi'},t),\quad
+  (\vxi\cdot \V n > 0,\, \vxi'\cdot \V n < 0),
+\end{equation}
+or be diffused after thermalizing with the wall. The distribution function of
+the re-emitted particles is then the Maxwell-Boltzmann distribution $\feq_{W}$
+whose mean velocity and temperature are those of the wall.
+
+The Maxwell model accounts for these two phenomena by weighting them with a
+coefficient $\beta$ (with $0 \le \beta \le 1$), called the \emph{accommodation
+  coefficient}, which gives the following re-emitted distribution function:
+\begin{equation}
+  f(\vx_{W},\vxi,t) = (1-\beta)\,f(\vx_{W},\vxi - 2\V n (\V n
+  \cdot \vxi),t) + \beta\,\feq_{W}(\vx_{W},\vxi,t).
+\end{equation}
+
+Consider then the particular cases $\beta=0$ and $\beta=1$. For $\beta = 0$, the
+wall is perfectly reflecting and the collision kernel is simply:
+\begin{equation}
+ \cb_{\text{sp}}(\vxi' \rightarrow \vxi) = \delta(\vxi' - \vxi - 2\V n (\V n \cdot \vxi)).
+\end{equation}
+
+For $\beta = 1$, the fluid emerging from the solid surface takes on the
+equilibrium distribution function of the wall. The emerging distribution
+function thus completely loses the memory of what it was before striking the
+surface. The population of the velocity beams $\vxi$ (emerging distribution
+function) is therefore independent of the population of the velocity beams
+$\vxi'$ (incident distribution function). From equation~\eqref{eq:fluxfeq}, we
+obtain the collision kernel for a fully diffuse wall:
+\begin{equation}
+  \label{Bdiff}
+  \cb_{\text{diff}}(\vxi) \equiv \cb(\vxi' \rightarrow \vxi) =
+  \frac{ | \vxi \cdot \V n | \, \feq_{W}(\vxi)}{\int_{\vxi' \cdot
+      \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vxi') d \vxi'}.
+\end{equation}
+
+Substituting the previous collision kernel back into
+equation~\eqref{eq:fluxfeq}, we obtain the expression of the emerging
+distribution function for $\beta=1$:
+\begin{equation}
+  f(\vx_{W},\vxi,t) = \feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi'
+      \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi }
+  {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t),
+    d \vxi'},
+\end{equation}
+which is called the diffuse boundary condition.
+
+Finally, for arbitrary $\beta$, the expression of the emerging distribution
+function is:
+\begin{align}
+  \nonumber
+  f(\vx_{W},\vxi,t) &= (1-\beta)\,f(\vx_{W},\vxi - 2\V n (\V n \cdot
+  \vxi),t)\\
+  &\quad + \beta\,\feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi' \cdot \V n < 0} |
+    \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi } {\int_{\vxi' \cdot \V n < 0} |
+    \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t) d \vxi'}.
+\end{align}
+
+\section{Slip velocity at the wall}
+\label{sec:vitesse-de-glissement}
+
+Now that we have an explicit expression for the distribution function at the
+wall, we can evaluate the hydrodynamic velocity there by computing its
+first-order moment:
+\begin{eqnarray}
+  \rho \vu_{W} &=& \int \vxi f(\vxi) \, d \vxi \\\nonumber
+  &=& \int_{\vxi \cdot \V n > 0} \vxi \, f(\vxi) \, d \vxi + \int_{\vxi' \cdot \V n
+    \le 0} \vxi' \, f(\vxi')\, d \vxi' \\\nonumber
+  &=& \int_{\vxi' \cdot \V n < 0} \vxi' \, f(\vxi')\, d \vxi' \\\nonumber
+  & & + \;(1- \beta) \int_{\vxi \cdot \V n > 0} \vxi f(\vx,\vxi - 2\V n (\V n \cdot \vxi),t) d \vxi\\
+  & & + \;\beta \int_{\vxi \cdot \V n > 0} \vxi\feq_{W}(\vx,\vxi,t)
+  \frac{\int_{\vxi' \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx,\vxi',t) d \vxi
+  } {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx,\vxi',t) d
+    \vxi'} d \vxi.
+\end{eqnarray}
+
+Since we know that the normal component vanishes (\cf Eq.~\eqref{eq:nru0}), the
+tangential velocity at the wall is simply the norm $u_{w} = |\vu_{W}|$. However,
+this equation is difficult to solve because it requires knowing the incident
+distribution function. To get around this problem, we will try to express the
+tangential velocity at the wall in terms of the tangential velocity in the
+fluid at a distance from the surface on the order of the mean free path
+$\lambda$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/ecoulements-glissants/bords-glissement.pdf_t}
+  \caption{Computing the fluid velocity at the wall. Particles fly freely inside
+    the layer of thickness $\lambda$, so their velocity is not affected inside
+    it. The velocity of the re-emitted particles is $(1-\beta)$ times the
+    velocity of the reflected incident particles, whose tangential velocity has
+    not changed, plus $\beta$ times the velocity of the diffused particles,
+    whose tangential velocity is that of the wall.}
+  \label{fig:bords-glissement}
+\end{figure}
+
+In this layer, one mean free path $\lambda$ thick, no collisions occur, so the
+particles fly freely there and keep their velocity. We can therefore express the
+tangential velocity at the wall $u_{W}$ as the average of the tangential
+velocities of the particles arriving from this distance and of those of the
+particles re-emitted to this same distance (see the illustration in
+\figref{fig:bords-glissement}):
+\begin{equation}
+  u_{W} = \frac{1}{2}\left[ u(\vx_{W} + \lambda\V n) + (1-\beta)\,u(\vx_{W} + \lambda\V n)
+    + \beta\,U_{W} \right],
+\end{equation}
+where $U_{w}$ is the tangential component of the wall velocity $\V U_{W}$.
+
+Finally, a Taylor expansion of $u(\vx)$ in the direction normal to the wall:
+\begin{equation}
+  u(\vx_{W} + \lambda\V n) = u_{W} + \lambda\V n \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +  \frac{1}{2}\lambda^{2}\V n \V n
+  : \left.\frac{\partial^{2} u}{\partial \vx\partial \vx}\right|_{\vx_{W}} + \ldots,
+\end{equation}
+allows us to solve the equation for $u_{W}$, which gives:
+\begin{equation}
+  \label{eq:gl1}
+  u_{W} - U_{W} = \frac{2-\beta}{\beta}\left[ \lambda\V n
+  \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +
+  \frac{1}{2}\lambda^{2}\V n \V n : \left.\frac{\partial^{2} u}{\partial
+      \vx\partial \vx}\right|_{\vx_{W}} + \ldots\right].
+\end{equation}
+
+Recall that $U_{W}$ is the velocity of the wall and $u_{W}$ that of the fluid at
+the wall. Since the right-hand side of equation~\eqref{eq:gl1} is \textit{a
+  priori} non-zero, it appears that, contrary to the classical assumption of
+hydrodynamics, the fluid velocity $u_{W}$ is not equal to the wall velocity
+$U_{W}$. The fluid appears to slip, and we call the difference between these two
+velocities the \emph{slip velocity}, denoted $u_{\text{slip}}$.
+
+This slip velocity can be written in a more common form:
+\begin{equation}
+  \label{eq:glAdim}
+  \hat u_{\text{slip}} = \frac{2-\beta}{\beta}\left[ K_{n}\V n
+  \left.\frac{\partial \hat u}{\partial \hat\vx}\right|_{\hat\vx_{W}} +
+  \frac{1}{2} K_{n}^{2}\V n \V n : \left.\frac{\partial^{2} \hat u}{\partial
+      \hat\vx\partial \hat\vx}\right|_{\hat \vx_{W}} + \ldots\right],
+\end{equation}
+where the space variable $\hat \vx = \vx/L$ and the time $\hat t = t/\tau_{M}$
+have been rescaled by the length $L$ and the time $ \tau_{M}$, respectively,
+which are characteristic of the macroscopic/hydrodynamic scale. Consequently,
+the dimensionless velocities are such that $\hat u = u\, \tau_{M}/L$.
+
+Equation~\eqref{eq:glAdim} shows that this slip velocity depends on the
+properties of the solid surface, through the accommodation coefficient $\beta$,
+and on the Knudsen number $K_{n} = \lambda/L$. In particular, for a fully
+accommodating wall ($\beta=1$), and hence fully diffuse boundary collisions, the
+slip velocity vanishes when $K_{n} \rightarrow 0$, which indeed corresponds to
+the hydrodynamic limit. The no-slip assumption used to solve the Navier-Stokes
+equations is thus recovered here. Nevertheless, for finite values of the
+Knudsen number, typically for $K_{n} \gtrsim 0.1$, these slip effects can no
+longer be neglected. Finally, in the limit of a perfectly reflecting wall
+($\beta \rightarrow 0$), the slip velocity diverges, which means that the fluid
+slips freely over the solid surface, so its velocity there is arbitrary.
+
+In what follows, we only consider fully diffuse surfaces, \ie $\beta = 1$. This
+choice, which may seem restrictive, is motivated by the fact that experimental
+measurements of $\beta$ always lie between $0.8$ and $1$. Moreover, measurements
+of $\beta$ are very imprecise, because they are difficult to carry out.
+
+In addition, the expression of the slip velocity~\eqref{eq:glAdim} was obtained
+by assuming that no collisions occur within a layer of thickness $\lambda$,
+which is not exact. We therefore introduce coefficients, denoted $C_{i}$, in
+front of each term of the expansion. These coefficients are obtained either by
+measurement or by more sophisticated calculations than those presented above.
+The expression of the slip velocity that we will use in what follows, truncated
+at second order, is therefore:
+\begin{equation}
+  \label{eq:glFinal}
+  u_{\text{slip}} = C_{1}\,\lambda\,\V n
+  \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +
+  C_{2}\,\lambda^{2} \,\V n \V n : \left.\frac{\partial^{2} u}{\partial
+      \vx\partial \vx}\right|_{\vx_{W}},
+\end{equation}
+or, in dimensionless form:
+\begin{equation}
+  \label{eq:glAdimFinal}
+  \hat u_{\text{slip}} = C_{1}\,K_{n}\V n
+  \left.\frac{\partial \hat u}{\partial \hat\vx}\right|_{\hat\vx_{W}} +
+  C_{2}\,K_{n}^{2} \,\V n \V n : \left.\frac{\partial^{2} \hat u}{\partial
+      \hat\vx\partial \hat\vx}\right|_{\hat \vx_{W}}.
+\end{equation}
+
+Finally, note that, given the order of its expansion, this expression of the
+slip velocity is only valid for moderate Knudsen numbers, never greater than 1.
+We choose to impose\footnote{The value usually taken for the first-order slip
+  coefficient is $C_{1}=1$, except for Cercignani, who gives $C_{1} = 1.1466$.
+  The second-order coefficient, on the other hand, varies widely between
+  authors and is sometimes even negative. A summary of these different
+  coefficients is given in the article by S.~Colin and
+  L.~Baldas~\cite{Colin2004521}.} $C_{1} = 1$, and we obtain $C_{2} = 0.13$
+(\cf section~\ref{sec:vitesse-debitante}) by fitting experimental flow rate
+measurements of plane Poiseuille flow, for different gases at different
+Knudsen numbers (\cf Fig.~\ref{fig:kn-exp}).
+
+
+We will check that the lattice Boltzmann method developed in this thesis does
+capture this phenomenon by studying plane Poiseuille flow
+(section~\ref{sec:paradoxe-de-knudsen}).
+
+\section{Poiseuille flow with slip}
+\label{sec:ecoulement-poiseuille-avec-glissement}
+
+We now look at the effect of wall slip on plane Poiseuille flow driven by an
+external force field $\V F = \rho \V g$ parallel to the walls, in the positive
+$x$ direction. The problem is shown in figure~\ref{fig:poiseuille}. The
+following calculations are based on the hydrodynamic equations, to which we add
+a first correction in $K_{n}$ by incorporating the wall slip conditions
+considered above.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/ecoulements-glissants/poiseuille.pdf_t}
+  \caption{Plane Poiseuille flow. The velocity $U_{0}$ is the maximum velocity of
+    the velocity field in the hydrodynamic regime ($K_{n} \rightarrow 0$), shown
+    as a solid line. The velocity field with slip is shown by arrows.}
+  \label{fig:poiseuille}
+\end{figure}
+
+\subsection{Velocity profile}
+\label{sec:profil-de-vitesse}
+
+In the steady state, the Navier-Stokes equations give for the velocity field:
+\begin{equation}
+  \label{eq:ns-stationaire}
+  \frac{d^{2} u_{x}(y)}{dy^{2}} = \frac{g_{x}}{\nu},
+\end{equation}
+where $\nu$ is the kinematic viscosity of the fluid and $g_{x} \equiv -g$ the
+external acceleration.
+
+Consider then the slip boundary conditions given by
+equation~(\ref{eq:glFinal}) at $y=0$ and $y=H$:
+\begin{align}
+  u_{x}(0) &= C_{1}\,\lambda\,\partial_{y}u_{x}(0) - C_{2}\,
+  \lambda^{2}\partial^{2}_{y}u_{x}(0), \\
+  u_{x}(H)  &= -C_{1}\,\lambda\,\partial_{y}u_{x}(H) - C_{2}\,
+  \lambda^{2}\partial^{2}_{y}u_{x}(H).
+\end{align}
+Let us now integrate equation~\eqref{eq:ns-stationaire}:
+\begin{align}
+  \label{pois-a}
+   \frac{d u_{x}}{dy}(y) &= \frac{g_{x}}{\nu}\,y + K_{1},\\
+   \label{pois-b}
+      u_{x}(y) &= \frac{g_{x}}{2\nu}\,y^{2} + K_{1}\,y + K_{2}.
+\end{align}
+We then determine the integration constants $K_{1}$ and $K_{2}$ from the
+boundary conditions. At $y = 0$:
+\begin{align}
+  u_{x}(0) &= K_{2}\\
+  &= C_{1}\,\lambda\,\overbrace{\partial_{y}u_{x}(0)}^{\eqref{pois-a} \Rightarrow
+    K_{1}} -  C_{2}\,\lambda^{2}\overbrace{\partial^{2}_{y}u_{x}(0)}^{\eqref{eq:ns-stationaire}
+    \Rightarrow\frac{g_{x}}{\nu}}\\
+ &= C_{1}\,\lambda\,K_{1} - C_{2}\,\lambda^{2}\,\frac{g_{x}}{\nu}.
+\end{align}
+At $y = H$:
+\begin{align}
+  u_{x}(H) &= \frac{g_{x}}{2\nu}\,H^{2} + K_{1}\,H + K_{2} \\
+  &= -C_{1}\,\lambda\,\overbrace{\partial_{y}u_{x}(H)}^{\eqref{pois-a} \Rightarrow
+    \frac{g_{x}}{\nu}H + K_{1}} -
+  C_{2}\,\lambda^{2}\overbrace{\partial^{2}_{y}u_{x}(H)}^{\eqref{eq:ns-stationaire}
+    \Rightarrow\frac{g_{x}}{\nu}}\\
+  &=-C_{1}\,\lambda\,\left( \frac{g_{x}}{\nu}H + K_{1}\right) -
+  C_{2}\,\lambda^{2}\frac{g_{x}}{\nu},
+\end{align}
+hence:
+\begin{align*}
+  \begin{cases}
+    \displaystyle
+    C_{1}\,\lambda\,K_{1} - K_{2} &= C_{2}\,\lambda^{2}\frac{g_{x}}{\nu},\\
+    (H+C_{1}\,\lambda)\,K_{1} + K_{2} &= -C_{2}\,\lambda^{2}\frac{g_{x}}{\nu} -
+    C_{1}\,\lambda\,\frac{g_{x}}{\nu}H -  \frac{g_{x}}{2\nu}\,H^{2}.
+  \end{cases}
+\end{align*}
+That is:
+\begin{align}
+   K_{1} &=  - \frac{g_{x}}{2\nu}\,H,\\
+   K_{2} &= - \frac{g_{x}}{2\nu}\,H\, C_{1}\,\lambda -  \frac{g_{x}}{\nu}\,H\, C_{2}\,\lambda^{2}.
+\end{align}
+
+The solution of equation~\eqref{eq:ns-stationaire} with a second-order slip
+condition is therefore:
+\begin{equation}
+  \label{eq:sol-pois-glissement}
+  u_{x}(y) = \frac{g}{2\nu}\,H ^{2}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}} +
+  C_{1}\frac{\lambda}{H} + 2\,C_{2}\frac{\lambda^{2}}{H^{2}}\right).
+\end{equation}
+A dependence on the Knudsen number $K_{n} = \lambda/H$ appears here through the
+terms with coefficients $C_{1}$ and $C_{2}$.
+
+Isolating these terms in the previous expression gives:
+\begin{equation}
+  \label{eq:sol-pois-glissement-kn}
+  u_{x}(y) = 4\,U_{0}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}}  \right) +
+ 4\,U_{0}\left( C_{1}K_{n} + 2\,C_{2}K_{n}^{2}\right),
+\end{equation}
+
+where we have set $U_{0} \equiv u_{x}(H/2) = \frac{g}{8\nu}\,H ^{2}$, the
+maximum velocity of the flow in the hydrodynamic regime. On the right-hand side
+of this expression, the first term represents the velocity field of a Poiseuille
+flow in the hydrodynamic regime: it is a parabola of amplitude $U_{0}$ that
+vanishes at the walls at $0$ and $H$. The second term corresponds to a flat
+velocity profile whose amplitude depends on $U_{0}$ and on the Knudsen number;
+it represents the effect of slip. Note that, in the hydrodynamic limit
+($K_{n}\rightarrow 0$), this effect vanishes, as expected.
+
+\subsection{Mean flow velocity}
+\label{sec:vitesse-debitante}
+
+Let us now look at the mean flow velocity (the flow rate) through a cross section
+of the Poiseuille flow, as a function of the Knudsen number. By definition, the
+flow rate, denoted $Q$, is the mean value of the velocity over a cross section of
+the channel:
+\begin{equation}
+  Q = \frac{1}{H} \int_{0}^{H} u_{x}(y) dy.
+\end{equation}
+
+Using the expression of $u_{x}(y)$ (Eq.~\ref{eq:sol-pois-glissement}) obtained
+above, we get:
+\begin{equation}
+  Q = 4\,U_{0}\left( \frac{1}{6} + C_{1}K_{n} + 2\,C_{2}K_{n}^{2}\right).
+\end{equation}
+
+It is customary~\cite{Cercignani,Ansumali2006289} to normalize this flow rate $Q$
+by $4\,U_{0}\,K_{n}$. The normalized flow rate is denoted $Q_{0}$, and its
+expression is:
+\begin{equation}
+  \label{eq:QonQ0}
+  Q_{0} \equiv \frac{Q}{4\,U_{0}\,K_{n}} = \frac{1}{6\,K_{n}} + C_{1} + 2\,C_{2}K_{n},
+\end{equation}
+which is only valid for moderate Knudsen numbers $K_{n} \lesssim 1$. In the
+expression of $Q_{0}$, the term $1/(6K_{n})$ corresponds to the flow rate of
+Poiseuille flow in the hydrodynamic limit, \ie without slip.
+
+To determine the coefficients $C_{1}$ and $C_{2}$, we propose here to impose
+$C_{1}=1$, the commonly accepted value, and to evaluate $C_{2}$ by fitting the
+experimental values measured by Dong~\cite{Dong1956} (\cf\tabref{tab:QvsKn}).
+Given the order of the expansion, the fit is only performed for $K_{n}<1$, which
+gives $C_{2}=0.13$. The curve of $Q_{0}$ for these values of $C_{1}$ and $C_{2}$,
+shown in figure~\ref{fig:kn-exp}, shows good agreement between this regression
+and the measurements.
+
+In the free molecular limit $K_{n} \rightarrow \infty$, Cercignani's
+work~\cite{Cercignani} shows that this normalized flow rate grows like the
+logarithm of $K_{n}$; we write:
+\begin{equation}
+  \label{eq:QinfonQ0}
+  Q_{\infty} \sim \frac{1}{\sqrt{\pi}}\log{K_{n}}.
+\end{equation}
+
+Contrary to what one might expect, the mean flow velocity normalized by
+$4\,U_{0}\,K_{n}$ is therefore not a strictly decreasing function of $K_{n}$.
+Indeed, it has a minimum at $K_{n} \sim 1$, as shown in figure~\ref{fig:Qexpli},
+in which the different cases have been plotted along with experimental values.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/ecoulements-glissants/Qexplications.pdf_t}
+  \caption{Normalized flow rate as a function of the Knudsen number. The fact
+    that this flow rate curve has a minimum is counterintuitive, in the sense
+    that an increase in $K_{n}=\lambda/H$ (at fixed $\lambda$) corresponds to a
+    decrease in the distance $H$ between the plates. This phenomenon is called
+    the Knudsen paradox.}
+  \label{fig:Qexpli}
+\end{figure}
+
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|}
+    \hline
+    $K_{n}$ & 0.1  & 0.2 & 0.5 & 1.0 & 2.0  & 3.8  & 6.6  & 10   \\
+     \hline
+    $Q/(4\,U_{0}\,K_{n})$ & 2.77 & 1.9 & 1.5 & 1.4 & 1.48 & 1.59 & 1.77 & 1.95 \\
+    \hline
+  \end{tabular}\\
+
+  \caption{Experimental flow rates $Q/(4\,U_{0}\,K_{n})$. Values taken from the
+    scatter plot in figure~\ref{fig:kn-exp}, from Dong's
+    thesis~\cite{Dong1956}.}
+
+  \label{tab:QvsKn}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+    \includegraphics[width=.5\textwidth]{knexp.png}
+    \caption{Experimental flow rates by Dong~\cite{Dong1956} (1956), as
+      collected in Cercignani~\cite{Cercignani}. The abscissa is
+      $\delta = (K_{n})^{-1}$ and the ordinate is the normalized flow rate
+      $Q/(4\,U_{0}\,K_{n})$. Note that the results depend only very slightly on
+      the flowing gas.}
+  \label{fig:kn-exp}
+\end{figure}
+
+The results shown in figure~\ref{fig:Qexpli} will be used in
+chapter~\ref{chap:applications} (section~\ref{sec:paradoxe-de-knudsen}) to
+validate the method developed in this thesis.
+\clearpage
+
+\section{Temperature jump and thermal transpiration}
+\label{sec:saut-temperature-et-rampement}
+
+In the non-isothermal case, other phenomena can appear at the walls. They will
+not be derived like the slip velocity above, but their expressions will be
+discussed.
+
+\subsection{Temperature jump}
+\label{sec:saut-temperature}
+
+As we did above for the velocity, let us define an accommodation coefficient,
+this time for the temperature. It is denoted $\beta_{T}$.
+
+The temperature of the fluid at the wall $\hat T(\vx_{W})$ is then given, in
+dimensionless form, by:
+\begin{equation}
+  \label{eq:Tj1}
+  \hat T(\vx_{W}) - \hat T_{W} = \frac{2-\beta_{T}}{\beta_{T}}
+  \frac{2\gamma}{\gamma+1}\frac{K_{n}}{P_{r}} \V n \left.\frac{\partial \hat
+      T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+where $\gamma$ is the adiabatic index and $P_{r} = \nu/\alpha$ is the Prandtl
+number. Equation~(\ref{eq:Tj1}) indicates that the temperature jump at the
+wall\footnote{For more details, see, for example, Kogan's book~\cite{Kogan}.}
+depends, among other things, on the temperature gradient in the direction normal
+to the wall. We denote this temperature jump by
+$ \hat T_{jump} = \hat T(\vx_{W}) - \hat T_{W}$.
+
+For simplicity, as we did above for the velocity, we assume that the
+temperature (or energy) accommodation coefficient is equal to one
+($\beta_{T} = 1$). Moreover, for ideal gases (\cf appendix~\ref{sec:Ma}), we know
+that in dimension $D$, the adiabatic index is $\gamma = (D+2)/D$, so we can
+write:
+\begin{equation}
+  \label{eq:Tj2}
+  \hat T_{jump}(\vx_{W}) =
+  \frac{D+2}{D+1}\frac{K_{n}}{P_{r}} \V n \left.\frac{\partial \hat T}{\partial
+      \hat\vx}\right|_{\hat\vx_{W}}.
+\end{equation}
+
+We will check in chapter~\ref{chap:applications}
+(section~\ref{sec:validation-saut-de-temp{\'e}rature}) that the lattice Boltzmann
+method developed in this thesis does capture this phenomenon.
+
+%Some authors develop LBM in this direction, e.g., Tian \andal~\cite{Tian200759}.
+
+\subsection{Thermal transpiration}
+\label{sec:transpiration-thermique}
+
+When a temperature gradient tangential to the wall is present, the slip velocity
+$\hat u_{W}$ to first order in $\hat u$ and $\hat T$ is expressed as follows:
+\begin{equation}
+  \hat u_{\text{slip}} = \hat u_{W} - \hat U_{W} =
+  \frac{2-\beta}{\beta}\,K_{n}\V n \left.\frac{\partial \hat u}{\partial
+      \hat\vx}\right|_{\hat\vx_{W}} +
+  \frac{3}{2\pi}\frac{\gamma-1}{\gamma}\frac{M_{a}\,K_{n}}{E_{c}}\V t
+  \left.\frac{\partial \hat T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+where $\V t$ is the vector tangent to the surface, $M_{a}$ the Mach number, and
+$E_{c}$ the Eckert number\footnote{This number quantifies the energy dissipation
+  due to friction.}, defined by:
+\begin{equation}
+  E_{c} = \frac{u_{0}^{2}}{C_{p}\,\Delta T},
+\end{equation}
+with $C_{p}$ the specific heat and $\Delta T$ the temperature difference.
+
+This equation highlights a particular phenomenon. Suppose that the fluid is at
+rest and bounded by a wall, itself at rest, whose temperature field has a
+tangential gradient. In this case, the previous equation reads:
+\begin{equation}
+  \hat u_{\text{slip}} = \hat u_{W} =
+  \frac{3}{2\pi}\frac{\gamma-1}{\gamma}\frac{M_{a}\,K_{n}}{E_{c}}\V t
+  \left.\frac{\partial \hat T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+which means that the fluid is set in motion in the direction of the thermal
+gradient, \ie from cold to hot. This phenomenon, known as thermal transpiration
+or thermal creep, depends on the Knudsen number and tends to vanish in the
+hydrodynamic limit. It is exploited to design pumps without moving parts, also
+called Knudsen compressors~\cite{Gupta2008,Colin2004521,Tang2009}. This
+phenomenon can be simulated with the lattice Boltzmann method developed in this
+thesis. However, we do not know how quantitatively accurate the results
+are\footnote{In particular, we do not know how to evaluate the Eckert number.
+  The article by H.~Xue \andal~\cite{Xue20014139} gives useful indications on
+  this subject for a thermal Couette microflow solved with the Burnett
+  equations.}.
+
+The simulation of confined flows driven by this process is the subject of
+ongoing work, in particular by Mieussens \andal, using a so-called ``discrete
+velocity'' method for solving the Boltzmann-BGK equation~\cite{Mieussens2000}.
+This method differs from the one developed here: velocity space is meshed
+uniformly, and the moment quadrature is performed with a Newton-Cotes method
+(rather than Gauss-Hermite). Moreover, the equilibrium distribution function is
+determined by applying Boltzmann's H-theorem through a constrained optimization
+scheme.
+
+Finally, note that when a wall is curved, everything presented in this chapter
+becomes more complicated\footnote{See, for example, Lockerby
+  \andal~\cite{Lockerby2004}.}, and we will only check these properties
+numerically for flat walls.
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End:

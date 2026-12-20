@@ -1,0 +1,228 @@
+%
+% mydocsetting.sty
+%
+
+%% Paquets charg{\'e}s
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Fran{\c c}ais ...
+\usepackage[french,american]{babel} % american is the main language
+% si tableofcontents au d{\'e}but (avant \tableofcontents)
+%\renewcommand{\contentsname}{Sommaire} 
+
+% Verif. syntaxique du TeX ...
+\usepackage{syntonly}
+%\syntaxonly
+
+%-----------------------------------------------------------------------------
+%  Formats de pages
+%-----------------------------------------------------------------------------
+%\usepackage[paper=a4paper,tmargin=3cm,bmargin=3cm,lmargin=3cm,rmargin=3cm]{geometry}
+\usepackage[a4paper,inner=3.5cm,outer=2.5cm,top=3.5cm,bottom=3.5cm,headheight=16pt,pdftex]{geometry}
+\usepackage{multicol}
+\usepackage{lscape} % Paysage :
+%% \begin{landscape}
+%%   texte
+%% \end{landscape}
+
+%-----------------------------------------------------------------------------
+%  Annexes
+%-----------------------------------------------------------------------------
+\usepackage[toc]{appendix}
+
+%-----------------------------------------------------------------------------
+%  Tableaux
+%-----------------------------------------------------------------------------
+\usepackage{array}
+\usepackage{longtable} \setlongtables
+\usepackage{cellspace}
+
+%-----------------------------------------------------------------------------
+%  Math mode
+%-----------------------------------------------------------------------------
+\usepackage{amsmath,amsthm,amssymb,amsfonts,bm}
+\usepackage{icomma} % kept as a safety net; decimals use points in the English text
+%-----------------------------------------------------------------------------
+%  Hyperlinks and URLs
+%-----------------------------------------------------------------------------
+% hyperref package (use only with PdfLaTeX)
+\usepackage[pdftex,
+colorlinks=true,
+bookmarksnumbered=true,
+bookmarksopen=true,
+bookmarksopenlevel=3,
+pdfstartview=FitV,
+linkcolor=black,
+citecolor=black,
+urlcolor=blue,
+colorlinks=true,
+pdftitle={Contribution of kinetic methods to the simulation of flows in porous media},
+pdfsubject={},
+pdfkeywords={},
+pdfauthor={L{\'e}onard de Izarra <leonardizarra@gmail.com>},
+bookmarks=false,
+pdfcreator={pdfLaTeX}
+]{hyperref}
+
+%-----------------------------------------------------------------------------
+%  Figures
+%-----------------------------------------------------------------------------
+\usepackage[pdftex]{graphicx,color}
+\usepackage{wrapfig}
+\usepackage{subfigure}
+\DeclareGraphicsRule{.pdftex}{pdf}{*}{}
+%\graphicspath{{pictures/}{pictures/logos/}{}{}}
+
+%-----------------------------------------------------------------------------
+%  Cross references
+%-----------------------------------------------------------------------------
+%\usepackage[french]{varioref}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\equref}[1]{(\ref{#1})}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+
+%-----------------------------------------------------------------------------
+%  Bibliography
+%-----------------------------------------------------------------------------
+% There is a nice small package creating compressed and sorted lists of
+% numerical citations: [8,11-16]
+\usepackage{cite}
+%\usepackage{frbib}
+%\bibliographystyle{plain-fr}
+\bibliographystyle{alpha}
+
+%-----------------------------------------------------------------------------
+% Style
+%-----------------------------------------------------------------------------
+% fonts
+\usepackage{lmodern} % Fonts vectorielles
+%\usepackage{txfonts}
+%\usepackage{pxfonts}
+\usepackage{textcomp}
+\usepackage[scaled=.9]{helvet}
+%\usepackage{aeguill} % Fonts Adobe vectorielles
+%\usepackage{palatino} % Fonts moches
+
+% Indentation du texte
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1ex plus 0.5ex minus 0.2ex}
+
+% Titre des chapitres
+%\usepackage[PetersLenny]{fncychap}
+%\usepackage[Conny]{fncychap}
+
+\usepackage{titlesec}
+\titlespacing*{\chapter}{10pt}{5pt}{20pt}
+% Style 1
+%% \titleformat{\chapter}[display]
+%%   {\normalfont\huge\bfseries}
+%%   {\chaptertitlename\ \thechapter \\
+%%     \hbox{\raisebox{0.4em}{\vrule depth 0pt height 1pt width 15cm}}}
+%%   {0pt}
+%%   {\Huge}
+
+% Style 2
+\titleformat{\chapter} %[display]
+  {\normalfont\huge\bfseries}
+  { \thechapter }
+  {15pt}
+  {\Huge}
+
+% profondeur de num{\'e}rotation
+%\setcounter{secnumdepth}{10}
+
+% Interlignes
+\usepackage{setspace}
+\singlespacing
+%\onehalfspacing
+%\doublespacing
+%\setstretch{1.1}
+
+% Entetes et pieds de page fancy
+\usepackage{fancyhdr}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhf{}
+\fancyhead[RE,LO]{\thepage}
+\fancyhead[RO]{\nouppercase{\rightmark}}
+\fancyhead[LE]{\nouppercase{\leftmark}}
+
+%-----------------------------------------------------------------------------
+% Code et Algo.
+%-----------------------------------------------------------------------------
+\usepackage{highlight}
+\usepackage{alltt}
+%\usepackage[french]{algorithme} 
+\usepackage[ruled,english]{algorithm2e}
+%-----------------------------------------------------------------------------
+% Macros
+%-----------------------------------------------------------------------------
+\newcommand{\todo}[1][-]{\textcolor{red}{#1}}
+
+\newcommand{\ie}{\textit{i.e.}~}
+\newcommand{\cf}{cf.~}
+\newcommand{\andal}{\textit{et al.}}
+\newcommand{\V}{\bm}
+
+\def\ca{{\mathcal A}}
+\def\cb{{\mathcal B}}
+\def\cc{{\mathcal C}}
+\def\cd{{\mathcal D}}
+\def\ce{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cg{{\mathcal G}}
+\def\ch{{\mathcal H}}
+\def\ci{{\mathcal I}}
+\def\cj{{\mathcal J}}
+\def\ck{{\mathcal K}}
+\def\cl{{\mathcal L}}
+\def\cn{{\mathcal N}}
+\def\cm{{\mathcal M}}
+\def\co{{\mathcal O}}
+\def\cp{{\mathcal P}}
+\def\cp{{\mathcal Q}}
+\def\cs{{\mathcal S}}
+\def\cu{{\mathcal U}}
+\def\cv{{\mathcal V}}
+\def\cw{{\mathcal W}}
+\def\cx{{\mathcal X}}
+
+\def\C{{\mathbb C}}
+\def\D{{\mathbb D}}
+\def\E{{\mathbb E}}
+\def\I{{\mathbb I}}
+\def\N{{\mathbb N}}
+\def\P{{\mathbb P}}
+\def\Q{{\mathbb Q}}
+\def\R{{\mathbb R}}
+\def\Z{{\mathbb Z}}
+
+\newcommand{\Mid}{\mathbb{I}} % Matrice identit{\'e}
+
+%-----------------------------------------------------------------------------
+% Th{\'e}or{\`e}mes ...
+%-----------------------------------------------------------------------------
+\usepackage{amsthm}
+\newtheorem{theoreme}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}[section]
+\newtheorem{exo}{Exercise}[section]
+
+%-----------------------------------------------------------------------------
+% Conf. suppl{\'e}mentaires
+%-----------------------------------------------------------------------------
+% Probl{\`e}mes d'overfull box 
+\hbadness=10000
+\hfuzz=50pt
+% Pour compresser le pdf final au maximum
+\pdfcompresslevel9
+% Pour accept{\'e} les images PDF version 1.5
+\pdfminorversion=5 
+  

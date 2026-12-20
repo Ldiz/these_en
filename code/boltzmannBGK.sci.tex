@@ -1,0 +1,191 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{//\ Fichier\ :\ boltzmannBGK.sci}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{//\ Language\ :\ Scilab}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\hlslc{//}\\
+\hllin{\ \ \ \ 5\ }\hlstd{}\hlslc{//\ Résolution\ de\ l'equation\ Boltzmann{-}BGK\ 1D}\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\hlkwa{clear}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ \ 8\ }\hlstd{}\\
+\hllin{\ \ \ \ 9\ }\hlslc{//{*}{*}{*}\ Function\ feq()}\\
+\hllin{\ \ \ 10\ }\hlstd{}\hlslc{//{*}{*}{*}\ Fonction\ de\ distribution\ d'équilibre.}\\
+\hllin{\ \ \ 11\ }\hlstd{}\hlslc{//\ Liste\ des\ arguments\ :}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlslc{//\ Mi\ :\ Moments\ de\ f.}\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M0\ :\ Densité.}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M1\ :\ Impulsion.}\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M2\ :\ Energie\ totale.}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlslc{//\ ci\ :\ Noeuds\ des\ l'espace\ des\ vitesses.}\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlslc{//\ wi\ :\ Poids\ de\ la\ quadrature.}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlkwa{function\ }\hlstd{}\hlopt{{[}}\hlstd{fi}\hlopt{{]}\ =\ }\hlstd{feq}\hlopt{(}\hlstd{M0}\hlopt{,}\hlstd{M1}\hlopt{,}\hlstd{M2}\hlopt{,}\hlstd{cw}\hlopt{)}\\
+\hllin{\ \ \ 19\ }\hlstd{rho\ }\hlopt{=\ }\hlstd{M0}\hlopt{;\ }\\
+\hllin{\ \ \ 20\ }\hlstd{u\ }\hlopt{=\ }\hlstd{M1}\hlopt{./}\hlstd{rho}\hlopt{;}\\
+\hllin{\ \ \ 21\ }\hlstd{theta\ }\hlopt{=\ (}\hlstd{M2\ }\hlopt{{-}\ (}\hlstd{u}\hlopt{.\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)./}\hlstd{rho}\hlopt{)./}\hlstd{rho}\hlopt{;}\\
+\hllin{\ \ \ 22\ }\hlstd{}\\
+\hllin{\ \ \ 23\ }\hlslc{//\ feq\ pour\ N=0}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlslc{//deff(\ '{[}y{]}\ =\ maxwellienne(c)',\ '{[}y{]}\ =\ rho');}\\
+\hllin{\ \ \ 25\ }\hlstd{}\\
+\hllin{\ \ \ 26\ }\hlslc{//\ feq\ pour\ N=1}\\
+\hllin{\ \ \ 27\ }\hlstd{}\hlslc{//deff(\ '{[}y{]}\ =\ maxwellienne(c)',\ '{[}y{]}\ =\ rho.{*}(1.+\ c{*}u)');}\\
+\hllin{\ \ \ 28\ }\hlstd{}\\
+\hllin{\ \ \ 29\ }\hlslc{//\ feq\ pour\ N=2}\\
+\hllin{\ \ \ 30\ }\hlstd{deff}\hlopt{(\ }\hlstd{}\hlstr{'{[}y{]}\ =\ maxwellienne(c)'}\hlstd{}\hlopt{,\ ...}\\
+\hllin{\ \ \ 31\ }\hlstd{}\hlstr{'{[}y{]}\ =\ rho.{*}(1.+\ c{*}u\ +\ (c{*}u)\textasciicircum 2/2.\ +\ (theta{-}1){*}(c\textasciicircum 2{-}1)/2.\ {-}u\textasciicircum 2/2.)'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 32\ }\hlstd{}\\
+\hllin{\ \ \ 33\ }\hlslc{//\ feq\ pour\ N=3}\\
+\hllin{\ \ \ 34\ }\hlstd{}\hlslc{//\ deff(\ '{[}y{]}\ =\ maxwellienne(c)',\ ...}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ }\hlslc{'{[}y{]}\ =\ rho.{*}(1.+\ c{*}u\ +\ (c{*}u)\textasciicircum 2/2.\ +}\hlstd{\ \ }\hlslc{(theta{-}1.){*}(c\textasciicircum 2{-}1)/2.\ {-}u\textasciicircum 2/2.\ +\ ...\ }\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ }\hlslc{(c{*}u)\textasciicircum 3/6.{-}\ (c{*}u).{*}u.\textasciicircum 2/2.\ +\ (theta{-}1.).{*}(c.\textasciicircum 2{-}2).{*}(c.{*}u)./2.)');}\\
+\hllin{\ \ \ 37\ }\hlstd{}\\
+\hllin{\ \ \ 38\ }\hlkwa{for\ }\hlstd{i}\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{length}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:)),}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlstd{\ \ }\hlstd{fi}\hlopt{(:,}\hlstd{i}\hlopt{)\ =\ }\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{).{*}}\hlstd{maxwellienne}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlkwa{endfunction}\\
+\hllin{\ \ \ 42\ }\hlstd{}\\
+\hllin{\ \ \ 43\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 44\ }\hlstd{}\hlslc{//{*}{*}{*}\ Initialisation}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 46\ }\hlstd{}\\
+\hllin{\ \ \ 47\ }\hlslc{//\ Définition\ des\ paramètres\ de\ la\ simulation\ }\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlslc{//\ Mi}\hlstd{\ \ }\hlslc{:\ Moments\ initiaux}\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M0\ :\ Densité.}\\
+\hllin{\ \ \ 50\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M1\ :\ Impulsion.}\\
+\hllin{\ \ \ 51\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ \ \ }\hlslc{{-}\ M2\ :\ Energie\ totale.}\\
+\hllin{\ \ \ 52\ }\hlstd{}\hlslc{//\ tau\ :\ Temps\ de\ relaxation\ vers\ l'équilibre.}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlslc{//\ Nx}\hlstd{\ \ }\hlslc{:\ Nombre\ de\ noeuds\ en\ configurations.}\\
+\hllin{\ \ \ 54\ }\hlstd{}\hlslc{//\ L}\hlstd{\ \ \ }\hlslc{:\ Longueur\ de\ l'espace\ des\ configurations.}\\
+\hllin{\ \ \ 55\ }\hlstd{}\hlslc{//\ x}\hlstd{\ \ \ }\hlslc{:\ Variable\ de\ configurations\ (position).}\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlslc{//\ dx}\hlstd{\ \ }\hlslc{:\ Pas\ d'espace.}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlslc{//\ Nv}\hlstd{\ \ }\hlslc{:\ Nombre\ de\ noeuds\ en\ vitesses.}\hlstd{\ \ }\hlslc{}\\
+\hllin{\ \ \ 58\ }\hlstd{}\hlslc{//\ k}\hlstd{\ \ \ }\hlslc{:\ Variable\ de\ Fourier.}\\
+\hllin{\ \ \ 59\ }\hlstd{}\hlslc{//\ k0}\hlstd{\ \ }\hlslc{:\ Vecteur\ d'onde\ du\ mode\ fondamental.}\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlslc{//\ dt}\hlstd{\ \ }\hlslc{:\ Pas\ de\ temps.}\\
+\hllin{\ \ \ 61\ }\hlstd{}\hlslc{//\ Tf}\hlstd{\ \ }\hlslc{:\ Temps\ discret\ final.}\\
+\hllin{\ \ \ 62\ }\hlstd{}\hlslc{//\ Nv}\hlstd{\ \ }\hlslc{:\ Nombre\ de\ vitesses\ discretes.}\\
+\hllin{\ \ \ 63\ }\hlstd{}\\
+\hllin{\ \ \ 64\ }\hlslc{//{*}{*}{*}\ Quadrature\ de\ G{-}H.}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlkwa{exec}\hlstd{}\hlopt{(}\hlstd{}\hlstr{"GaussHermite.sci"}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 66\ }\hlstd{Nv\ }\hlopt{=\ }\hlstd{}\hlnum{5}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlslc{//{*}\ Schemas\ 'Pures'\ :}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlslc{//cw\ =\ {[}racines(hermite(Nv))'\ ;\ poids(hermite(Nv))'{]};}\\
+\hllin{\ \ \ 69\ }\hlstd{}\\
+\hllin{\ \ \ 70\ }\hlslc{//{*}\ Schemas\ composites\ :}\\
+\hllin{\ \ \ 71\ }\hlstd{cw\ }\hlopt{=\ {[}{[}}\hlstd{racines}\hlopt{(}\hlstd{hermite}\hlopt{(}\hlstd{Nv}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{));\ }\hlstd{racines}\hlopt{(}\hlstd{hermite}\hlopt{(}\hlstd{Nv}\hlopt{)){]}}\hlstd{}\hlstr{'\ ;\ {[}poids(hermite(Nv{-}1))./2;poids(hermite(Nv))./2{]}'}\hlstd{}\hlopt{{]};}\\
+\hllin{\ \ \ 72\ }\hlstd{Nv}\hlopt{=}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{Nv}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//\ Nombre\ de\ vitesses\ discretes\ du\ schema\ composites.}\\
+\hllin{\ \ \ 73\ }\hlstd{\\
+\hllin{\ \ \ 74\ }L}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{}\hlnum{30}\hlstd{}\hlopt{;\ }\\
+\hllin{\ \ \ 75\ }\hlstd{Nx\ }\hlopt{=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{L}\hlopt{;}\\
+\hllin{\ \ \ 76\ }\hlstd{x}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{L}\hlopt{{*}{[}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nx}\hlopt{{]}}\hlstd{}\hlstr{'/Nx;\ }\\
+\hllin{\ \ \ 77\ }\hlstr{dx\ =\ L/Nx;}\\
+\hllin{\ \ \ 78\ }\hlstr{k0\ =\ 2{*}\%pi/L;}\\
+\hllin{\ \ \ 79\ }\hlstr{k}\hlstd{\ \ }\hlstr{=\ k0{*}{[}{-}{[}0:Nx/2{]},{[}Nx/2{-}1:{-}1:1{]}{]}'}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 80\ }\hlstd{Tf\ }\hlopt{=\ }\hlstd{}\hlnum{5}\hlstd{}\hlopt{{*}}\hlstd{Nx}\hlopt{;}\\
+\hllin{\ \ \ 81\ }\hlstd{dt\ }\hlopt{=\ (}\hlstd{L}\hlopt{/}\hlstd{Nx}\hlopt{)/(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{length}\hlopt{(}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:))));\ }\hlstd{}\hlslc{//\ Condition\ CFL\ :\ dx/dt\ $<$=\ c\textunderscore \{max\}\ (=\ ici).}\\
+\hllin{\ \ \ 82\ }\hlstd{tau\ }\hlopt{=\ }\hlstd{}\hlnum{.5}\hlstd{}\hlopt{{*}}\hlstd{dt}\hlopt{{*}}\hlstd{}\hlkwb{ones}\hlstd{}\hlopt{(}\hlstd{Nx}\hlopt{,}\hlstd{Nv}\hlopt{);}\\
+\hllin{\ \ \ 83\ }\hlstd{}\\
+\hllin{\ \ \ 84\ }\hlslc{//\ {*}{*}\ Definition\ des\ moments\ initiaux\ {*}{*}\ //}\\
+\hllin{\ \ \ 85\ }\hlstd{}\\
+\hllin{\ \ \ 86\ }\hlslc{//===\ Densité\ initiale\ (M00\ =\ rho).}\\
+\hllin{\ \ \ 87\ }\hlstd{rho0}\hlstd{\ \ }\hlstd{}\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;\ }\hlstd{}\hlslc{//\ Densité\ de\ référence.}\\
+\hllin{\ \ \ 88\ }\hlstd{}\hlslc{//\ Densité\ initiale\ constante\ :}\\
+\hllin{\ \ \ 89\ }\hlstd{}\hlslc{//M0\ =\ rho0;\ }\\
+\hllin{\ \ \ 90\ }\hlstd{}\\
+\hllin{\ \ \ 91\ }\hlslc{//\ Perturbation\ gaussienne\ d'amplitude\ alpha\ de\ la\ densité\ initiale\ :}\\
+\hllin{\ \ \ 92\ }\hlstd{alpha\ }\hlopt{=\ }\hlstd{}\hlnum{.01}\hlstd{}\hlopt{;\ }\hlstd{M0\ }\hlopt{=\ }\hlstd{rho0\ }\hlopt{{*}\ (}\hlstd{}\hlnum{1}\hlstd{}\hlopt{.\ {-}\ }\hlstd{alpha}\hlopt{.{*}}\hlstd{exp}\hlopt{({-}(((}\hlstd{x}\hlopt{){-}}\hlstd{L}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{).\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)/(}\hlstd{}\hlnum{4}\hlstd{}\hlopt{)));\ }\\
+\hllin{\ \ \ 93\ }\hlstd{}\\
+\hllin{\ \ \ 94\ }\hlslc{//\ Perturbation\ sinusoidale\ d'amplitude\ alpha\ de\ la\ densité\ initiale\ :}\\
+\hllin{\ \ \ 95\ }\hlstd{}\hlslc{//alpha\ =\ .1;\ M00\ =\ rho0\ {*}\ (1\ +\ alpha{*}sin(2{*}\%pi{*}(x{-}1)/(L)));\ }\\
+\hllin{\ \ \ 96\ }\hlstd{}\\
+\hllin{\ \ \ 97\ }\hlslc{//===\ Impulsion\ initiale.}\\
+\hllin{\ \ \ 98\ }\hlstd{}\hlslc{//\ M1\ =\ rho{*}u0}\\
+\hllin{\ \ \ 99\ }\hlstd{u0\ }\hlopt{=\ }\hlstd{}\hlnum{.0}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//\ Vitesse\ initiale}\\
+\hllin{\ \ 100\ }\hlstd{M1\ }\hlopt{=\ }\hlstd{M0}\hlopt{.{*}}\hlstd{u0}\hlopt{;}\\
+\hllin{\ \ 101\ }\hlstd{}\\
+\hllin{\ \ 102\ }\hlslc{//===\ Energie\ totale\ initiale.}\\
+\hllin{\ \ 103\ }\hlstd{theta0\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{.;\ }\hlstd{}\hlslc{//\ 'Température'\ de\ référence\ (imposée\ à\ 1\ du\ fait\ de\ la\ quadrature).}\\
+\hllin{\ \ 104\ }\hlstd{}\hlslc{//\ M2\ =\ D{*}rho{*}theta\ +\ rho{*}u\textasciicircum 2}\\
+\hllin{\ \ 105\ }\hlstd{}\hlslc{//\ Rmq.\ :\ theta\ =\ k\textunderscore B\ {*}\ T\ /\ m}\hlstd{\ \ }\hlslc{et\ D\ =\ 1\ (Dimension\ de\ l'espace).}\\
+\hllin{\ \ 106\ }\hlstd{}\\
+\hllin{\ \ 107\ }\hlslc{//\ Condition\ d'équilibre\ thermodynamique\ :}\\
+\hllin{\ \ 108\ }\hlstd{}\hlslc{//M2\ =\ M0{*}theta0\ +\ (M1.\textasciicircum 2)./M0;\ theta\ =\ (theta0./M0).{*}M0;}\\
+\hllin{\ \ 109\ }\hlstd{}\\
+\hllin{\ \ 110\ }\hlslc{//\ Condition\ de\ Pression\ constante\ :}\\
+\hllin{\ \ 111\ }\hlstd{theta\ }\hlopt{=\ }\hlstd{theta0}\hlopt{./}\hlstd{M0}\hlopt{;\ }\hlstd{M2\ }\hlopt{=\ }\hlstd{M0}\hlopt{.{*}}\hlstd{theta\ }\hlopt{+\ (}\hlstd{M1}\hlopt{.\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{)./}\hlstd{M0}\hlopt{;}\\
+\hllin{\ \ 112\ }\hlstd{}\\
+\hllin{\ \ 113\ }\hlslc{//\ Diffusivité\ thermique.}\\
+\hllin{\ \ 114\ }\hlstd{D\ }\hlopt{=\ }\hlstd{}\hlkwb{zeros}\hlstd{}\hlopt{(}\hlstd{Nx}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 115\ }\hlstd{}\\
+\hllin{\ \ 116\ }\hlslc{//\ Variables\ pour\ la\ résolution\ de\ l'équation\ de\ la\ chaleur\ :}\\
+\hllin{\ \ 117\ }\hlstd{temp\ }\hlopt{=\ }\hlstd{theta}\hlopt{;\ }\hlstd{tempTmp\ }\hlopt{=\ }\hlstd{temp}\hlopt{;}\\
+\hllin{\ \ 118\ }\hlstd{}\\
+\hllin{\ \ 119\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ 120\ }\hlstd{}\hlslc{//{*}{*}{*}\ Simulation}\\
+\hllin{\ \ 121\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ 122\ }\hlstd{set\ figure\textunderscore style\ new}\hlopt{;}\\
+\hllin{\ \ 123\ }\hlstd{fig}\hlopt{=}\hlstd{gcf}\hlopt{();}\\
+\hllin{\ \ 124\ }\hlstd{fig}\hlopt{.}\hlstd{pixmap}\hlopt{=}\hlstd{}\hlstr{'on'}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 125\ }\hlstd{clf}\hlopt{();}\\
+\hllin{\ \ 126\ }\hlstd{}\\
+\hllin{\ \ 127\ }\hlslc{//\ Initialisation\ de\ la\ fonction\ de\ distribution.}\\
+\hllin{\ \ 128\ }\hlstd{f\ }\hlopt{=\ }\hlstd{feq}\hlopt{(}\hlstd{M0}\hlopt{,}\hlstd{M1}\hlopt{,}\hlstd{M2}\hlopt{,}\hlstd{cw}\hlopt{);}\\
+\hllin{\ \ 129\ }\hlstd{\\
+\hllin{\ \ 130\ }unix\textunderscore g}\hlopt{(}\hlstd{}\hlstr{'rm\ therm.res'}\hlstd{}\hlopt{)}\\
+\hllin{\ \ 131\ }\hlstd{fd\ }\hlopt{=\ }\hlstd{mopen}\hlopt{(}\hlstd{}\hlstr{"./therm.res"}\hlstd{}\hlopt{,}\hlstd{}\hlstr{'w'}\hlstd{}\hlopt{);\ }\\
+\hllin{\ \ 132\ }\hlstd{mfprintf}\hlopt{(}\hlstd{fd}\hlopt{,}\hlstd{}\hlstr{'\#Nv=\%d,\ Tau=\%f,\ dt=\%f}\hlesc{$\backslash$n}\hlstr{'}\hlstd{}\hlopt{,}\hlstd{Nv}\hlopt{,}\hlstd{tau}\hlopt{,}\hlstd{dt}\hlopt{);}\hlstd{\ \ \ }\hlopt{}\\
+\hllin{\ \ 133\ }\hlstd{}\\
+\hllin{\ \ 134\ }\hlslc{//\ Boucle\ principale}\\
+\hllin{\ \ 135\ }\hlstd{}\hlkwa{for\ }\hlstd{t\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Tf}\hlopt{,}\\
+\hllin{\ \ 136\ }\hlstd{\\
+\hllin{\ \ 137\ }}\hlstd{\ \ }\hlstd{}\hlslc{//{*}{*}\ Résolution\ de\ l'équation\ de\ Boltzmann{-}BGK}\\
+\hllin{\ \ 138\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Transport}\\
+\hllin{\ \ 139\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nv}\hlopt{,\ }\\
+\hllin{\ \ 140\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{fk}\hlopt{(:,}\hlstd{i}\hlopt{)\ =\ }\hlstd{fft}\hlopt{(}\hlstd{f}\hlopt{(:,}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ 141\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{f}\hlopt{(:,}\hlstd{i}\hlopt{)}\hlstd{\ \ }\hlopt{=\ }\hlstd{}\hlkwb{real}\hlstd{}\hlopt{(}\hlstd{ifft}\hlopt{(}\hlstd{fk}\hlopt{(:,}\hlstd{i}\hlopt{).{*}}\hlstd{exp}\hlopt{(}\hlstd{\%i}\hlopt{{*}}\hlstd{k}\hlopt{{*}}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{){*}}\hlstd{dt}\hlopt{)));}\\
+\hllin{\ \ 142\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 143\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 144\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Calcul\ des\ Moments}\\
+\hllin{\ \ 145\ }\hlstd{}\hlstd{\ \ }\hlstd{M0\ }\hlopt{=\ }\hlstd{}\hlkwb{sum}\hlstd{}\hlopt{(}\hlstd{f}\hlopt{,}\hlstd{}\hlstr{'c'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 146\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 147\ }}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nx}\hlopt{,}\\
+\hllin{\ \ 148\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{M1}\hlopt{(}\hlstd{i}\hlopt{)\ =\ }\hlstd{}\hlkwb{sum}\hlstd{}\hlopt{((}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:)).{*}}\hlstd{f}\hlopt{(}\hlstd{i}\hlopt{,:),}\hlstd{}\hlstr{'c'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 149\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 150\ }\hlstd{\\
+\hllin{\ \ 151\ }}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nx}\hlopt{,}\\
+\hllin{\ \ 152\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{M2}\hlopt{(}\hlstd{i}\hlopt{)\ =\ }\hlstd{}\hlkwb{sum}\hlstd{}\hlopt{(((}\hlstd{cw}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,:)).\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{).{*}}\hlstd{f}\hlopt{(}\hlstd{i}\hlopt{,:),}\hlstd{}\hlstr{'c'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 153\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 154\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 155\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Calcul\ du\ temps\ de\ relaxation\ local}\\
+\hllin{\ \ 156\ }\hlstd{}\hlstd{\ \ }\hlstd{theta\ }\hlopt{=\ (}\hlstd{M2\ }\hlopt{{-}\ }\hlstd{M1}\hlopt{.{*}}\hlstd{M1}\hlopt{)./}\hlstd{M0}\hlopt{;}\\
+\hllin{\ \ 157\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nv}\hlopt{,}\\
+\hllin{\ \ 158\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{tau2}\hlopt{(:,}\hlstd{i}\hlopt{)\ =\ (}\hlstd{M0}\hlopt{.{*}}\hlstd{theta}\hlopt{./(}\hlstd{rho0}\hlopt{{*}}\hlstd{theta0}\hlopt{)).{*}(}\hlstd{tau}\hlopt{(}\hlstd{i}\hlopt{)\ +\ }\hlstd{dt}\hlopt{/}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.);}\\
+\hllin{\ \ 159\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ 160\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 161\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Collisions\ }\\
+\hllin{\ \ 162\ }\hlstd{}\hlstd{\ \ }\hlstd{f\ }\hlopt{=\ }\hlstd{f\ }\hlopt{{-}\ (}\hlstd{dt}\hlopt{./}\hlstd{tau2}\hlopt{).{*}(}\hlstd{f\ }\hlopt{{-}\ }\hlstd{feq}\hlopt{(}\hlstd{M0}\hlopt{,}\hlstd{M1}\hlopt{,}\hlstd{M2}\hlopt{,}\hlstd{cw}\hlopt{));\ }\\
+\hllin{\ \ 163\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 164\ }}\hlstd{\ \ }\hlstd{}\hlslc{//{*}{*}\ Résolution\ de\ l'équation\ de\ la\ chaleur\ }\\
+\hllin{\ \ 165\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Calcul\ de\ la\ diffusivite\ thermique\ locale\ }\\
+\hllin{\ \ 166\ }\hlstd{}\hlstd{\ \ }\hlstd{D\ }\hlopt{=\ }\hlstd{tau2}\hlopt{(:,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){-}}\hlstd{dt}\hlopt{./}\hlstd{}\hlnum{2}\hlstd{}\hlopt{.;}\\
+\hllin{\ \ 167\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 168\ }}\hlstd{\ \ }\hlstd{tempTmp}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ =\ }\hlstd{temp}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){*}}\hlstd{D}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){*}(}\hlstd{dt}\hlopt{/}\hlstd{dx}\hlopt{\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{){*}(}\hlstd{temp}\hlopt{(}\hlstd{}\hlnum{2}\hlstd{}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{Nx}\hlopt{)\ {-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{temp}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{));}\hlstd{\ \ }\hlopt{}\\
+\hllin{\ \ 169\ }\hlstd{}\hlstd{\ \ }\hlstd{tempTmp}\hlopt{(}\hlstd{Nx}\hlopt{)\ =\ }\hlstd{temp}\hlopt{(}\hlstd{Nx}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{Nx}\hlopt{){*}}\hlstd{D}\hlopt{(}\hlstd{Nx}\hlopt{){*}(}\hlstd{dt}\hlopt{/}\hlstd{dx}\hlopt{\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{){*}(}\hlstd{temp}\hlopt{(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{Nx}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ {-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{temp}\hlopt{(}\hlstd{Nx}\hlopt{));}\\
+\hllin{\ \ 170\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{2}\hlstd{}\hlopt{:(}\hlstd{Nx}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{),}\\
+\hllin{\ \ 171\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{tempTmp}\hlopt{(}\hlstd{i}\hlopt{)}\hlstd{\ \ }\hlopt{=\ }\hlstd{temp}\hlopt{(}\hlstd{i}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{i}\hlopt{){*}}\hlstd{D}\hlopt{(}\hlstd{i}\hlopt{){*}(}\hlstd{dt}\hlopt{/}\hlstd{dx}\hlopt{\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{){*}(}\hlstd{temp}\hlopt{(}\hlstd{i}\hlopt{+}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ +\ }\hlstd{temp}\hlopt{(}\hlstd{i}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ {-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{{*}}\hlstd{temp}\hlopt{(}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ 172\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\\
+\hllin{\ \ 173\ }\hlstd{}\hlstd{\ \ }\hlstd{temp\ }\hlopt{=\ }\hlstd{tempTmp}\hlopt{;\ }\\
+\hllin{\ \ 174\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ 175\ }}\hlstd{\ \ }\hlstd{}\hlslc{//{*}{*}\ Ecriture\ du\ résultat\ et\ affichage\ }\\
+\hllin{\ \ 176\ }\hlstd{}\hlstd{\ \ }\hlstd{mfprintf}\hlopt{(}\hlstd{fd}\hlopt{,}\hlstd{}\hlstr{'\#Index\ \%d,\ t\ =\ \%f}\hlesc{$\backslash$n}\hlstr{'}\hlstd{}\hlopt{,}\hlstd{t}\hlopt{,(}\hlstd{t}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){*}}\hlstd{dt}\hlopt{);}\hlstd{\ \ \ \ }\hlopt{}\\
+\hllin{\ \ 177\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{Nx}\hlopt{,}\\
+\hllin{\ \ 178\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{mfprintf}\hlopt{(}\hlstd{fd}\hlopt{,}\hlstd{}\hlstr{'\%f\ \%f\ \%f}\hlesc{$\backslash$n}\hlstr{'}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{{*}}\hlstd{dx}\hlopt{,(}\hlstd{M2}\hlopt{(}\hlstd{i}\hlopt{)\ {-}\ }\hlstd{M1}\hlopt{(}\hlstd{i}\hlopt{){*}}\hlstd{M1}\hlopt{(}\hlstd{i}\hlopt{))./}\hlstd{M0}\hlopt{(}\hlstd{i}\hlopt{),}\hlstd{theta}\hlopt{(}\hlstd{i}\hlopt{));}\\
+\hllin{\ \ 179\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\\
+\hllin{\ \ 180\ }\hlstd{}\hlstd{\ \ }\hlstd{fprintf}\hlopt{(}\hlstd{fd}\hlopt{,}\hlstd{}\hlstr{'}\hlesc{$\backslash$n$\backslash$n}\hlstr{'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ 181\ }\hlstd{}\hlstd{\ \ \ }\hlstd{\\
+\hllin{\ \ 182\ }}\hlstd{\ \ }\hlstd{delete}\hlopt{(}\hlstd{gce}\hlopt{());\ }\hlstd{}\hlkwb{plot}\hlstd{}\hlopt{(}\hlstd{x}\hlopt{,}\hlstd{theta}\hlopt{,}\hlstd{}\hlstr{'.'}\hlstd{}\hlopt{,}\hlstd{x}\hlopt{,}\hlstd{temp}\hlopt{);\ }\hlstd{show\textunderscore pixmap}\hlopt{;}\\
+\hllin{\ \ 183\ }\hlstd{}\hlstd{\ \ }\hlstd{}\\
+\hllin{\ \ 184\ }\hlkwa{end}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//\ Fin\ de\ la\ boucle\ principale.}\\
+\hllin{\ \ 185\ }\hlstd{\\
+\hllin{\ \ 186\ }mclose\ }\hlopt{(}\hlstd{fd}\hlopt{);}\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

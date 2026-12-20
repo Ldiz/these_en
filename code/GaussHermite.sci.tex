@@ -1,0 +1,79 @@
+\noindent
+\ttfamily
+\hlstd{}\hllin{\ \ \ \ 1\ }\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 2\ }\hlstd{}\hlslc{//\ Fichier}\hlstd{\ \ }\hlslc{:\ GaussHermite.sci}\\
+\hllin{\ \ \ \ 3\ }\hlstd{}\hlslc{//\ Language\ :\ Scilab.}\\
+\hllin{\ \ \ \ 4\ }\hlstd{}\hlslc{//}\\
+\hllin{\ \ \ \ 5\ }\hlstd{}\hlslc{//\ Quadrature\ de\ Gauss{-}Hermite.}\\
+\hllin{\ \ \ \ 6\ }\hlstd{}\hlslc{//========================================================}\\
+\hllin{\ \ \ \ 7\ }\hlstd{}\\
+\hllin{\ \ \ \ 8\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ \ 9\ }\hlstd{}\hlslc{//\ Fonction\ hermite()}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{}\\
+\hllin{\ \ \ 10\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 11\ }\hlstd{}\hlslc{//{*}{*}{*}}\hlstd{\ \ }\hlslc{Renvoie\ le\ polynome\ d'Hermite\ de\ degre\ N}\\
+\hllin{\ \ \ 12\ }\hlstd{}\hlslc{//{*}{*}{*}}\\
+\hllin{\ \ \ 13\ }\hlstd{}\hlkwa{function\ }\hlstd{}\hlopt{{[}}\hlstd{Hn}\hlopt{{]}\ =\ }\hlstd{hermite}\hlopt{(}\hlstd{N}\hlopt{)}\\
+\hllin{\ \ \ 14\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ }\hlslc{Ajout\ de\ 1\ a\ N\ pour\ compenser\ }\\
+\hllin{\ \ \ 15\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ }\hlslc{le\ fait\ que\ les\ tableaux\ sont\ indicés\ a}\\
+\hllin{\ \ \ 16\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ \ }\hlslc{partir\ de\ 1\ en\ scilab}\\
+\hllin{\ \ \ 17\ }\hlstd{}\hlstd{\ \ }\hlstd{N}\hlopt{=}\hlstd{N}\hlopt{+}\hlstd{}\hlnum{1}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 18\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 19\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ H\ est\ la\ matrice\ des\ coefficients\ polynomiaux}\\
+\hllin{\ \ \ 20\ }\hlstd{}\hlstd{\ \ }\hlstd{H\ }\hlopt{=\ }\hlstd{}\hlkwb{eye}\hlstd{}\hlopt{(}\hlstd{N}\hlopt{,}\hlstd{N}\hlopt{);}\\
+\hllin{\ \ \ 21\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 22\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Remplissage\ de\ la\ premiere\ colonne\ de\ H}\\
+\hllin{\ \ \ 23\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{n\ }\hlopt{=\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{:}\hlstd{N}\hlopt{,}\\
+\hllin{\ \ \ 24\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{H}\hlopt{(}\hlstd{n}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ =\ {-}((}\hlstd{n}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){*}}\hlstd{H}\hlopt{(}\hlstd{n}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 25\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 26\ }\hlstd{}\hlstd{\ \ }\hlstd{\\
+\hllin{\ \ \ 27\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Remplissage\ du\ reste\ de\ H}\\
+\hllin{\ \ \ 28\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{n\ }\hlopt{=\ }\hlstd{}\hlnum{3}\hlstd{}\hlopt{:}\hlstd{N}\hlopt{,}\\
+\hllin{\ \ \ 29\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{for\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{2}\hlstd{}\hlopt{:}\hlstd{n}\hlopt{,}\\
+\hllin{\ \ \ 30\ }\hlstd{}\hlstd{\ \ \ \ \ \ }\hlstd{H}\hlopt{(}\hlstd{n}\hlopt{,}\hlstd{i}\hlopt{)\ =\ }\hlstd{H}\hlopt{(}\hlstd{n}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{)\ {-}\ ((}\hlstd{n}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){*}}\hlstd{H}\hlopt{(}\hlstd{n}\hlopt{{-}}\hlstd{}\hlnum{2}\hlstd{}\hlopt{,}\hlstd{i}\hlopt{);}\\
+\hllin{\ \ \ 31\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 32\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 33\ }\hlstd{\\
+\hllin{\ \ \ 34\ }}\hlstd{\ \ }\hlstd{}\hlslc{//\ Sortie\ de\ la\ fonction}\\
+\hllin{\ \ \ 35\ }\hlstd{}\hlstd{\ \ }\hlstd{Hn\ }\hlopt{=\ }\hlstd{}\hlkwa{poly}\hlstd{}\hlopt{(}\hlstd{H}\hlopt{(}\hlstd{N}\hlopt{,:),}\hlstd{}\hlstr{'x'}\hlstd{}\hlopt{,}\hlstd{}\hlstr{'coeff'}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 36\ }\hlstd{}\hlkwa{endfunction\ }\\
+\hllin{\ \ \ 37\ }\hlstd{}\\
+\hllin{\ \ \ 38\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 39\ }\hlstd{}\hlslc{//\ Fonction\ racines()}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{}\\
+\hllin{\ \ \ 40\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 41\ }\hlstd{}\hlslc{//{*}{*}{*}\ Renvoie\ les\ N\ racines\ du\ polynome}\\
+\hllin{\ \ \ 42\ }\hlstd{}\hlslc{//{*}{*}{*}\ d'Hermite\ de\ degre\ N}\\
+\hllin{\ \ \ 43\ }\hlstd{}\hlslc{//{*}{*}{*}}\\
+\hllin{\ \ \ 44\ }\hlstd{}\hlkwa{function\ }\hlstd{}\hlopt{{[}}\hlstd{xi}\hlopt{{]}\ =\ }\hlstd{racines}\hlopt{(}\hlstd{Hn}\hlopt{)}\\
+\hllin{\ \ \ 45\ }\hlstd{}\hlstd{\ \ }\hlstd{xitmp\ }\hlopt{=\ }\hlstd{}\hlkwb{gsort}\hlstd{}\hlopt{(}\hlstd{roots}\hlopt{(}\hlstd{Hn}\hlopt{));\ }\hlstd{}\hlslc{//\ Racines\ dans\ l'ordre\ décroissant}\\
+\hllin{\ \ \ 46\ }\hlstd{}\hlstd{\ \ }\hlstd{N\ }\hlopt{=\ }\hlstd{degree}\hlopt{(}\hlstd{Hn}\hlopt{);}\\
+\hllin{\ \ \ 47\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i\ }\hlopt{=\ }\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{length}\hlopt{(}\hlstd{xitmp}\hlopt{),\ }\\
+\hllin{\ \ \ 48\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{xi}\hlopt{(}\hlstd{i}\hlopt{)\ =\ }\hlstd{xitmp}\hlopt{((}\hlstd{N}\hlopt{+}\hlstd{}\hlnum{1}\hlstd{}\hlopt{){-}}\hlstd{i}\hlopt{);\ }\hlstd{}\hlslc{//\ Racines\ dans\ l'ordre\ croissant}\\
+\hllin{\ \ \ 49\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;}\\
+\hllin{\ \ \ 50\ }\hlstd{}\hlkwa{endfunction}\\
+\hllin{\ \ \ 51\ }\hlstd{}\\
+\hllin{\ \ \ 52\ }\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 53\ }\hlstd{}\hlslc{//\ Fonction\ poids()}\hlstd{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\hlslc{}\\
+\hllin{\ \ \ 54\ }\hlstd{}\hlslc{//{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}{*}}\\
+\hllin{\ \ \ 55\ }\hlstd{}\hlslc{//{*}{*}{*}\ Renvoie\ le\ i{-}eme\ poids\ de\ la\ quadrature\ de\ }\\
+\hllin{\ \ \ 56\ }\hlstd{}\hlslc{//{*}{*}{*}\ Gauss{-}Hermite\ a\ N\ points}\\
+\hllin{\ \ \ 57\ }\hlstd{}\hlslc{//{*}{*}{*}}\\
+\hllin{\ \ \ 58\ }\hlstd{\ }\\
+\hllin{\ \ \ 59\ }\hlslc{//}\hlstd{\ \ \ }\hlslc{Cette\ fonction\ prend\ comme\ argument\ le\ polynome\ }\\
+\hllin{\ \ \ 60\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ }\hlslc{d'Hermite\ Hn\ (dans\ sa\ forme\ probaliliste)\ et\ renvoie}\\
+\hllin{\ \ \ 61\ }\hlstd{}\hlslc{//}\hlstd{\ \ \ }\hlslc{les\ poids\ de\ la\ quadrature\ de\ G{-}H\ associée}\hlstd{\ \ \ \ }\hlslc{}\\
+\hllin{\ \ \ 62\ }\hlstd{}\hlkwa{function\ }\hlstd{}\hlopt{{[}}\hlstd{wi}\hlopt{{]}\ =\ }\hlstd{poids}\hlopt{(}\hlstd{Hn}\hlopt{)}\\
+\hllin{\ \ \ 63\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ N\ est\ le\ degré\ de\ Hn}\\
+\hllin{\ \ \ 64\ }\hlstd{}\hlstd{\ \ }\hlstd{N\ }\hlopt{=\ }\hlstd{degree}\hlopt{(}\hlstd{Hn}\hlopt{);}\\
+\hllin{\ \ \ 65\ }\hlstd{}\hlstd{\ \ }\hlstd{wi\ }\hlopt{=\ }\hlstd{}\hlkwb{zeros}\hlstd{}\hlopt{(}\hlstd{N}\hlopt{);}\\
+\hllin{\ \ \ 66\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ xi\ contient\ les\ racines\ de\ Hn}\\
+\hllin{\ \ \ 67\ }\hlstd{}\hlstd{\ \ }\hlstd{xi\ }\hlopt{=\ }\hlstd{racines}\hlopt{(}\hlstd{Hn}\hlopt{)}\\
+\hllin{\ \ \ 68\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Hn1\ est\ le\ polynome\ d'hermite\ de\ degre\ N{-}1}\\
+\hllin{\ \ \ 69\ }\hlstd{}\hlstd{\ \ }\hlstd{Hn1\ }\hlopt{=\ }\hlstd{hermite}\hlopt{(}\hlstd{N}\hlopt{{-}}\hlstd{}\hlnum{1}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 70\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlslc{//\ Boucle\ de\ calcul\ des\ poids}\\
+\hllin{\ \ \ 71\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{for\ }\hlstd{i}\hlopt{=}\hlstd{}\hlnum{1}\hlstd{}\hlopt{:}\hlstd{N}\hlopt{,}\\
+\hllin{\ \ \ 72\ }\hlstd{}\hlstd{\ \ \ \ }\hlstd{wi}\hlopt{(}\hlstd{i}\hlopt{)\ =\ }\hlstd{factorial}\hlopt{(}\hlstd{N}\hlopt{){*}(}\hlstd{}\hlnum{1}\hlstd{}\hlopt{/(}\hlstd{N}\hlopt{{*}}\hlstd{horner}\hlopt{(}\hlstd{Hn1}\hlopt{,}\hlstd{xi}\hlopt{(}\hlstd{i}\hlopt{)))\textasciicircum }\hlstd{}\hlnum{2}\hlstd{}\hlopt{);}\\
+\hllin{\ \ \ 73\ }\hlstd{}\hlstd{\ \ }\hlstd{}\hlkwa{end}\hlstd{}\hlopt{;\ }\hlstd{}\hlslc{//end\textunderscore for}\\
+\hllin{\ \ \ 74\ }\hlstd{}\hlkwa{endfunction\ }\hlstd{}\\
+\mbox{}
+\normalfont
+\normalsize

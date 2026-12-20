@@ -1,0 +1,17 @@
+\begin{picture}(0,0)%
+\includegraphics{H4-2D.pdf}%
+\end{picture}%
+\setlength{\unitlength}{4144sp}%
+%
+\begingroup\makeatletter\ifx\SetFigFont\undefined%
+\gdef\SetFigFont#1#2#3#4#5{%
+  \reset@font\fontsize{#1}{#2pt}%
+  \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
+  \selectfont}%
+\fi\endgroup%
+\begin{picture}(2594,2605)(1297,-2797)
+%  Begin plot #1 
+\put(3315,-430){\makebox(0,0)[rb]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$\ch_4$}}}}
+\put(1432,-1382){\rotatebox{90.0}{\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$v_{i\,y}/v_{max}(\ch_4)$}}}}}
+\put(2700,-2737){\makebox(0,0)[b]{\smash{{\SetFigFont{10}{12.0}{\familydefault}{\mddefault}{\updefault}$v_{i\,x}/v_{max}(\ch_4)$}}}}
+\end{picture}%

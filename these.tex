@@ -1,0 +1,57 @@
+\documentclass[12pt]{book}
+
+\usepackage{mydocsetting}
+
+\graphicspath{{images/}{images/logos/}
+  {images/introduction/}
+  {images/elements-theorie-cinetique/}
+  {images/limite-hydrodynamique-boltzmann/}
+  {images/ecoulements-glissants/}
+  {images/boltzmann-sur-reseau/}
+  {images/applications/}
+  {images/compSchemTrans/}
+  {images/annexes/}}
+
+\begin{document}
+
+\frontmatter
+\include{couverture}
+\include{remerciements}
+
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+\renewcommand{\contentsname}{Contents} 
+\tableofcontents
+
+\mainmatter
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\include{symboles}
+\include{introduction}
+\include{elements-theorie-cinetique}
+\include{limite-hydrodynamique-boltzmann}
+\include{ecoulements-glissants}
+\include{boltzmann-sur-reseau}
+\include{applications}
+\include{conclusion}
+\include{annexes}
+
+\bibliography{these}
+\addcontentsline{toc}{chapter}{Bibliography}
+\nocite{*}
+
+\backmatter
+\include{dos}
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
